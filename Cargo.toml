@@ -3,6 +3,7 @@ resolver = "2"
 members = [
   "crates/tl-types",
   "crates/tl-taxonomy",
+  "crates/tl-ingest",
 ]
 
 [workspace.package]
