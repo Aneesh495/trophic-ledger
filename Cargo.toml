@@ -4,6 +4,7 @@ members = [
   "crates/tl-types",
   "crates/tl-taxonomy",
   "crates/tl-ingest",
+  "crates/tl-graph",
 ]
 
 [workspace.package]
