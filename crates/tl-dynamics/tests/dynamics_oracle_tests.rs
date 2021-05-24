@@ -1,0 +1,71 @@
+use tl_dynamics::stability::analyze_stability;
+use tl_dynamics::{
+    build_system_from_web, compute_robustness_curve, integrate_rk4, integrate_rk45,
+    propagate_transfer_uncertainty, verify_stability_against_oracle, DynamicsFamily,
+    DynamicsParameters, RemovalOrder,
+};
+use tl_graph::FoodWeb;
+
+#[test]
+fn glv_and_atn_integrate_and_pass_stability_oracle() {
+    let web = FoodWeb::from_raw_edges(
+        "tri-trophic",
+        &["Basal", "Herbivore", "Predator"],
+        &[(1, 0, 8.0, 0.5), (2, 1, 5.0, 0.4)],
+    );
+
+    let glv_params = DynamicsParameters {
+        family: DynamicsFamily::GeneralizedLotkaVolterra,
+        horizon_years: 20.0,
+        dt_years: 0.02,
+        ..Default::default()
+    };
+    let sys_glv = build_system_from_web(&web, glv_params).unwrap();
+    let rep_glv = verify_stability_against_oracle(&sys_glv, 1e-2).unwrap();
+    assert!(rep_glv.passed);
+
+    let atn_params = DynamicsParameters {
+        family: DynamicsFamily::AllometricTrophicNetwork,
+        horizon_years: 20.0,
+        dt_years: 0.02,
+        ..Default::default()
+    };
+    let sys_atn = build_system_from_web(&web, atn_params).unwrap();
+    let rep_atn = verify_stability_against_oracle(&sys_atn, 5e-2).unwrap();
+    assert!(rep_atn.passed);
+    let traj = integrate_rk45(&sys_atn, 1e-6, 1e-7).unwrap();
+    let stab = analyze_stability(&sys_atn, &traj.final_biomass).unwrap();
+    assert!(stab.surviving_fraction > 0.0);
+}
+
+#[test]
+fn transfer_uncertainty_and_removal_robustness_differentiate_strategies() {
+    let web = FoodWeb::from_raw_edges(
+        "hub-web",
+        &["Grass", "Shrub", "Hare", "Deer", "Fox", "Wolf"],
+        &[
+            (2, 0, 5.0, 0.5),
+            (2, 1, 3.0, 0.4),
+            (3, 0, 6.0, 0.6),
+            (3, 1, 5.0, 0.5),
+            (4, 2, 4.0, 0.4),
+            (5, 2, 2.0, 0.3),
+            (5, 3, 6.0, 0.5),
+        ],
+    );
+    let params = DynamicsParameters {
+        horizon_years: 12.0,
+        dt_years: 0.05,
+        ..Default::default()
+    };
+    let unc = propagate_transfer_uncertainty(&web, &params, 12, 77).unwrap();
+    assert_eq!(unc.replicates, 12);
+    assert!(unc.trait_total_biomass_mean > 0.0);
+
+    let r_basal = compute_robustness_curve(&web, RemovalOrder::BasalFirst, 1);
+    let r_apex = compute_robustness_curve(&web, RemovalOrder::ApexFirst, 1);
+    // Removing basal species collapses consumers faster than removing apex predators first
+    assert!(r_basal.r50_primary_fraction <= r_apex.r50_primary_fraction);
+    let rk4 = integrate_rk4(&build_system_from_web(&web, params).unwrap()).unwrap();
+    assert!(rk4.total_final_biomass > 0.0);
+}
