@@ -736,6 +736,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-predict"
+version = "0.1.0"
+dependencies = [
+ "rand",
+ "rand_chacha",
+ "serde",
+ "serde_json",
+ "tl-features",
+ "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
 name = "tl-taxonomy"
 version = "0.1.0"
 dependencies = [
