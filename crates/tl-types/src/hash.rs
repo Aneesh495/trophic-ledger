@@ -71,7 +71,9 @@ pub fn canonicalize_json(value: &serde_json::Value) -> serde_json::Value {
 
 /// Computes deterministic SHA-256 over any serializable payload via canonical JSON ordering.
 pub fn sha256_canonical_json<T: Serialize>(value: &T) -> LedgerResult<ContentDigest> {
-    let val = serde_json::to_value(value)?;
+    // Round-trip through JSON bytes so serde_json::Number representation matches disk reload identically.
+    let raw = serde_json::to_vec(value)?;
+    let val: serde_json::Value = serde_json::from_slice(&raw)?;
     let canon = canonicalize_json(&val);
     let encoded = serde_json::to_vec(&canon)?;
     Ok(sha256_bytes(&encoded))
