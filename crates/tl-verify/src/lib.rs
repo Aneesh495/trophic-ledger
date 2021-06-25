@@ -1,0 +1,12 @@
+//! Gate G01-G06 acceptance bundle generation, independent verification,
+//! and semantic negative-control testing with recomputed hashes.
+
+pub mod acceptance;
+pub mod neg_controls;
+pub mod verifier;
+
+pub use acceptance::{
+    generate_acceptance_bundle, AcceptanceBundle, GateStatus, UnitTimestampCheckReport,
+};
+pub use neg_controls::{run_semantic_negative_controls, NegativeControlCase, NegativeControlSuiteReport};
+pub use verifier::{verify_acceptance_bundle, VerificationCheck, VerificationReport};

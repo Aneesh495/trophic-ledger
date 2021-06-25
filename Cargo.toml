@@ -9,6 +9,7 @@ members = [
   "crates/tl-features",
   "crates/tl-predict",
   "crates/tl-scenarios",
+  "crates/tl-verify",
 ]
 
 [workspace.package]
