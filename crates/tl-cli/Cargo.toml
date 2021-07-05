@@ -1,0 +1,24 @@
+[package]
+name = "tl-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "trophic"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tl-dynamics = { path = "../tl-dynamics" }
+tl-features = { path = "../tl-features" }
+tl-graph = { path = "../tl-graph" }
+tl-ingest = { path = "../tl-ingest" }
+tl-predict = { path = "../tl-predict" }
+tl-scenarios = { path = "../tl-scenarios" }
+tl-server = { path = "../tl-server" }
+tl-taxonomy = { path = "../tl-taxonomy" }
+tl-types = { path = "../tl-types" }
+tl-verify = { path = "../tl-verify" }
