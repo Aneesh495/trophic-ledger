@@ -7,6 +7,8 @@ pub mod models;
 pub mod oracle;
 pub mod params;
 pub mod stability;
+pub mod stoichiometry;
+pub mod structural_stability;
 
 pub use integrator::{integrate_rk4, integrate_rk45, TrajectoryResult};
 pub use models::{build_system_from_web, eval_rhs, TrophicOdeSystem};
@@ -17,3 +19,8 @@ pub use stability::{
     propagate_transfer_uncertainty, RemovalOrder, RobustnessSummary, StabilityMetrics,
     TransferUncertaintySummary,
 };
+pub use stoichiometry::{
+    integrate_seasonal_stoichiometry, stoichiometric_transfer_multiplier,
+    SeasonalStoichiometryConfig, SeasonalTrajectorySummary,
+};
+pub use structural_stability::{estimate_structural_stability, StructuralStabilityReport};
