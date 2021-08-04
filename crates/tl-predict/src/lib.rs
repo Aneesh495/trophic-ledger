@@ -4,6 +4,8 @@
 
 pub mod benchmark;
 pub mod calibration;
+pub mod ensemble;
+pub mod gnn_message_passing;
 pub mod models;
 
 pub use benchmark::{
@@ -13,6 +15,11 @@ pub use calibration::{
     evaluate_predictions, CalibrationBin, CoverageBucketMetrics, EvaluationMetrics,
     IsotonicCalibrator, PlattCalibrator,
 };
+pub use ensemble::{
+    compute_ablation_importance, fit_split_conformal, ConformalBand, FeatureImportanceRow,
+    StackedEnsemble,
+};
+pub use gnn_message_passing::TrophicMessagePassingNet;
 pub use models::{
     sigmoid, train_relation_model, PredictorKind, TrainedRelationModel, TrainingReceipt,
 };
