@@ -3,10 +3,12 @@
 
 pub mod acceptance;
 pub mod neg_controls;
+pub mod provenance_audit;
 pub mod verifier;
 
 pub use acceptance::{
     generate_acceptance_bundle, AcceptanceBundle, GateStatus, UnitTimestampCheckReport,
 };
 pub use neg_controls::{run_semantic_negative_controls, NegativeControlCase, NegativeControlSuiteReport};
+pub use provenance_audit::{audit_ledger_provenance, DeepProvenanceAudit};
 pub use verifier::{verify_acceptance_bundle, VerificationCheck, VerificationReport};
