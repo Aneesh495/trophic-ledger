@@ -9,11 +9,14 @@ use std::sync::Arc;
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
 use tl_features::{extract_pair_features, CandidatePair, PairLabel, FEATURE_DIM};
 use tl_graph::{
-    compute_trophic_levels_with_uncertainty, compute_web_metrics, EdgeLayerFilter, FoodWeb,
+    analyze_ecological_flows, compare_web_to_null_ensemble, compute_trophic_levels_with_uncertainty,
+    compute_web_metrics, EdgeLayerFilter, FoodWeb, NullModelKind,
 };
 use tl_scenarios::{
-    run_conflicting_edge_demonstration, run_counterfactual_campaign, ScenarioIntervention,
+    replay_ecosystem_across_eras, run_conflicting_edge_demonstration, run_counterfactual_campaign,
+    simulate_sampling_process_distortions, ScenarioIntervention,
 };
+use tl_verify::audit_ledger_provenance;
 use tl_taxonomy::{build_taxon_tree, TaxonResolver};
 use tl_types::geo::Biome;
 use tl_types::provenance::EvidenceChannel;
@@ -95,6 +98,13 @@ pub fn handle_request(state: &AtlasState, mut req: Request) {
             json_ok(&outcome)
         }
         (&Method::Get, "/api/web/graph") => handle_web_graph(state, &params),
+        (&Method::Get, "/api/web/null_models") => handle_null_models(state, &params),
+        (&Method::Get, "/api/web/ena") => handle_ena(state, &params),
+        (&Method::Get, "/api/scenarios/replay") => handle_replay(state, &params),
+        (&Method::Get, "/api/scenarios/distortions") => handle_distortions(state, &params),
+        (&Method::Get, "/api/provenance/audit") => {
+            audit_ledger_provenance(&state.ledger).and_then(|report| json_ok(&report))
+        }
         (&Method::Get, "/api/edge/attribution") => handle_edge_attribution(state, &params),
         (&Method::Get, "/api/atlas/gaps") => json_ok(&state.observation_gaps),
         (&Method::Get, "/api/benchmark/summary") => json_ok(&serde_json::json!({
@@ -222,6 +232,61 @@ fn handle_web_graph(
         "nodes": web.nodes,
         "edges": web.edges,
     }))
+}
+
+fn handle_null_models(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let niche = compare_web_to_null_ensemble(&web, NullModelKind::NicheModel, 15, 42)?;
+    let config = compare_web_to_null_ensemble(&web, NullModelKind::DegreePreservingConfig, 15, 42)?;
+    json_ok(&serde_json::json!({ "niche": niche, "degree_preserving": config }))
+}
+
+fn handle_ena(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let report = analyze_ecological_flows(&web)?;
+    json_ok(&report)
+}
+
+fn handle_replay(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let report = replay_ecosystem_across_eras(&state.ledger, biome)?;
+    json_ok(&report)
+}
+
+fn handle_distortions(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let report = simulate_sampling_process_distortions(&state.ledger, biome)?;
+    json_ok(&report)
 }
 
 fn handle_edge_attribution(
