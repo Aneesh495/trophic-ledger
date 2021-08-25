@@ -223,10 +223,25 @@ pub fn build_labeled_pairs(
     }
 
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
+    let max_bench_positives = 1_200usize;
+    if pairs.len() > max_bench_positives {
+        pairs.sort_by(|a, b| {
+            b.source_id_priority()
+                .cmp(&a.source_id_priority())
+                .then_with(|| a.consumer_id.cmp(&b.consumer_id))
+                .then_with(|| a.resource_id.cmp(&b.resource_id))
+        });
+        let head_keep = 350.min(pairs.len());
+        let mut tail = pairs.split_off(head_keep);
+        tail.shuffle(&mut rng);
+        tail.truncate(max_bench_positives - head_keep);
+        pairs.extend(tail);
+    }
+
     measured_negs.shuffle(&mut rng);
     unlabeled_negs.shuffle(&mut rng);
 
-    let pos_count = pos_map.len().max(1);
+    let pos_count = pairs.len().max(1);
     let target_total_negs = ((pos_count as f64) * negative_ratio).round() as usize;
     let target_measured = (target_total_negs / 2).min(measured_negs.len());
     let target_unlabeled = target_total_negs
@@ -262,4 +277,18 @@ pub fn build_labeled_pairs(
         mean_propensity_weight: mean_w,
     };
     Ok((pairs, summary))
+}
+
+trait PairPriorityExt {
+    fn source_id_priority(&self) -> u8;
+}
+
+impl PairPriorityExt for CandidatePair {
+    fn source_id_priority(&self) -> u8 {
+        if self.survey_fold.starts_with("synth:") || self.realm != "unknown" {
+            2
+        } else {
+            1
+        }
+    }
 }
