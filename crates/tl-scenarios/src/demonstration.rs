@@ -95,7 +95,12 @@ pub fn run_conflicting_edge_demonstration(
         let mat = extract_pair_features(ledger, &[pair], &train_pos)?;
         let mut x = [0.0; FEATURE_DIM];
         for i in 0..FEATURE_DIM {
-            x[i] = (mat.rows[0][i] - model.feature_means[i]) / model.feature_stds[i].max(1e-6);
+            let std_i = if model.feature_stds[i] < 1e-3 {
+                1.0
+            } else {
+                model.feature_stds[i]
+            };
+            x[i] = ((mat.rows[0][i] - model.feature_means[i]) / std_i).clamp(-8.0, 8.0);
         }
         let logit = model.predict_logit(&x);
         let prob = model.predict_proba(&x);
