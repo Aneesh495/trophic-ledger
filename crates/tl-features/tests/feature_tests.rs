@@ -57,3 +57,80 @@ fn labeled_pairs_and_holdouts_enforce_disjoint_survey_folds() {
     standardize_splits(&mut matrix, &geo_split.train_indices);
     assert_eq!(matrix.rows.len(), pairs.len());
 }
+
+fn fold_pair(fold: &str, realm: &str, family: &str) -> tl_features::CandidatePair {
+    tl_features::CandidatePair {
+        consumer_id: tl_types::TaxonId("consumer".into()),
+        resource_id: tl_types::TaxonId("resource".into()),
+        label: PairLabel::ObservedPositive,
+        survey_fold: fold.into(),
+        realm: realm.into(),
+        consumer_family: family.into(),
+        consumer_coverage_obs: 1,
+        resource_coverage_obs: 1,
+        propensity_weight: 1.0,
+        effort_hours_joint: 1.0,
+    }
+}
+
+#[test]
+fn rejects_shared_fold_between_training_and_validation() {
+    use tl_features::{DatasetSplit, HoldoutKind};
+    let pairs = vec![fold_pair("f", "land", "A"), fold_pair("f", "land", "B")];
+    let split = DatasetSplit {
+        kind: HoldoutKind::SurveyFoldSplit,
+        description: "invalid shared fold".into(),
+        train_indices: vec![0],
+        val_indices: vec![1],
+        test_indices: vec![],
+    };
+    assert_eq!(verify_no_duplicate_folds(&pairs, &split).unwrap_err().code(),
+               ErrorCode::DuplicateFoldDetected);
+}
+
+#[test]
+fn geographic_and_taxonomic_splits_keep_repeated_folds_in_one_partition() {
+    let pairs = vec![
+        fold_pair("a", "land", "A"),
+        fold_pair("a", "land", "A"),
+        fold_pair("b", "land", "A"),
+        fold_pair("c", "marine", "B"),
+    ];
+    for split in [
+        build_geographic_holdout(&pairs, "marine").unwrap(),
+        build_taxon_holdout(&pairs, &["B"]).unwrap(),
+    ] {
+        assert_eq!(split.train_indices.contains(&0), split.train_indices.contains(&1));
+        assert_eq!(split.val_indices.contains(&0), split.val_indices.contains(&1));
+        assert_eq!(split.test_indices, vec![3]);
+        assert!(!split.train_indices.is_empty());
+        assert!(!split.val_indices.is_empty());
+    }
+    let mut reordered = pairs.clone();
+    reordered.reverse();
+    for (forward, reverse) in [
+        (build_geographic_holdout(&pairs, "marine").unwrap(),
+         build_geographic_holdout(&reordered, "marine").unwrap()),
+        (build_taxon_holdout(&pairs, &["B"]).unwrap(),
+         build_taxon_holdout(&reordered, &["B"]).unwrap()),
+    ] {
+        let folds = |values: &[tl_features::CandidatePair], indices: &[usize]| {
+            indices.iter().map(|&i| values[i].survey_fold.clone()).collect::<BTreeSet<_>>()
+        };
+        assert_eq!(folds(&pairs, &forward.train_indices), folds(&reordered, &reverse.train_indices));
+        assert_eq!(folds(&pairs, &forward.val_indices), folds(&reordered, &reverse.val_indices));
+    }
+}
+
+#[test]
+fn geographic_holdout_excludes_nonheld_rows_in_test_folds() {
+    let pairs = vec![
+        fold_pair("mixed", "land", "A"),
+        fold_pair("mixed", "marine", "B"),
+        fold_pair("train", "land", "A"),
+    ];
+    let split = build_geographic_holdout(&pairs, "marine").unwrap();
+    assert_eq!(split.test_indices, vec![1]);
+    assert_eq!(split.train_indices, vec![2]);
+    assert!(split.val_indices.is_empty());
+}
