@@ -69,3 +69,36 @@ fn transfer_uncertainty_and_removal_robustness_differentiate_strategies() {
     let rk4 = integrate_rk4(&build_system_from_web(&web, params).unwrap()).unwrap();
     assert!(rk4.total_final_biomass > 0.0);
 }
+
+#[test]
+fn rk4_ends_at_declared_horizon_and_integrates_fractional_last_step() {
+    let web = FoodWeb::from_raw_edges("one-basal", &["Basal"], &[]);
+    for horizon in [0.25, 0.2, 0.05, 0.0, 0.3] {
+        let params = DynamicsParameters {
+            family: DynamicsFamily::GeneralizedLotkaVolterra,
+            horizon_years: horizon,
+            dt_years: 0.1,
+            ..Default::default()
+        };
+        let sys = build_system_from_web(&web, params).unwrap();
+        let traj = integrate_rk4(&sys).unwrap();
+        let b0 = sys.initial_biomass[0];
+        let k = sys.carrying_capacity[0];
+        let rate = sys.growth_or_mortality[0];
+        let expected = k / (1.0 + (k / b0 - 1.0) * (-rate * horizon).exp());
+        assert_eq!(traj.times.last().copied(), Some(horizon));
+        assert!(traj.times.windows(2).all(|w| w[0] < w[1]));
+        assert!((traj.final_biomass[0] - expected).abs() <= 2e-5 * expected.max(1.0),
+                "actual {} expected {}", traj.final_biomass[0], expected);
+    }
+}
+
+#[test]
+fn rk4_rejects_invalid_time_parameters() {
+    let web = FoodWeb::from_raw_edges("one-basal", &["Basal"], &[]);
+    for (horizon, dt) in [(1.0, 0.0), (1.0, -0.1), (-1.0, 0.1), (f64::NAN, 0.1), (1.0, f64::INFINITY)] {
+        let params = DynamicsParameters { horizon_years: horizon, dt_years: dt, ..Default::default() };
+        let sys = build_system_from_web(&web, params).unwrap();
+        assert!(integrate_rk4(&sys).is_err());
+    }
+}
