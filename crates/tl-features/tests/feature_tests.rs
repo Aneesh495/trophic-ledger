@@ -134,3 +134,28 @@ fn geographic_holdout_excludes_nonheld_rows_in_test_folds() {
     assert_eq!(split.train_indices, vec![2]);
     assert!(split.val_indices.is_empty());
 }
+
+#[test]
+fn verifier_rejects_invalid_or_repeated_rows_with_typed_diagnostics() {
+    use tl_features::{DatasetSplit, HoldoutKind};
+    let pairs = vec![fold_pair("train", "land", "A"), fold_pair("test", "marine", "B")];
+    let mut split = DatasetSplit {
+        kind: HoldoutKind::SurveyFoldSplit,
+        description: "synthetic index boundary".into(),
+        train_indices: vec![0],
+        val_indices: vec![],
+        test_indices: vec![1],
+    };
+    verify_no_duplicate_folds(&pairs, &split).unwrap();
+    split.train_indices.push(0);
+    assert_eq!(verify_no_duplicate_folds(&pairs, &split).unwrap_err().code(),
+              ErrorCode::VerificationMismatch);
+    split.train_indices = vec![0];
+    split.val_indices = vec![pairs.len()];
+    assert_eq!(verify_no_duplicate_folds(&pairs, &split).unwrap_err().code(),
+              ErrorCode::VerificationMismatch);
+    split.val_indices.clear();
+    split.train_indices.push(1);
+    assert_eq!(verify_no_duplicate_folds(&pairs, &split).unwrap_err().code(),
+              ErrorCode::DuplicateFoldDetected);
+}
