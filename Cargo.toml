@@ -3,9 +3,12 @@ resolver = "2"
 members = [
   "crates/tl-types",
   "crates/tl-taxonomy",
+  "crates/tl-spatial",
+  "crates/tl-traits",
   "crates/tl-ingest",
   "crates/tl-graph",
   "crates/tl-dynamics",
+  "crates/tl-sim",
   "crates/tl-features",
   "crates/tl-predict",
   "crates/tl-scenarios",

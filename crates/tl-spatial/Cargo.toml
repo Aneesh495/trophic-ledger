@@ -1,0 +1,9 @@
+[package]
+name = "tl-spatial"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+tl-types = { path = "../tl-types" }

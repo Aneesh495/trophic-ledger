@@ -946,10 +946,33 @@ dependencies = [
  "tl-ingest",
  "tl-predict",
  "tl-scenarios",
+ "tl-sim",
+ "tl-spatial",
  "tl-taxonomy",
+ "tl-traits",
  "tl-types",
  "tl-verify",
  "ureq",
+]
+
+[[package]]
+name = "tl-sim"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tl-dynamics",
+ "tl-graph",
+ "tl-spatial",
+ "tl-traits",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-spatial"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tl-types",
 ]
 
 [[package]]
@@ -958,6 +981,15 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-traits"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tl-taxonomy",
  "tl-types",
 ]
 

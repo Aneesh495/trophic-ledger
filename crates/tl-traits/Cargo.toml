@@ -1,0 +1,10 @@
+[package]
+name = "tl-traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+tl-taxonomy = { path = "../tl-taxonomy" }
+tl-types = { path = "../tl-types" }
