@@ -6,6 +6,7 @@ pub mod flow_analysis;
 pub mod metrics;
 pub mod null_models;
 pub mod oracle;
+pub mod spectral;
 pub mod trophic_level;
 pub mod web;
 
@@ -18,6 +19,7 @@ pub use null_models::{
     rewire_degree_preserving, NullModelBenchmark, NullModelKind,
 };
 pub use oracle::{verify_graph_against_oracle, GraphOracleReport};
+pub use spectral::{compute_trophic_incoherence, TrophicIncoherenceReport};
 pub use trophic_level::{
     compute_trophic_levels, compute_trophic_levels_with_uncertainty, TrophicLevelEstimate,
 };

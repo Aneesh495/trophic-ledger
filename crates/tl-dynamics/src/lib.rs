@@ -2,6 +2,7 @@
 //! integration, Jacobian community-matrix stability, transfer-efficiency uncertainty,
 //! Dunne et al. (2002) sequential removal robustness, and an independent stability oracle.
 
+pub mod bifurcation;
 pub mod integrator;
 pub mod models;
 pub mod oracle;
@@ -10,6 +11,9 @@ pub mod stability;
 pub mod stoichiometry;
 pub mod structural_stability;
 
+pub use bifurcation::{
+    sweep_enrichment_bifurcation, EnrichmentBifurcationPoint, EnrichmentSweepReport,
+};
 pub use integrator::{integrate_rk4, integrate_rk45, TrajectoryResult};
 pub use models::{build_system_from_web, eval_rhs, TrophicOdeSystem};
 pub use oracle::{verify_stability_against_oracle, StabilityOracleReport};
