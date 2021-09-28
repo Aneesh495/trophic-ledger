@@ -14,7 +14,10 @@ tl-graph = { path = "../tl-graph" }
 tl-ingest = { path = "../tl-ingest" }
 tl-predict = { path = "../tl-predict" }
 tl-scenarios = { path = "../tl-scenarios" }
+tl-sim = { path = "../tl-sim" }
+tl-spatial = { path = "../tl-spatial" }
 tl-taxonomy = { path = "../tl-taxonomy" }
+tl-traits = { path = "../tl-traits" }
 tl-types = { path = "../tl-types" }
 tl-verify = { path = "../tl-verify" }
 

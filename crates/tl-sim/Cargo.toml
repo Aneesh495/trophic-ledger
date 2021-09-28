@@ -1,0 +1,13 @@
+[package]
+name = "tl-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+tl-dynamics = { path = "../tl-dynamics" }
+tl-graph = { path = "../tl-graph" }
+tl-spatial = { path = "../tl-spatial" }
+tl-traits = { path = "../tl-traits" }
+tl-types = { path = "../tl-types" }

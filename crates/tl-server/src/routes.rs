@@ -7,14 +7,19 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::Arc;
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
+use tl_dynamics::{sweep_enrichment_bifurcation, DynamicsParameters};
 use tl_features::{extract_pair_features, CandidatePair, PairLabel, FEATURE_DIM};
 use tl_graph::{
-    analyze_ecological_flows, compare_web_to_null_ensemble, compute_trophic_levels_with_uncertainty,
-    compute_web_metrics, EdgeLayerFilter, FoodWeb, NullModelKind,
+    analyze_ecological_flows, compare_web_to_null_ensemble, compute_trophic_incoherence,
+    compute_trophic_levels_with_uncertainty, compute_web_metrics, EdgeLayerFilter, FoodWeb,
+    NullModelKind,
 };
 use tl_scenarios::{
     replay_ecosystem_across_eras, run_conflicting_edge_demonstration, run_counterfactual_campaign,
     simulate_sampling_process_distortions, ScenarioIntervention,
+};
+use tl_sim::{
+    simulate_adaptive_rewiring, simulate_metacommunity, MetacommunityConfig, MetacommunityPatch,
 };
 use tl_verify::audit_ledger_provenance;
 use tl_taxonomy::{build_taxon_tree, TaxonResolver};
@@ -100,6 +105,10 @@ pub fn handle_request(state: &AtlasState, mut req: Request) {
         (&Method::Get, "/api/web/graph") => handle_web_graph(state, &params),
         (&Method::Get, "/api/web/null_models") => handle_null_models(state, &params),
         (&Method::Get, "/api/web/ena") => handle_ena(state, &params),
+        (&Method::Get, "/api/web/incoherence") => handle_incoherence(state, &params),
+        (&Method::Get, "/api/dynamics/bifurcation") => handle_bifurcation(state, &params),
+        (&Method::Get, "/api/sim/metacommunity") => handle_metacommunity(state, &params),
+        (&Method::Get, "/api/sim/rewiring") => handle_rewiring(state, &params),
         (&Method::Get, "/api/scenarios/replay") => handle_replay(state, &params),
         (&Method::Get, "/api/scenarios/distortions") => handle_distortions(state, &params),
         (&Method::Get, "/api/provenance/audit") => {
@@ -286,6 +295,107 @@ fn handle_distortions(
 ) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
     let biome = params.get("biome").and_then(|s| parse_biome_param(s));
     let report = simulate_sampling_process_distortions(&state.ledger, biome)?;
+    json_ok(&report)
+}
+
+fn handle_incoherence(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let report = compute_trophic_incoherence(&web)?;
+    json_ok(&report)
+}
+
+fn handle_bifurcation(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let k_vals = [25.0, 50.0, 80.0, 120.0, 175.0, 240.0];
+    let report = sweep_enrichment_bifurcation(&web, &DynamicsParameters::default(), &k_vals)?;
+    json_ok(&report)
+}
+
+fn handle_metacommunity(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let patches = vec![
+        MetacommunityPatch {
+            patch_id: "CoreRefuge".into(),
+            lat: 44.6,
+            lon: -110.5,
+            habitat_quality: 1.25,
+            dispersal_barrier: false,
+        },
+        MetacommunityPatch {
+            patch_id: "BufferCorridor".into(),
+            lat: 44.8,
+            lon: -110.2,
+            habitat_quality: 0.90,
+            dispersal_barrier: false,
+        },
+        MetacommunityPatch {
+            patch_id: "FragmentedEdge".into(),
+            lat: 45.1,
+            lon: -109.7,
+            habitat_quality: 0.55,
+            dispersal_barrier: false,
+        },
+    ];
+    let disp: Vec<f64> = web
+        .nodes
+        .iter()
+        .map(|nd| state.ledger.traits.get_or_impute(&nd.taxon_id, &state.ledger.taxonomy).dispersal_km)
+        .collect();
+    let report = simulate_metacommunity(&web, &patches, &disp, &MetacommunityConfig::default())?;
+    json_ok(&report)
+}
+
+fn handle_rewiring(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let report = simulate_adaptive_rewiring(&web, &DynamicsParameters::default(), 0.45)?;
     json_ok(&report)
 }
 
