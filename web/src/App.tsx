@@ -2,14 +2,18 @@ import React, { useEffect, useState } from 'react';
 import { api } from './api';
 import { BenchmarkPanel } from './components/BenchmarkPanel';
 import { CalibrationDiagnostics } from './components/CalibrationDiagnostics';
+import { DynamicsTrajectoryChart } from './components/DynamicsTrajectoryChart';
 import { EdgeAttributionPanel } from './components/EdgeAttributionPanel';
 import { EnaAndNullPanel } from './components/EnaAndNullPanel';
 import { EraTurnoverView } from './components/EraTurnoverView';
 import { FoodWebCanvas } from './components/FoodWebCanvas';
 import { GapAtlasMap } from './components/GapAtlasMap';
+import { HypothesisStudio } from './components/HypothesisStudio';
+import { MetacommunityPanel } from './components/MetacommunityPanel';
 import { ProvenanceLedgerTable } from './components/ProvenanceLedgerTable';
 import { ScenarioLab } from './components/ScenarioLab';
 import { TaxonExplorer } from './components/TaxonExplorer';
+import { TaxonTraitInspector } from './components/TaxonTraitInspector';
 import type {
   AtlasSummary,
   BenchmarkSummaryPayload,
@@ -196,11 +200,27 @@ export const App: React.FC = () => {
       )}
 
       {tab === 'ledger' && <ProvenanceLedgerTable />}
-      {tab === 'taxa' && <TaxonExplorer tree={tree} />}
+      {tab === 'taxa' && (
+        <>
+          <TaxonExplorer tree={tree} />
+          <TaxonTraitInspector nodes={graph?.nodes ?? []} />
+        </>
+      )}
       {tab === 'map' && <GapAtlasMap gaps={gaps} />}
       {tab === 'eras' && <EraTurnoverView biome={biome} />}
-      {tab === 'ena' && <EnaAndNullPanel biome={biome} />}
-      {tab === 'scenarios' && <ScenarioLab biome={biome} nodes={graph?.nodes ?? []} />}
+      {tab === 'ena' && (
+        <>
+          <EnaAndNullPanel biome={biome} />
+          <DynamicsTrajectoryChart biome={biome} />
+        </>
+      )}
+      {tab === 'scenarios' && (
+        <>
+          <ScenarioLab biome={biome} nodes={graph?.nodes ?? []} />
+          <MetacommunityPanel biome={biome} />
+          <HypothesisStudio />
+        </>
+      )}
       {tab === 'benchmarks' && (
         <>
           <BenchmarkPanel benchmark={benchmark} />
