@@ -1,0 +1,64 @@
+{
+  "schema_version": "trophic-statistical-tests/v1",
+  "ml_holdout_contrast": {
+    "test_name": "Wilcoxon_GraphTraitMLP_vs_AbundanceTaxonomy_AUROC",
+    "baseline_mean_auroc": 0.5469522852415266,
+    "mlp_mean_auroc": 0.5953555126461655,
+    "statistic": 2.5,
+    "p_value": 1.0
+  },
+  "effort_sweep_monotonicity": {
+    "test_name": "Spearman_Effort_vs_Calibrated_Probability",
+    "efforts": [
+      0.25,
+      1.0,
+      4.0,
+      8.0
+    ],
+    "probabilities": [
+      0.999946507041137,
+      0.5514631260032927,
+      0.0049198986945301676,
+      0.0026951816593682202
+    ],
+    "logits": [
+      11.344350081108574,
+      0.1637374087157532,
+      -6.241032123323272,
+      -6.942401389187184
+    ],
+    "spearman_rho_prob": -1.0,
+    "p_value_prob": 0.0,
+    "spearman_rho_logit": -1.0,
+    "p_value_logit": 0.0
+  },
+  "biome_tl_connectance": {
+    "test_name": "Spearman_Connectance_vs_MaxTL_Across_Biomes",
+    "biomes": [
+      "forest",
+      "lake",
+      "kelp",
+      "estuary"
+    ],
+    "connectance": [
+      0.0019772556402105125,
+      0.0004515345902228122,
+      0.0035908484661947267,
+      0.007163542142966012
+    ],
+    "max_trophic_level": [
+      3.65625,
+      5.0,
+      3.0,
+      3.0
+    ],
+    "modularity_q": [
+      0.8347933524274995,
+      0.7342758064973176,
+      0.9207659029001813,
+      0.8755547337278128
+    ],
+    "spearman_rho": -0.9486832980505139,
+    "p_value": 0.05131670194948613
+  }
+}

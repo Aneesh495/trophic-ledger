@@ -1,0 +1,20 @@
+{
+  "schema_version": "sklearn-parity/v1",
+  "models": {
+    "sklearn_logistic": {
+      "mean_auroc": 1.0,
+      "mean_brier": 0.010768035535776498,
+      "folds_evaluated": 1
+    },
+    "sklearn_mlp": {
+      "mean_auroc": 1.0,
+      "mean_brier": 0.03820874941114194,
+      "folds_evaluated": 1
+    },
+    "sklearn_hist_gbdt": {
+      "mean_auroc": 1.0,
+      "mean_brier": 0.013288574454048572,
+      "folds_evaluated": 1
+    }
+  }
+}
