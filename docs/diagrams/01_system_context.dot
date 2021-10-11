@@ -1,0 +1,17 @@
+digraph system_context {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+  edge [color="#475569", fontname="Helvetica", fontsize=10];
+
+  n0 [label="Occurrence & Interaction Inputs\n(GloBI, GBIF, Survey CSV, Traits)", fillcolor="#ecfdf5"];
+  n1 [label="Taxonomy & Separated Evidence Graph\n(tl-taxonomy, tl-ingest)", fillcolor="#eff6ff"];
+  n2 [label="Food Web, Dynamics & Predictor\n(tl-graph, tl-dynamics, tl-features, tl-predict)", fillcolor="#fefce8"];
+  n3 [label="Atlas UI, CLI & Counterfactual Lab\n(tl-scenarios, tl-server, tl-cli, web/)", fillcolor="#f5f3ff"];
+  V [label="Independent Evidence Verifier\n(tl-verify: G01-G06 & NC01-NC05)", fillcolor="#fff1f2", color="#be123c"];
+
+  n0 -> n1 [label="license + sensitivity check"];
+  n1 -> n2 [label="DirectFeeding vs Citations"];
+  n2 -> n3 [label="calibrated P + ATN/GLV"];
+  n0 -> V [style=dashed, label="raw shard hashes"];
+  n3 -> V [style=dashed, label="oracles & receipts"];
+}

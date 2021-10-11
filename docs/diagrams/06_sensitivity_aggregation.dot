@@ -1,0 +1,17 @@
+digraph sensitivity_aggregation {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  coord [label="SpatialCoordinate (lat, lon)"];
+  tier [label="SensitivityTier Check\n(Curated List + GBIF IUCN)"];
+  pub [label="Public Taxon\n0.25 deg grid", fillcolor="#dcfce7"];
+  sens [label="Sensitive Taxon\n>= 1.0 deg grid, raw=None", fillcolor="#fef3c7"];
+  crit [label="Critically Protected\n>= 2.0 deg grid, raw=None", fillcolor="#ffe4e6"];
+  verify [label="verify_sensitivity_policy()\nBlocks Point Leaks", fillcolor="#eff6ff"];
+
+  coord -> tier;
+  tier -> pub;
+  tier -> sens;
+  tier -> crit;
+  {pub sens crit} -> verify;
+}

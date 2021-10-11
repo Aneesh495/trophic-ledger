@@ -1,0 +1,13 @@
+digraph ingestion_and_sharding {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  stream [label="Bounded HTTP Stream\n(GloBI TSV.gz / API / GBIF)"];
+  lic [label="validate_source_license()\nReject Restricted"];
+  sens [label="GeneralizedLocation\nStrip Raw Sensitive Coords"];
+  dedup [label="InteractionDeduplicator\n+ IngestCheckpoint"];
+  stage [label="StagingGuard (*.staging)\nWrite Shards & SHA-256"];
+  commit [label="Atomic Swap -> data/ledger/\n(manifest.json + corpus_summary.json)", fillcolor="#dcfce7"];
+
+  stream -> lic -> sens -> dedup -> stage -> commit;
+}

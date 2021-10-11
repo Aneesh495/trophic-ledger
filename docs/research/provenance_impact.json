@@ -1,0 +1,19 @@
+{
+  "total_interactions": 102783,
+  "by_channel": {
+    "CoOccurrence": 6,
+    "DirectFeeding": 95350,
+    "LiteratureCitation": 7427
+  },
+  "forest_direct_links": 334,
+  "forest_citation_inflated_links": 336,
+  "forest_connectance_direct": 0.0019772556402105125,
+  "forest_connectance_citation_inflated": 0.001979451409180884,
+  "conflicting_edge": "TL:Vulpes_vulpes->TL:Odocoileus_hemionus",
+  "conflicting_edge_direct_feeding_count": 1,
+  "conflicting_edge_co_occurrence_count": 6,
+  "conflicting_edge_citation_count": 4,
+  "effort_025x_prob": 0.999946507041137,
+  "effort_800x_prob": 0.0026951816593682202,
+  "probability_shift": -0.9972513253817687
+}

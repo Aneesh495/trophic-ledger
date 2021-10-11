@@ -1,0 +1,12 @@
+digraph web_atlas_and_cli_wiring {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  core [label="Shared Rust Domain Core\n(tl-taxonomy .. tl-verify)", fillcolor="#eff6ff"];
+  cli [label="trophic CLI (tl-cli)\nbootstrap, web, train, demo, verify"];
+  srv [label="Atlas HTTP Server (tl-server)\n/api/web/*, /api/edge/*, /api/scenarios/*"];
+  ui [label="React + TypeScript Web Atlas (web/)\nGraph, Taxon Tree, Gap Map, Era Slider, Demo", fillcolor="#f5f3ff"];
+
+  core -> cli;
+  core -> srv -> ui;
+}

@@ -1,0 +1,22 @@
+digraph taxon_resolution {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  input [label="Raw Taxon String + Year + Kingdom Hint"];
+  noise [label="is_citation_or_url_noise()"];
+  reject [label="Drop Token & Log Stats", fillcolor="#ffe4e6"];
+  norm [label="normalize_scientific_name()\nStrip authors, cf./aff."];
+  exact [label="Exact Index Lookup\n(Accepted / Synonym / Homonym)"];
+  genus [label="Genus Fallback\n(RankMismatch flag)"];
+  fuzzy [label="TrigramIndex Search\n(FuzzyCandidate flag)"];
+  out [label="ResolutionOutcome\n(TaxonId, Confidence, AmbiguityFlags)", fillcolor="#dcfce7"];
+
+  input -> noise;
+  noise -> reject [label="URL / DOI / citation"];
+  noise -> norm [label="valid token"];
+  norm -> exact;
+  exact -> out [label="match"];
+  exact -> genus [label="miss"];
+  genus -> fuzzy [label="miss"];
+  fuzzy -> out;
+}

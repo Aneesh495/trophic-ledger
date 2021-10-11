@@ -1,0 +1,13 @@
+digraph ml_feature_pipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  pairs [label="CandidatePairs\n(Positives / Measured Neg / Unlabeled)"];
+  split [label="Disjoint Splits\n(Geographic, Taxon, Survey-Fold)"];
+  feat [label="18-Dim Vectorizer + SVD\n(Fit Strictly on Train Edges)"];
+  models [label="Predictors (3+ Seeds)\nLogistic / Bilinear / MLP / GBDT / PU-GNN"];
+  cal [label="Platt / Isotonic Calibration\n+ Split Conformal Bands"];
+  eval [label="Benchmarks\nAUROC, ECE, P@10%, Coverage Buckets", fillcolor="#dcfce7"];
+
+  pairs -> split -> feat -> models -> cal -> eval;
+}

@@ -1,0 +1,14 @@
+digraph trophic_level_oracle {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  web [label="FoodWeb (diet_matrix, diet_sd_matrix)"];
+  lu [label="Primary Solver\nGaussian Elimination (I - D) TL = 1"];
+  mc [label="Dirichlet / Log-Normal MC\n95% TL Uncertainty Intervals"];
+  jacobi [label="Independent Graph Oracle\nJacobi Fixed-Point + Floyd-Warshall"];
+  cmp [label="verify_graph_against_oracle()\nMax Diff <= 1e-6", fillcolor="#dcfce7"];
+
+  web -> lu -> cmp;
+  web -> mc;
+  web -> jacobi -> cmp;
+}

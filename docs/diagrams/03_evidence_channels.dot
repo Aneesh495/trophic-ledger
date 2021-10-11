@@ -1,0 +1,19 @@
+digraph evidence_channels {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  raw [label="Raw Interaction Record"];
+  df [label="DirectFeeding\n(Gut, Isotope, Observation)", fillcolor="#dcfce7"];
+  co [label="CoOccurrence\n(Camera, Spatial Overlap)", fillcolor="#fef3c7"];
+  lit [label="LiteratureCitation\n(Monograph, Review)", fillcolor="#ede9fe"];
+  hyp [label="ModelHypothesis\n(MLP / GBDT / PU-GNN)", fillcolor="#e0f2fe"];
+  web [label="Trophic Food Web\n(Default: DirectFeedingOnly)", fillcolor="#f1f5f9"];
+  guard [label="verify_separation()\nRejects Confidence Laundering", fillcolor="#ffe4e6", color="#be123c"];
+
+  raw -> df;
+  raw -> co;
+  raw -> lit;
+  hyp -> guard;
+  df -> web [label="feeds trophic weights"];
+  {df co lit} -> guard;
+}

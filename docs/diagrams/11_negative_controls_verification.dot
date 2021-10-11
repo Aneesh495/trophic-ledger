@@ -1,0 +1,14 @@
+digraph negative_controls_verification {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  bundle [label="Valid Acceptance Bundle"];
+  nc1 [label="NC01: Confidence Laundering\n+ Recomputed Hashes", fillcolor="#ffe4e6"];
+  nc2 [label="NC02: Duplicate Survey Fold\n+ Recomputed Hashes", fillcolor="#ffe4e6"];
+  nc3 [label="NC03: Sensitive Point Leak\n+ Recomputed Hashes", fillcolor="#ffe4e6"];
+  nc4 [label="NC04: Fabricated Interaction\n+ Recomputed Hashes", fillcolor="#ffe4e6"];
+  nc5 [label="NC05: Restricted License\n+ Recomputed Hashes", fillcolor="#ffe4e6"];
+  ver [label="verify_acceptance_bundle()\nRejects All 5 Controls", fillcolor="#dcfce7"];
+
+  bundle -> {nc1 nc2 nc3 nc4 nc5} -> ver;
+}

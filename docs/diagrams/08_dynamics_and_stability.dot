@@ -1,0 +1,16 @@
+digraph dynamics_and_stability {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  web [label="FoodWeb + FunctionalTraits"];
+  atn [label="ATN ODE (Metabolic M^-0.25 + Holling II/III)"];
+  glv [label="GLV Reference ODE (Mass-Action)"];
+  rk [label="RK4 & Adaptive Dormand-Prince RK45"];
+  jac [label="Finite-Diff Jacobian J + QR Eigenvalues"];
+  stab [label="Stability & Structural Domain\nRe(lambda_max), Omega, Dunne R50"];
+  oracle [label="Stability Oracle\nRK4 vs RK45 + Trace Identity + Gershgorin", fillcolor="#dcfce7"];
+
+  web -> {atn glv} -> rk -> jac -> stab;
+  rk -> oracle;
+  jac -> oracle;
+}

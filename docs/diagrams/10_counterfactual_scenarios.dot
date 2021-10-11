@@ -1,0 +1,12 @@
+digraph counterfactual_scenarios {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica"];
+
+  intv [label="Interventions\n(Removal, Producer Shock, Warming)"];
+  fam1 [label="ATN Parameter Family"];
+  fam2 [label="GLV Parameter Family"];
+  boot [label="Bootstrap Edge-Weight & Assimilation Draws"];
+  out [label="ScenarioOutcome\nPreserves Contrary & Null Cascades", fillcolor="#fefce8"];
+
+  intv -> {fam1 fam2} -> boot -> out;
+}

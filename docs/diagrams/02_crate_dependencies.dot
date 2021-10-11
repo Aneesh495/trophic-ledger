@@ -1,0 +1,28 @@
+digraph crate_dependencies {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#1e293b", fontname="Helvetica"];
+  edge [color="#64748b"];
+
+  types [label="tl-types"];
+  taxonomy [label="tl-taxonomy"];
+  ingest [label="tl-ingest"];
+  n_graph [label="tl-graph"];
+  dynamics [label="tl-dynamics"];
+  features [label="tl-features"];
+  predict [label="tl-predict"];
+  scenarios [label="tl-scenarios"];
+  verify [label="tl-verify"];
+  server [label="tl-server"];
+  cli [label="tl-cli"];
+
+  taxonomy -> types;
+  ingest -> {types taxonomy};
+  n_graph -> {types ingest};
+  dynamics -> {types n_graph};
+  features -> {types taxonomy ingest n_graph};
+  predict -> {types features ingest};
+  scenarios -> {types taxonomy ingest n_graph dynamics features predict};
+  verify -> {types taxonomy ingest n_graph dynamics features predict scenarios};
+  server -> {types taxonomy ingest n_graph dynamics features predict scenarios verify};
+  cli -> {types taxonomy ingest n_graph dynamics features predict scenarios verify server};
+}
