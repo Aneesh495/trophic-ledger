@@ -59,5 +59,5 @@ All 12 editable Graphviz sources live in `docs/diagrams/` alongside rendered `.s
 ## 4. Performance, Failure Recovery, and Degraded Semantics
 
 - **Memory and transfer bounds**: `ResourceBounds` caps HTTP streaming transfer (`max_transfer_bytes`), shard size (`max_shard_records = 25,000`), and local disk footprint (`<= 5 GB`).
-- **Crash recovery**: `StagingGuard` writes new ledger shards into a temporary staging folder and cleans up automatically if an error occurs before `commit_into`. `IngestCheckpoint` stores SHA-256 verified resume offsets.
+- **Crash recovery**: `StagingGuard` writes new ledger shards into a temporary staging folder and cleans up automatically if an error occurs before `commit_into`. `IngestCheckpoint` stores SHA-256 verified continuation offsets.
 - **Degraded modes**: If live GloBI/GBIF endpoints are offline or rate-limited, `trophic bootstrap` falls back cleanly to the deterministic multi-biome synthetic corpus without mixing external claims. If a pure closed cycle lacks a basal anchor, `tl-graph` applies `0.98` cycle damping and flags non-trivial SCCs explicitly.

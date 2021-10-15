@@ -33,5 +33,5 @@ cargo build --release -p tl-cli
 ## 3. Failure and Recovery Semantics
 
 - **Interrupted write**: `StagingGuard` drops any uncommitted `*.staging` directory while keeping the prior committed `data/ledger/` intact.
-- **Interrupted multi-batch ingest**: `IngestCheckpoint` stores atomically verified byte offsets and SHA-256 checksums so interrupted jobs resume without duplicating `record_id` values.
+- **Interrupted multi-batch ingest**: `IngestCheckpoint` stores atomically verified byte offsets and SHA-256 checksums so interrupted jobs continue without duplicating `record_id` values.
 - **Verification failure**: `trophic verify` exits with status code `1` and emits a structured JSON error (`code`, `message`) identifying the exact hash mismatch, confidence laundering violation, duplicate survey fold, or sensitive coordinate leak.
