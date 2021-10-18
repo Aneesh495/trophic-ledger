@@ -843,16 +843,32 @@ dependencies = [
  "clap",
  "serde",
  "serde_json",
+ "tl-diagnostics",
  "tl-dynamics",
  "tl-features",
  "tl-graph",
  "tl-ingest",
+ "tl-isotopes",
  "tl-predict",
  "tl-scenarios",
  "tl-server",
+ "tl-spatial",
  "tl-taxonomy",
+ "tl-timeseries",
  "tl-types",
  "tl-verify",
+]
+
+[[package]]
+name = "tl-diagnostics"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-spatial",
+ "tl-traits",
+ "tl-types",
 ]
 
 [[package]]
@@ -899,9 +915,22 @@ dependencies = [
  "rand_chacha",
  "serde",
  "serde_json",
+ "tl-spatial",
  "tl-taxonomy",
  "tl-types",
  "ureq",
+]
+
+[[package]]
+name = "tl-isotopes"
+version = "0.1.0"
+dependencies = [
+ "rand",
+ "rand_chacha",
+ "serde",
+ "serde_json",
+ "tl-traits",
+ "tl-types",
 ]
 
 [[package]]
@@ -940,15 +969,18 @@ dependencies = [
  "serde",
  "serde_json",
  "tiny_http",
+ "tl-diagnostics",
  "tl-dynamics",
  "tl-features",
  "tl-graph",
  "tl-ingest",
+ "tl-isotopes",
  "tl-predict",
  "tl-scenarios",
  "tl-sim",
  "tl-spatial",
  "tl-taxonomy",
+ "tl-timeseries",
  "tl-traits",
  "tl-types",
  "tl-verify",
@@ -977,6 +1009,15 @@ dependencies = [
 
 [[package]]
 name = "tl-taxonomy"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-timeseries"
 version = "0.1.0"
 dependencies = [
  "serde",
