@@ -1,0 +1,13 @@
+[package]
+name = "tl-diagnostics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tl-graph = { path = "../tl-graph" }
+tl-spatial = { path = "../tl-spatial" }
+tl-traits = { path = "../tl-traits" }
+tl-types = { path = "../tl-types" }
