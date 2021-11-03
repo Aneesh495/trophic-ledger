@@ -152,11 +152,16 @@ pub fn parse_gbif_search_json(
             .as_deref()
             .and_then(|d| TimestampUtc::parse_flexible(d).ok())
             .unwrap_or_else(|| TimestampUtc::parse_flexible("2020-01-01").unwrap());
-        let biome = row
+        let mut biome = row
             .locality
             .as_deref()
             .map(Biome::classify_text)
             .unwrap_or(Biome::Unknown);
+        if biome == Biome::Unknown {
+            if let (Some(la), Some(lo)) = (row.decimal_latitude, row.decimal_longitude) {
+                biome = tl_spatial::classify_coordinate_biome(la, lo, row.kingdom.as_deref());
+            }
+        }
         let obs_key = row
             .key
             .map(|k| format!("GBIF-{}", k))

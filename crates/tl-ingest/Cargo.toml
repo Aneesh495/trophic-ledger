@@ -10,6 +10,7 @@ rand.workspace = true
 rand_chacha.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+tl-spatial = { path = "../tl-spatial" }
 tl-taxonomy = { path = "../tl-taxonomy" }
 tl-types = { path = "../tl-types" }
 ureq.workspace = true

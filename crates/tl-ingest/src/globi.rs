@@ -226,16 +226,21 @@ pub fn ingest_globi_tsv_reader<R: Read>(
             .as_deref()
             .and_then(|d| TimestampUtc::parse_flexible(d).ok());
 
-        let locality = non_empty(get_col(&cols, &col_idx, "localityName"));
-        let biome = locality
-            .as_deref()
-            .map(Biome::classify_text)
-            .unwrap_or(Biome::Unknown);
-
         let lat = non_empty(get_col(&cols, &col_idx, "decimalLatitude"))
             .and_then(|s| s.parse::<f64>().ok());
         let lon = non_empty(get_col(&cols, &col_idx, "decimalLongitude"))
             .and_then(|s| s.parse::<f64>().ok());
+
+        let locality = non_empty(get_col(&cols, &col_idx, "localityName"));
+        let mut biome = locality
+            .as_deref()
+            .map(Biome::classify_text)
+            .unwrap_or(Biome::Unknown);
+        if biome == Biome::Unknown {
+            if let (Some(la), Some(lo)) = (lat, lon) {
+                biome = tl_spatial::classify_coordinate_biome(la, lo, src_path.as_deref());
+            }
+        }
 
         let sensitive =
             resolver.snapshot().is_sensitive(&src_tid) || resolver.snapshot().is_sensitive(&tgt_tid);

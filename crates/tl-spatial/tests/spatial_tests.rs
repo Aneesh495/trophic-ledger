@@ -1,6 +1,6 @@
 use tl_spatial::{
     audit_spatial_k_anonymity, classify_coordinate_biome, compute_effort_kde_surface,
-    compute_morans_i, mask_sensitive_grid_batch, DiscreteGridIndex,
+    compute_getis_ord_hotspots, compute_morans_i, mask_sensitive_grid_batch, DiscreteGridIndex,
 };
 use tl_types::geo::{Biome, GeneralizedLocation, SensitivityTier, SpatialCoordinate};
 use tl_types::TaxonId;
@@ -63,4 +63,7 @@ fn spatial_grid_kde_morans_i_and_k_anonymity_work() {
     assert_eq!(masked, 1);
     assert!(batch[0].1.raw_lat_redacted.is_none());
     assert!(batch[0].1.resolution_deg >= 1.0);
+
+    let hotspots = compute_getis_ord_hotspots(&cells, 2500.0, |c| c.total_effort_hours).unwrap();
+    assert_eq!(hotspots.cell_count, cells.len());
 }
