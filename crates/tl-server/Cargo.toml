@@ -8,15 +8,18 @@ license.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tiny_http.workspace = true
+tl-diagnostics = { path = "../tl-diagnostics" }
 tl-dynamics = { path = "../tl-dynamics" }
 tl-features = { path = "../tl-features" }
 tl-graph = { path = "../tl-graph" }
 tl-ingest = { path = "../tl-ingest" }
+tl-isotopes = { path = "../tl-isotopes" }
 tl-predict = { path = "../tl-predict" }
 tl-scenarios = { path = "../tl-scenarios" }
 tl-sim = { path = "../tl-sim" }
 tl-spatial = { path = "../tl-spatial" }
 tl-taxonomy = { path = "../tl-taxonomy" }
+tl-timeseries = { path = "../tl-timeseries" }
 tl-traits = { path = "../tl-traits" }
 tl-types = { path = "../tl-types" }
 tl-verify = { path = "../tl-verify" }

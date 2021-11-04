@@ -1,6 +1,11 @@
 use crate::{Cli, Commands};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use tl_diagnostics::{
+    audit_ledger_completeness, compute_keystoneness_and_cascades, compute_ulanowicz_ena_indices,
+    solve_energetic_fluxweb, FluxWebNodeInput,
+};
 use tl_graph::{
     compute_trophic_levels_with_uncertainty, compute_web_metrics, verify_graph_against_oracle,
     EdgeLayerFilter, FoodWeb,
@@ -10,16 +15,25 @@ use tl_ingest::{
     fetch_globi_api_interactions, stream_globi_snapshot_prefix, ShardedLedger,
     SyntheticCorpusSpec,
 };
+use tl_isotopes::{
+    build_isotope_hypothesis_bundle, compute_layman_niche_metrics,
+    default_reference_isotope_library, solve_bayesian_diet_mixture, IsotopeMixingConfig,
+    SourceIsotopeDistribution, TrophicDiscriminationFactor,
+};
 use tl_predict::run_full_benchmark_suite;
 use tl_scenarios::{
     run_conflicting_edge_demonstration, run_counterfactual_campaign, ScenarioIntervention,
 };
 use tl_server::{export_web_csv, export_web_graphml, export_web_json, serve_atlas, AtlasState};
+use tl_spatial::{compute_effort_kde_surface, compute_getis_ord_hotspots, DiscreteGridIndex};
 use tl_taxonomy::TaxonResolver;
-use tl_types::geo::Biome;
+use tl_timeseries::{compare_epoch_webs, compute_phenological_mismatch, PhenologyObservation};
+use tl_types::geo::{Biome, SensitivityTier};
+use tl_types::traits::{MetabolicGroup, TrophicGuild};
 use tl_types::{ConfigV1, IngestionConfig, LedgerError, LedgerResult, LicenseKind, SourceMetadata, TaxonId};
 use tl_verify::{
-    generate_acceptance_bundle, run_semantic_negative_controls, verify_acceptance_bundle,
+    audit_ledger_provenance, generate_acceptance_bundle, run_semantic_negative_controls,
+    verify_acceptance_bundle,
 };
 
 pub fn dispatch(cli: Cli) -> LedgerResult<()> {
@@ -121,6 +135,27 @@ pub fn dispatch(cli: Cli) -> LedgerResult<()> {
             out_dir,
             source_revision,
         } => cmd_release(&cfg, &tag, ledger.as_deref(), &out_dir, &source_revision),
+        Commands::Isotopes {
+            consumer,
+            d13c,
+            d15n,
+            out,
+        } => cmd_isotopes(&consumer, d13c, d15n, out.as_deref()),
+        Commands::SpatialHotspots {
+            ledger,
+            bandwidth_km,
+            out,
+        } => cmd_spatial_hotspots(&cfg.ingestion, &ledger, bandwidth_km, out.as_deref()),
+        Commands::Phenology {
+            ledger,
+            biome,
+            cutoff_year,
+            out,
+        } => cmd_phenology(&cfg.ingestion, &ledger, &biome, cutoff_year, out.as_deref()),
+        Commands::Fluxweb { ledger, biome, out } => {
+            cmd_fluxweb(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
+        Commands::Audit { ledger, out } => cmd_audit(&cfg.ingestion, &ledger, out.as_deref()),
     }
 }
 
@@ -662,4 +697,189 @@ fn write_with_parents(path: &Path, bytes: &[u8]) -> LedgerResult<()> {
         path: path.display().to_string(),
         reason: e.to_string(),
     })
+}
+
+fn emit_json_output<T: serde::Serialize>(payload: &T, out: Option<&Path>) -> LedgerResult<()> {
+    let text = serde_json::to_string_pretty(payload)?;
+    if let Some(p) = out {
+        write_with_parents(p, text.as_bytes())?;
+    } else {
+        println!("{}", text);
+    }
+    Ok(())
+}
+
+fn cmd_isotopes(consumer: &str, obs_d13c: f64, obs_d15n: f64, out: Option<&Path>) -> LedgerResult<()> {
+    let prey = vec![
+        SourceIsotopeDistribution {
+            prey_taxon_id: TaxonId("TL:Odocoileus_hemionus".into()),
+            prey_label: "Odocoileus hemionus".into(),
+            d13c_mean: -26.8,
+            d13c_sd: 0.35,
+            d15n_mean: 4.5,
+            d15n_sd: 0.40,
+            d34s_mean: Some(4.2),
+            d34s_sd: Some(0.30),
+            c_conc_pct: 45.0,
+            n_conc_pct: 14.0,
+        },
+        SourceIsotopeDistribution {
+            prey_taxon_id: TaxonId("TL:Myodes_rutilus".into()),
+            prey_label: "Myodes rutilus".into(),
+            d13c_mean: -24.1,
+            d13c_sd: 0.35,
+            d15n_mean: 5.0,
+            d15n_sd: 0.40,
+            d34s_mean: Some(5.0),
+            d34s_sd: Some(0.30),
+            c_conc_pct: 45.0,
+            n_conc_pct: 14.0,
+        },
+        SourceIsotopeDistribution {
+            prey_taxon_id: TaxonId("TL:Lepus_americanus".into()),
+            prey_label: "Lepus americanus".into(),
+            d13c_mean: -27.4,
+            d13c_sd: 0.35,
+            d15n_mean: 4.0,
+            d15n_sd: 0.40,
+            d34s_mean: Some(4.0),
+            d34s_sd: Some(0.30),
+            c_conc_pct: 45.0,
+            n_conc_pct: 14.0,
+        },
+    ];
+    let posterior = solve_bayesian_diet_mixture(
+        TaxonId(consumer.to_string()),
+        obs_d13c,
+        obs_d15n,
+        None,
+        &prey,
+        &TrophicDiscriminationFactor::default(),
+        &IsotopeMixingConfig::default(),
+    )?;
+    let layman = compute_layman_niche_metrics(&default_reference_isotope_library());
+    let bridge = build_isotope_hypothesis_bundle(&posterior, Biome::TerrestrialForest, "cli-iso", 0.08);
+    emit_json_output(
+        &serde_json::json!({ "posterior": posterior, "layman_niche": layman, "provenance_bridge": bridge }),
+        out,
+    )
+}
+
+fn cmd_spatial_hotspots(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    bandwidth_km: f64,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let mut index = DiscreteGridIndex::new();
+    for obs in &ledger.observations {
+        if let Some(loc) = &obs.survey.location {
+            let sens = matches!(
+                loc.sensitivity_tier,
+                SensitivityTier::Sensitive | SensitivityTier::CriticallyProtected
+            );
+            index.insert_observation(loc, &obs.taxon_id, obs.survey.biome, obs.survey.effort_hours, sens);
+        }
+    }
+    let cells = index.summarize_cells();
+    let hotspots = compute_getis_ord_hotspots(&cells, bandwidth_km, |c| c.total_effort_hours)?;
+    let surface = compute_effort_kde_surface(&cells, bandwidth_km);
+    emit_json_output(
+        &serde_json::json!({ "hotspots": hotspots, "effort_surface": surface }),
+        out,
+    )
+}
+
+fn cmd_phenology(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: &str,
+    cutoff_year: i32,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = Biome::classify_text(biome_raw);
+    let epoch_shift = compare_epoch_webs(&ledger.interactions, biome, cutoff_year);
+    let con = TaxonId("TL:Vulpes_vulpes".into());
+    let res = TaxonId("TL:Lepus_americanus".into());
+    let mut pheno_obs = Vec::new();
+    for yr in 2000..=2022 {
+        let dt = (yr - 2000) as f64;
+        pheno_obs.push(PhenologyObservation {
+            taxon_id: res.clone(),
+            year: yr,
+            day_of_year: 142.0 - 0.45 * dt,
+            abundance_weight: 8.0,
+            spring_temp_anomaly_c: Some(0.038 * dt),
+        });
+        pheno_obs.push(PhenologyObservation {
+            taxon_id: con.clone(),
+            year: yr,
+            day_of_year: 144.0 - 0.14 * dt,
+            abundance_weight: 5.0,
+            spring_temp_anomaly_c: Some(0.038 * dt),
+        });
+    }
+    let mismatch = compute_phenological_mismatch(con, res, &pheno_obs, 9.0, 7.0)?;
+    emit_json_output(
+        &serde_json::json!({ "epoch_shift": epoch_shift, "phenology_mismatch": mismatch }),
+        out,
+    )
+}
+
+fn cmd_fluxweb(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-fluxweb", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let incoming: BTreeSet<TaxonId> = web.edges.iter().map(|e| e.consumer_id.clone()).collect();
+    let nodes: Vec<FluxWebNodeInput> = web
+        .nodes
+        .iter()
+        .map(|nd| {
+            let tr = ledger.traits.get_or_impute(&nd.taxon_id, &ledger.taxonomy);
+            let is_basal = !incoming.contains(&nd.taxon_id)
+                || matches!(nd.guild, TrophicGuild::PrimaryProducer);
+            FluxWebNodeInput {
+                taxon_id: nd.taxon_id.clone(),
+                biomass_g_m2: if is_basal { 85.0 } else { 8.0 },
+                body_mass_g: tr.body_mass.0.max(0.05),
+                is_basal,
+                ectotherm: !matches!(tr.metabolic_group, MetabolicGroup::Endotherm),
+                efficiency_assimilation: if is_basal {
+                    0.45
+                } else {
+                    tr.metabolic_group.baseline_assimilation().0
+                },
+            }
+        })
+        .collect();
+    let prefs: Vec<(TaxonId, TaxonId, f64)> = web
+        .edges
+        .iter()
+        .map(|e| (e.consumer_id.clone(), e.resource_id.clone(), e.weight.max(0.1)))
+        .collect();
+    let flux = solve_energetic_fluxweb(&nodes, &prefs)?;
+    let ena = compute_ulanowicz_ena_indices(&flux.edges);
+    let bio: BTreeMap<TaxonId, f64> = nodes.iter().map(|n| (n.taxon_id.clone(), n.biomass_g_m2)).collect();
+    let cascades = compute_keystoneness_and_cascades(&bio, &flux.edges);
+    emit_json_output(
+        &serde_json::json!({ "fluxweb": flux, "ulanowicz_ena": ena, "keystoneness": cascades }),
+        out,
+    )
+}
+
+fn cmd_audit(icfg: &IngestionConfig, ledger_dir: &Path, out: Option<&Path>) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let completeness = audit_ledger_completeness(&ledger.interactions);
+    let provenance = audit_ledger_provenance(&ledger)?;
+    emit_json_output(
+        &serde_json::json!({ "completeness": completeness, "provenance": provenance }),
+        out,
+    )
 }

@@ -7,12 +7,21 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::Arc;
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
+use tl_diagnostics::{
+    audit_ledger_completeness, compute_keystoneness_and_cascades, compute_ulanowicz_ena_indices,
+    solve_energetic_fluxweb, FluxWebNodeInput,
+};
 use tl_dynamics::{sweep_enrichment_bifurcation, DynamicsParameters};
 use tl_features::{extract_pair_features, CandidatePair, PairLabel, FEATURE_DIM};
 use tl_graph::{
     analyze_ecological_flows, compare_web_to_null_ensemble, compute_trophic_incoherence,
     compute_trophic_levels_with_uncertainty, compute_web_metrics, EdgeLayerFilter, FoodWeb,
     NullModelKind,
+};
+use tl_isotopes::{
+    build_isotope_hypothesis_bundle, compute_layman_niche_metrics,
+    default_reference_isotope_library, solve_bayesian_diet_mixture, IsotopeMixingConfig,
+    SourceIsotopeDistribution, TrophicDiscriminationFactor,
 };
 use tl_scenarios::{
     replay_ecosystem_across_eras, run_conflicting_edge_demonstration, run_counterfactual_campaign,
@@ -21,9 +30,14 @@ use tl_scenarios::{
 use tl_sim::{
     simulate_adaptive_rewiring, simulate_metacommunity, MetacommunityConfig, MetacommunityPatch,
 };
+use tl_spatial::{compute_effort_kde_surface, compute_getis_ord_hotspots, DiscreteGridIndex};
+use tl_timeseries::{
+    compare_epoch_webs, compute_phenological_mismatch, PhenologyObservation,
+};
 use tl_verify::audit_ledger_provenance;
 use tl_taxonomy::{build_taxon_tree, TaxonResolver};
-use tl_types::geo::Biome;
+use tl_types::geo::{Biome, SensitivityTier};
+use tl_types::traits::{MetabolicGroup, TrophicGuild};
 use tl_types::provenance::EvidenceChannel;
 use tl_types::{LedgerError, LedgerResult, TaxonId};
 
@@ -109,6 +123,12 @@ pub fn handle_request(state: &AtlasState, mut req: Request) {
         (&Method::Get, "/api/dynamics/bifurcation") => handle_bifurcation(state, &params),
         (&Method::Get, "/api/sim/metacommunity") => handle_metacommunity(state, &params),
         (&Method::Get, "/api/sim/rewiring") => handle_rewiring(state, &params),
+        (&Method::Get, "/api/spatial/hotspots") => handle_spatial_hotspots(state, &params),
+        (&Method::Get, "/api/isotopes/solve") => handle_isotope_solve(&params),
+        (&Method::Get, "/api/timeseries/mismatch") => handle_timeseries_mismatch(state, &params),
+        (&Method::Get, "/api/fluxweb/analyze") => handle_fluxweb_analyze(state, &params),
+        (&Method::Get, "/api/audit/report") => handle_audit_report(state),
+        (&Method::Get, "/api/edge/compare") => handle_edge_compare(state, &params),
         (&Method::Get, "/api/scenarios/replay") => handle_replay(state, &params),
         (&Method::Get, "/api/scenarios/distortions") => handle_distortions(state, &params),
         (&Method::Get, "/api/provenance/audit") => {
@@ -397,6 +417,258 @@ fn handle_rewiring(
     )?;
     let report = simulate_adaptive_rewiring(&web, &DynamicsParameters::default(), 0.45)?;
     json_ok(&report)
+}
+
+fn handle_spatial_hotspots(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let bw = params
+        .get("bandwidth_km")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(650.0);
+    let mut index = DiscreteGridIndex::new();
+    for obs in &state.ledger.observations {
+        if let Some(loc) = &obs.survey.location {
+            let sens = matches!(
+                loc.sensitivity_tier,
+                SensitivityTier::Sensitive | SensitivityTier::CriticallyProtected
+            );
+            index.insert_observation(loc, &obs.taxon_id, obs.survey.biome, obs.survey.effort_hours, sens);
+        }
+    }
+    for rec in &state.ledger.interactions {
+        if let Some(loc) = &rec.survey.location {
+            let sens = matches!(
+                loc.sensitivity_tier,
+                SensitivityTier::Sensitive | SensitivityTier::CriticallyProtected
+            );
+            index.insert_observation(
+                loc,
+                &rec.source_taxon_id,
+                rec.survey.biome,
+                rec.survey.effort_hours,
+                sens,
+            );
+        }
+    }
+    let cells = index.summarize_cells();
+    if cells.len() < 3 {
+        return json_ok(&serde_json::json!({
+            "cell_count": cells.len(),
+            "cells": cells,
+            "hotspots": null,
+            "effort_surface": null,
+        }));
+    }
+    let hotspots = compute_getis_ord_hotspots(&cells, bw, |c| c.total_effort_hours)?;
+    let surface = compute_effort_kde_surface(&cells, bw);
+    json_ok(&serde_json::json!({
+        "cell_count": cells.len(),
+        "hotspots": hotspots,
+        "effort_surface": surface,
+    }))
+}
+
+fn handle_isotope_solve(
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let consumer = params
+        .get("consumer")
+        .cloned()
+        .unwrap_or_else(|| "TL:Vulpes_vulpes".to_string());
+    let obs_c = params
+        .get("d13c")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(-25.1);
+    let obs_n = params
+        .get("d15n")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(8.05);
+    let lib = default_reference_isotope_library();
+    let layman = compute_layman_niche_metrics(&lib);
+    let prey = vec![
+        SourceIsotopeDistribution {
+            prey_taxon_id: TaxonId("TL:Odocoileus_hemionus".into()),
+            prey_label: "Odocoileus hemionus (carrion/fawn)".into(),
+            d13c_mean: -26.8,
+            d13c_sd: 0.35,
+            d15n_mean: 4.5,
+            d15n_sd: 0.40,
+            d34s_mean: Some(4.2),
+            d34s_sd: Some(0.30),
+            c_conc_pct: 45.0,
+            n_conc_pct: 14.0,
+        },
+        SourceIsotopeDistribution {
+            prey_taxon_id: TaxonId("TL:Myodes_rutilus".into()),
+            prey_label: "Myodes rutilus".into(),
+            d13c_mean: -24.1,
+            d13c_sd: 0.35,
+            d15n_mean: 5.0,
+            d15n_sd: 0.40,
+            d34s_mean: Some(5.0),
+            d34s_sd: Some(0.30),
+            c_conc_pct: 45.0,
+            n_conc_pct: 14.0,
+        },
+        SourceIsotopeDistribution {
+            prey_taxon_id: TaxonId("TL:Lepus_americanus".into()),
+            prey_label: "Lepus americanus".into(),
+            d13c_mean: -27.4,
+            d13c_sd: 0.35,
+            d15n_mean: 4.0,
+            d15n_sd: 0.40,
+            d34s_mean: Some(4.0),
+            d34s_sd: Some(0.30),
+            c_conc_pct: 45.0,
+            n_conc_pct: 14.0,
+        },
+    ];
+    let posterior = solve_bayesian_diet_mixture(
+        TaxonId(consumer),
+        obs_c,
+        obs_n,
+        None,
+        &prey,
+        &TrophicDiscriminationFactor::default(),
+        &IsotopeMixingConfig::default(),
+    )?;
+    let bridge = build_isotope_hypothesis_bundle(&posterior, Biome::TerrestrialForest, "atlas-isotope", 0.08);
+    json_ok(&serde_json::json!({
+        "posterior": posterior,
+        "layman_niche": layman,
+        "provenance_bridge": bridge,
+    }))
+}
+
+fn handle_timeseries_mismatch(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params
+        .get("biome")
+        .and_then(|s| parse_biome_param(s))
+        .unwrap_or(Biome::TerrestrialForest);
+    let cutoff = params
+        .get("cutoff_year")
+        .and_then(|s| s.parse::<i32>().ok())
+        .unwrap_or(2005);
+    let epoch_shift = compare_epoch_webs(&state.ledger.interactions, biome, cutoff);
+    let con = TaxonId("TL:Vulpes_vulpes".into());
+    let res = TaxonId("TL:Lepus_americanus".into());
+    let mut pheno_obs = Vec::new();
+    for yr in 2000..=2022 {
+        let dt = (yr - 2000) as f64;
+        pheno_obs.push(PhenologyObservation {
+            taxon_id: res.clone(),
+            year: yr,
+            day_of_year: 142.0 - 0.45 * dt,
+            abundance_weight: 8.0,
+            spring_temp_anomaly_c: Some(0.038 * dt),
+        });
+        pheno_obs.push(PhenologyObservation {
+            taxon_id: con.clone(),
+            year: yr,
+            day_of_year: 144.0 - 0.14 * dt,
+            abundance_weight: 5.0,
+            spring_temp_anomaly_c: Some(0.038 * dt),
+        });
+    }
+    let pheno = compute_phenological_mismatch(con, res, &pheno_obs, 9.0, 7.0)?;
+    json_ok(&serde_json::json!({
+        "epoch_shift": epoch_shift,
+        "phenology_mismatch": pheno,
+    }))
+}
+
+fn handle_fluxweb_analyze(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let mut incoming: std::collections::BTreeSet<TaxonId> = std::collections::BTreeSet::new();
+    for e in &web.edges {
+        incoming.insert(e.consumer_id.clone());
+    }
+    let nodes: Vec<FluxWebNodeInput> = web
+        .nodes
+        .iter()
+        .map(|nd| {
+            let traits = state
+                .ledger
+                .traits
+                .get_or_impute(&nd.taxon_id, &state.ledger.taxonomy);
+            let is_basal = !incoming.contains(&nd.taxon_id)
+                || matches!(nd.guild, TrophicGuild::PrimaryProducer);
+            FluxWebNodeInput {
+                taxon_id: nd.taxon_id.clone(),
+                biomass_g_m2: if is_basal { 85.0 } else { 8.0 },
+                body_mass_g: traits.body_mass.0.max(0.05),
+                is_basal,
+                ectotherm: !matches!(traits.metabolic_group, MetabolicGroup::Endotherm),
+                efficiency_assimilation: if is_basal {
+                    0.45
+                } else {
+                    traits.metabolic_group.baseline_assimilation().0
+                },
+            }
+        })
+        .collect();
+    let prefs: Vec<(TaxonId, TaxonId, f64)> = web
+        .edges
+        .iter()
+        .map(|e| (e.consumer_id.clone(), e.resource_id.clone(), e.weight.max(0.1)))
+        .collect();
+    let flux = solve_energetic_fluxweb(&nodes, &prefs)?;
+    let ena = compute_ulanowicz_ena_indices(&flux.edges);
+    let bio_map: std::collections::BTreeMap<TaxonId, f64> = nodes
+        .iter()
+        .map(|n| (n.taxon_id.clone(), n.biomass_g_m2))
+        .collect();
+    let cascades = compute_keystoneness_and_cascades(&bio_map, &flux.edges);
+    json_ok(&serde_json::json!({
+        "fluxweb": flux,
+        "ulanowicz_ena": ena,
+        "keystoneness": cascades,
+    }))
+}
+
+fn handle_audit_report(
+    state: &AtlasState,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let completeness = audit_ledger_completeness(&state.ledger.interactions);
+    let provenance = audit_ledger_provenance(&state.ledger)?;
+    json_ok(&serde_json::json!({
+        "completeness": completeness,
+        "provenance": provenance,
+    }))
+}
+
+fn handle_edge_compare(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let edges_raw = params
+        .get("edges")
+        .cloned()
+        .unwrap_or_else(|| "TL:Vulpes_vulpes->TL:Odocoileus_hemionus,TL:Canis_lupus->TL:Cervus_canadensis".into());
+    let mut bundles = Vec::new();
+    for key in edges_raw.split(',').map(|s| s.trim()).filter(|s| !s.is_empty()).take(12) {
+        if let Some(b) = state.ledger.edge_bundles.get(key) {
+            bundles.push(b);
+        }
+    }
+    json_ok(&serde_json::json!({ "bundles": bundles }))
 }
 
 fn handle_edge_attribution(

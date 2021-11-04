@@ -156,6 +156,53 @@ enum Commands {
         #[arg(long, default_value = "release-build")]
         source_revision: String,
     },
+    /// Solve Bayesian stable-isotope diet mixtures and export ModelHypothesis evidence.
+    Isotopes {
+        #[arg(long, default_value = "TL:Vulpes_vulpes")]
+        consumer: String,
+        #[arg(long, default_value_t = -25.1)]
+        d13c: f64,
+        #[arg(long, default_value_t = 8.05)]
+        d15n: f64,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Analyze spatial sampling hotspots (Getis-Ord Gi*) and k-anonymity sensitivity privacy.
+    SpatialHotspots {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long, default_value_t = 650.0)]
+        bandwidth_km: f64,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Detect epochal shifting-baseline beta diversity and phenological mismatch trends.
+    Phenology {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long, default_value = "forest")]
+        biome: String,
+        #[arg(long, default_value_t = 2005)]
+        cutoff_year: i32,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Solve steady-state Gauzens FluxWeb energy fluxes, Ulanowicz ENA indices, and keystoneness.
+    Fluxweb {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Run completeness, metadata coverage, and provenance isolation audit on a ledger.
+    Audit {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 fn main() -> ExitCode {
