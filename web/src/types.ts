@@ -254,3 +254,184 @@ export interface BenchmarkSummaryPayload {
     };
   }[];
 }
+
+export interface SpatialHotspotsPayload {
+  cell_count: number;
+  hotspots: {
+    bandwidth_km: number;
+    cell_count: number;
+    global_mean: number;
+    global_sd: number;
+    hot_spot_count: number;
+    cold_spot_count: number;
+    cells: {
+      cell_key: string;
+      lat_deg: number;
+      lon_deg: number;
+      observed_value: number;
+      gi_star_z: number;
+      regime: string;
+      taxon_richness: number;
+    }[];
+  } | null;
+  effort_surface: {
+    cell_count: number;
+    bandwidth_km: number;
+    gini_inequality: number;
+    max_density: number;
+    cells: {
+      grid_id: string;
+      center_lat: number;
+      center_lon: number;
+      smoothed_effort_density: number;
+      relative_sampling_completeness: number;
+      is_under_sampled_gap: boolean;
+    }[];
+  } | null;
+}
+
+export interface IsotopeSolvePayload {
+  posterior: {
+    consumer_taxon_id: string;
+    observed_d13c: number;
+    observed_d15n: number;
+    predicted_d13c: number;
+    predicted_d15n: number;
+    mahalanobis_residual: number;
+    max_rhat: number;
+    acceptance_rate: number;
+    posterior_draws_kept: number;
+    fractions: {
+      prey_taxon_id: string;
+      prey_label: string;
+      mean: number;
+      sd: number;
+      median: number;
+      q025: number;
+      q975: number;
+      gelman_rubin_rhat: number;
+    }[];
+  };
+  layman_niche: {
+    taxon_count: number;
+    nitrogen_range_nr: number;
+    carbon_range_cr: number;
+    convex_hull_area_ta: number;
+    centroid_distance_cd: number;
+    mean_nearest_neighbor_dist_mnnd: number;
+    sd_nearest_neighbor_dist_sdnnd: number;
+  };
+  provenance_bridge: {
+    provenance_note: string;
+    hypothesis_edges: {
+      hypothesis_id: string;
+      source_taxon_id: string;
+      target_taxon_id: string;
+      calibrated_probability: number;
+      rationale: string;
+    }[];
+  };
+}
+
+export interface TimeseriesMismatchPayload {
+  epoch_shift: {
+    biome: string;
+    cutoff_year: number;
+    historical_interactions: number;
+    contemporary_interactions: number;
+    taxon_beta: {
+      shared_items: number;
+      epoch_a_unique: number;
+      epoch_b_unique: number;
+      beta_sorensen: number;
+      beta_sim_turnover: number;
+      beta_sne_nestedness: number;
+    };
+    edge_beta: {
+      shared_items: number;
+      epoch_a_unique: number;
+      epoch_b_unique: number;
+      beta_sorensen: number;
+      beta_sim_turnover: number;
+      beta_sne_nestedness: number;
+    };
+    extirpated_top_candidates: string[];
+    colonizer_candidates: string[];
+  };
+  phenology_mismatch: {
+    consumer_taxon_id: string;
+    resource_taxon_id: string;
+    consumer_shift_days_per_decade: number;
+    resource_shift_days_per_decade: number;
+    mismatch_trend_days_per_decade: number;
+    mean_abs_mismatch_days: number;
+    annual_pairs: {
+      year: number;
+      consumer_mean_doy: number;
+      resource_mean_doy: number;
+      mismatch_days: number;
+      gaussian_overlap: number;
+    }[];
+  };
+}
+
+export interface FluxWebAnalyzePayload {
+  fluxweb: {
+    node_count: number;
+    edge_count: number;
+    total_system_flux: number;
+    herbivory_flux: number;
+    carnivory_flux: number;
+    basal_respiration: number;
+    top_predator_respiration: number;
+    max_energy_balance_residual: number;
+    edges: {
+      consumer_taxon_id: string;
+      resource_taxon_id: string;
+      flux: number;
+      diet_share: number;
+    }[];
+  };
+  ulanowicz_ena: {
+    total_system_throughput_tst: number;
+    ascendency_a: number;
+    development_capacity_c: number;
+    overhead_phi: number;
+    relative_ascendency: number;
+    average_mutual_information_ami: number;
+    effective_trophic_links: number;
+    vitality_regime: string;
+  };
+  keystoneness: {
+    species_count: number;
+    mean_cascade_magnification: number;
+    top_keystone_taxa: {
+      taxon_id: string;
+      biomass_proportion: number;
+      total_interaction_effect: number;
+      libralato_keystoneness: number;
+      top_down_cascade_share: number;
+    }[];
+  };
+}
+
+export interface AuditReportPayload {
+  completeness: {
+    total_records: number;
+    distinct_taxa: number;
+    distinct_sources: number;
+    direct_feeding_share: number;
+    timestamp_completeness: number;
+    coordinate_completeness: number;
+    classified_biome_share: number;
+    sensitive_records_properly_generalized: boolean;
+    channel_counts: Record<string, number>;
+    missing_biome_realms: string[];
+  };
+  provenance: {
+    passed: boolean;
+    total_interactions: number;
+    violation_count: number;
+    violations: string[];
+  };
+}

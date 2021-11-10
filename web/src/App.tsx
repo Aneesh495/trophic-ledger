@@ -1,17 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { api } from './api';
+import { AuditReportPanel } from './components/AuditReportPanel';
 import { BenchmarkPanel } from './components/BenchmarkPanel';
 import { CalibrationDiagnostics } from './components/CalibrationDiagnostics';
 import { DynamicsTrajectoryChart } from './components/DynamicsTrajectoryChart';
 import { EdgeAttributionPanel } from './components/EdgeAttributionPanel';
 import { EnaAndNullPanel } from './components/EnaAndNullPanel';
 import { EraTurnoverView } from './components/EraTurnoverView';
+import { FluxWebMatrix } from './components/FluxWebMatrix';
 import { FoodWebCanvas } from './components/FoodWebCanvas';
 import { GapAtlasMap } from './components/GapAtlasMap';
 import { HypothesisStudio } from './components/HypothesisStudio';
+import { IsotopeMixerPanel } from './components/IsotopeMixerPanel';
+import { KeyboardHelpBar } from './components/KeyboardHelpBar';
 import { MetacommunityPanel } from './components/MetacommunityPanel';
+import { PhenologyShiftsPanel } from './components/PhenologyShiftsPanel';
 import { ProvenanceLedgerTable } from './components/ProvenanceLedgerTable';
 import { ScenarioLab } from './components/ScenarioLab';
+import { SpatialEffortSurface } from './components/SpatialEffortSurface';
 import { TaxonExplorer } from './components/TaxonExplorer';
 import { TaxonTraitInspector } from './components/TaxonTraitInspector';
 import type {
@@ -100,6 +106,14 @@ export const App: React.FC = () => {
             </div>
           </div>
         )}
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <KeyboardHelpBar
+            onJumpTab={(idx) => {
+              const order: Tab[] = ['web', 'ledger', 'taxa', 'map', 'eras', 'ena', 'scenarios', 'benchmarks'];
+              if (order[idx]) setTab(order[idx]);
+            }}
+          />
+        </div>
       </header>
 
       {error && <div className="error-banner">{error}</div>}
@@ -199,17 +213,33 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {tab === 'ledger' && <ProvenanceLedgerTable />}
+      {tab === 'ledger' && (
+        <>
+          <AuditReportPanel />
+          <ProvenanceLedgerTable />
+        </>
+      )}
       {tab === 'taxa' && (
         <>
           <TaxonExplorer tree={tree} />
           <TaxonTraitInspector nodes={graph?.nodes ?? []} />
         </>
       )}
-      {tab === 'map' && <GapAtlasMap gaps={gaps} />}
-      {tab === 'eras' && <EraTurnoverView biome={biome} />}
+      {tab === 'map' && (
+        <>
+          <SpatialEffortSurface />
+          <GapAtlasMap gaps={gaps} />
+        </>
+      )}
+      {tab === 'eras' && (
+        <>
+          <PhenologyShiftsPanel biome={biome} />
+          <EraTurnoverView biome={biome} />
+        </>
+      )}
       {tab === 'ena' && (
         <>
+          <FluxWebMatrix biome={biome} />
           <EnaAndNullPanel biome={biome} />
           <DynamicsTrajectoryChart biome={biome} />
         </>
@@ -217,6 +247,7 @@ export const App: React.FC = () => {
       {tab === 'scenarios' && (
         <>
           <ScenarioLab biome={biome} nodes={graph?.nodes ?? []} />
+          <IsotopeMixerPanel />
           <MetacommunityPanel biome={biome} />
           <HypothesisStudio />
         </>

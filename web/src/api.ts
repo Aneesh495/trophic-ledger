@@ -1,12 +1,17 @@
 import type {
   AtlasSummary,
+  AuditReportPayload,
   BenchmarkSummaryPayload,
   CounterfactualCampaignReport,
   EdgeAttributionPayload,
+  FluxWebAnalyzePayload,
+  IsotopeSolvePayload,
   ObservationGapCell,
   PortfolioDemonstrationReceipt,
   ResolutionOutcome,
+  SpatialHotspotsPayload,
   TaxonTreeNode,
+  TimeseriesMismatchPayload,
   WebGraphPayload,
 } from './types';
 
@@ -69,6 +74,23 @@ export const api = {
       consumer_taxon_id: consumer,
       resource_taxon_id: resource,
     }),
+  spatialHotspots: (bandwidthKm = 650) =>
+    getJson<SpatialHotspotsPayload>(`/api/spatial/hotspots?bandwidth_km=${bandwidthKm}`),
+  isotopeSolve: (consumer: string, d13c: number, d15n: number) => {
+    const q = new URLSearchParams({
+      consumer,
+      d13c: String(d13c),
+      d15n: String(d15n),
+    });
+    return getJson<IsotopeSolvePayload>(`/api/isotopes/solve?${q.toString()}`);
+  },
+  timeseriesMismatch: (biome: string, cutoffYear = 2005) =>
+    getJson<TimeseriesMismatchPayload>(
+      `/api/timeseries/mismatch?biome=${encodeURIComponent(biome)}&cutoff_year=${cutoffYear}`
+    ),
+  fluxwebAnalyze: (biome: string) =>
+    getJson<FluxWebAnalyzePayload>(`/api/fluxweb/analyze?biome=${encodeURIComponent(biome)}`),
+  auditReport: () => getJson<AuditReportPayload>('/api/audit/report'),
   exportUrl: (biome: string, format: 'json' | 'csv' | 'graphml') =>
     `/api/export?biome=${encodeURIComponent(biome)}&format=${format}`,
 };
