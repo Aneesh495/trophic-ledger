@@ -837,18 +837,45 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-bioaccum"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-biogeochem"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-traits",
+ "tl-types",
+]
+
+[[package]]
 name = "tl-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
  "serde",
  "serde_json",
+ "tl-bioaccum",
+ "tl-community",
+ "tl-conservation",
  "tl-diagnostics",
  "tl-dynamics",
  "tl-features",
  "tl-graph",
  "tl-ingest",
  "tl-isotopes",
+ "tl-niche",
+ "tl-paleo",
+ "tl-parasite",
  "tl-predict",
  "tl-scenarios",
  "tl-server",
@@ -857,6 +884,38 @@ dependencies = [
  "tl-timeseries",
  "tl-types",
  "tl-verify",
+]
+
+[[package]]
+name = "tl-community"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-conservation"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-spatial",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-detrital"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
 ]
 
 [[package]]
@@ -872,6 +931,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-dispersal"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
+]
+
+[[package]]
 name = "tl-dynamics"
 version = "0.1.0"
 dependencies = [
@@ -879,6 +947,38 @@ dependencies = [
  "rand_chacha",
  "serde",
  "tl-graph",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-ecohydro"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-ecophy"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-experiments"
+version = "0.1.0"
+dependencies = [
+ "rand",
+ "rand_chacha",
+ "serde",
+ "serde_json",
+ "tl-dynamics",
+ "tl-graph",
+ "tl-ingest",
  "tl-types",
 ]
 
@@ -934,6 +1034,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-landscape"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-spatial",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-marine"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-metaweb"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-niche"
+version = "0.1.0"
+dependencies = [
+ "rand",
+ "rand_chacha",
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-paleo"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-parasite"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-types",
+]
+
+[[package]]
 name = "tl-predict"
 version = "0.1.0"
 dependencies = [
@@ -943,6 +1106,18 @@ dependencies = [
  "serde_json",
  "tl-features",
  "tl-ingest",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-report"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-graph",
+ "tl-ingest",
+ "tl-spatial",
  "tl-types",
 ]
 
@@ -969,16 +1144,33 @@ dependencies = [
  "serde",
  "serde_json",
  "tiny_http",
+ "tl-bioaccum",
+ "tl-biogeochem",
+ "tl-community",
+ "tl-conservation",
+ "tl-detrital",
  "tl-diagnostics",
+ "tl-dispersal",
  "tl-dynamics",
+ "tl-ecohydro",
+ "tl-ecophy",
+ "tl-experiments",
  "tl-features",
  "tl-graph",
  "tl-ingest",
  "tl-isotopes",
+ "tl-landscape",
+ "tl-marine",
+ "tl-metaweb",
+ "tl-niche",
+ "tl-paleo",
+ "tl-parasite",
  "tl-predict",
+ "tl-report",
  "tl-scenarios",
  "tl-sim",
  "tl-spatial",
+ "tl-stability",
  "tl-taxonomy",
  "tl-timeseries",
  "tl-traits",
@@ -1004,6 +1196,18 @@ name = "tl-spatial"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "tl-types",
+]
+
+[[package]]
+name = "tl-stability"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-dynamics",
+ "tl-graph",
+ "tl-ingest",
  "tl-types",
 ]
 
@@ -1050,8 +1254,10 @@ dependencies = [
 name = "tl-verify"
 version = "0.1.0"
 dependencies = [
+ "hex",
  "serde",
  "serde_json",
+ "sha2",
  "tl-dynamics",
  "tl-features",
  "tl-graph",

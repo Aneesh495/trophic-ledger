@@ -7,6 +7,8 @@ pub mod calibration;
 pub mod ensemble;
 pub mod gnn_message_passing;
 pub mod models;
+pub mod shap_interactions;
+pub mod venn_abers;
 
 pub use benchmark::{
     run_full_benchmark_suite, BenchmarkEntry, BenchmarkSuiteReport, ModelHoldoutAggregate,
@@ -22,4 +24,11 @@ pub use ensemble::{
 pub use gnn_message_passing::TrophicMessagePassingNet;
 pub use models::{
     sigmoid, train_relation_model, PredictorKind, TrainedRelationModel, TrainingReceipt,
+};
+pub use shap_interactions::{
+    compute_pairwise_interaction_attributions, PairwiseInteractionContribution,
+    ShapleyInteractionSummary,
+};
+pub use venn_abers::{
+    compute_venn_abers_intervals, VennAbersCalibrationReport, VennAbersInterval,
 };

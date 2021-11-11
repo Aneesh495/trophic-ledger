@@ -249,9 +249,20 @@ pub fn generate_acceptance_bundle(
 
     let g06_pass = repo_root
         .map(|r| {
-            r.join("docs/DATA_DICTIONARY.md").exists()
-                && r.join("docs/research/THESIS.md").exists()
-                && r.join("docs/research/PROVENANCE_IMPACT.md").exists()
+            [
+                "README.md",
+                "docs/ARCHITECTURE.md",
+                "docs/RUNBOOK.md",
+                "docs/DATA_DICTIONARY.md",
+                "docs/research/PREREGISTRATION.md",
+                "docs/research/THESIS.md",
+                "docs/research/PROVENANCE_IMPACT.md",
+                "docs/adr/ADR-001.md",
+                "docs/diagrams/01_system_context.svg",
+                "notebooks/01_corpus_and_provenance.ipynb",
+            ]
+            .iter()
+            .all(|rel| r.join(rel).exists())
         })
         .unwrap_or(false);
 

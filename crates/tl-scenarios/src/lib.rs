@@ -5,6 +5,7 @@ pub mod demonstration;
 pub mod gaps;
 pub mod interventions;
 pub mod sampling_counterfactuals;
+pub mod sensitivity_rank;
 pub mod temporal_replay;
 
 pub use demonstration::{
@@ -18,6 +19,9 @@ pub use interventions::{
 };
 pub use sampling_counterfactuals::{
     simulate_sampling_process_distortions, SamplingDistortionReport,
+};
+pub use sensitivity_rank::{
+    rank_dynamics_parameter_sensitivity, GlobalSensitivityReport, ParameterMorrisSensitivity,
 };
 pub use temporal_replay::{
     replay_ecosystem_across_eras, EraSnapshotMetrics, TemporalReplayReport,
