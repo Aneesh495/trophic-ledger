@@ -1,0 +1,15 @@
+[package]
+name = "tl-stability"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tl-dynamics = { path = "../tl-dynamics" }
+tl-graph = { path = "../tl-graph" }
+tl-types = { path = "../tl-types" }
+
+[dev-dependencies]
+tl-ingest = { path = "../tl-ingest" }

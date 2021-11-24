@@ -1,0 +1,10 @@
+[package]
+name = "tl-ecohydro"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tl-types = { path = "../tl-types" }
