@@ -12,12 +12,18 @@ path = "src/main.rs"
 clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+tl-bioaccum = { path = "../tl-bioaccum" }
+tl-community = { path = "../tl-community" }
+tl-conservation = { path = "../tl-conservation" }
 tl-diagnostics = { path = "../tl-diagnostics" }
 tl-dynamics = { path = "../tl-dynamics" }
 tl-features = { path = "../tl-features" }
 tl-graph = { path = "../tl-graph" }
 tl-ingest = { path = "../tl-ingest" }
 tl-isotopes = { path = "../tl-isotopes" }
+tl-niche = { path = "../tl-niche" }
+tl-paleo = { path = "../tl-paleo" }
+tl-parasite = { path = "../tl-parasite" }
 tl-predict = { path = "../tl-predict" }
 tl-scenarios = { path = "../tl-scenarios" }
 tl-server = { path = "../tl-server" }

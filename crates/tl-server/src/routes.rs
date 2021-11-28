@@ -7,14 +7,32 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::Arc;
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
+use tl_bioaccum::{evaluate_web_biomagnification, ChemicalCompoundProfile};
+use tl_biogeochem::{
+    compute_consumer_excretion_stoichiometry, evaluate_stoichiometric_limitation,
+};
+use tl_community::{compute_web_network_centralities, evaluate_colonization_assembly_sequence};
+use tl_conservation::{
+    assess_trophic_viability, select_minimum_reserve_set, CandidatePlanningUnit,
+};
+use tl_detrital::{
+    evaluate_fast_slow_channel_coupling, evaluate_fungal_bacterial_mineralization,
+};
 use tl_diagnostics::{
     audit_ledger_completeness, compute_keystoneness_and_cascades, compute_ulanowicz_ena_indices,
     solve_energetic_fluxweb, FluxWebNodeInput,
 };
-use tl_dynamics::{sweep_enrichment_bifurcation, DynamicsParameters};
+use tl_dispersal::evaluate_island_equilibrium;
+use tl_dynamics::{
+    estimate_maximal_lyapunov_exponent, sweep_enrichment_bifurcation, DynamicsParameters,
+};
+use tl_ecohydro::{compute_river_continuum_profile, evaluate_estuary_ecocline};
+use tl_ecophy::{arrhenius_mte_rate, evaluate_deutsch_tpc, ThermalPerformanceCurve};
+use tl_experiments::{compare_press_vs_pulse, estimate_detection_power};
 use tl_features::{extract_pair_features, CandidatePair, PairLabel, FEATURE_DIM};
 use tl_graph::{
-    analyze_ecological_flows, compare_web_to_null_ensemble, compute_trophic_incoherence,
+    analyze_ecological_flows, compare_web_to_null_ensemble, compute_nodf_nestedness,
+    compute_structural_controllability, compute_triad_motif_z_scores, compute_trophic_incoherence,
     compute_trophic_levels_with_uncertainty, compute_web_metrics, EdgeLayerFilter, FoodWeb,
     NullModelKind,
 };
@@ -23,14 +41,38 @@ use tl_isotopes::{
     default_reference_isotope_library, solve_bayesian_diet_mixture, IsotopeMixingConfig,
     SourceIsotopeDistribution, TrophicDiscriminationFactor,
 };
+use tl_landscape::{compute_hanski_metapopulation_capacity, LandscapePatchNode};
+use tl_marine::{compute_dvm_biological_pump, fit_sheldon_size_spectrum};
+use tl_metaweb::compute_metaweb_realization;
+use tl_niche::{build_competition_projection, compute_diet_niche_breadth_and_overlap};
+use tl_paleo::{
+    compare_modern_vs_quaternary_mass, compute_guild_response_diversity,
+    simulate_size_selective_defaunation,
+};
+use tl_parasite::vector_borne::HostReservoirCompetence;
+use tl_parasite::{
+    compute_bluthgen_specialization_dprime, evaluate_biodiversity_dilution_r0,
+};
+use tl_predict::{compute_pairwise_interaction_attributions, compute_venn_abers_intervals};
+use tl_report::{
+    export_darwin_core_occurrences_tsv, export_grid_geojson, render_food_web_svg,
+};
 use tl_scenarios::{
-    replay_ecosystem_across_eras, run_conflicting_edge_demonstration, run_counterfactual_campaign,
+    rank_dynamics_parameter_sensitivity, replay_ecosystem_across_eras,
+    run_conflicting_edge_demonstration, run_counterfactual_campaign,
     simulate_sampling_process_distortions, ScenarioIntervention,
 };
 use tl_sim::{
     simulate_adaptive_rewiring, simulate_metacommunity, MetacommunityConfig, MetacommunityPatch,
 };
-use tl_spatial::{compute_effort_kde_surface, compute_getis_ord_hotspots, DiscreteGridIndex};
+use tl_spatial::{
+    compute_effort_kde_surface, compute_getis_ord_hotspots, compute_individual_rarefaction_curve,
+    estimate_spatial_chao1_completeness, DiscreteGridIndex,
+};
+use tl_stability::{
+    compute_yodzis_press_sensitivity, estimate_structural_feasibility_omega,
+    evaluate_may_complexity_criterion,
+};
 use tl_timeseries::{
     compare_epoch_webs, compute_phenological_mismatch, PhenologyObservation,
 };
@@ -124,11 +166,30 @@ pub fn handle_request(state: &AtlasState, mut req: Request) {
         (&Method::Get, "/api/sim/metacommunity") => handle_metacommunity(state, &params),
         (&Method::Get, "/api/sim/rewiring") => handle_rewiring(state, &params),
         (&Method::Get, "/api/spatial/hotspots") => handle_spatial_hotspots(state, &params),
+        (&Method::Get, "/api/spatial/rarefaction") => handle_spatial_rarefaction(state),
         (&Method::Get, "/api/isotopes/solve") => handle_isotope_solve(&params),
         (&Method::Get, "/api/timeseries/mismatch") => handle_timeseries_mismatch(state, &params),
         (&Method::Get, "/api/fluxweb/analyze") => handle_fluxweb_analyze(state, &params),
         (&Method::Get, "/api/audit/report") => handle_audit_report(state),
         (&Method::Get, "/api/edge/compare") => handle_edge_compare(state, &params),
+        (&Method::Get, "/api/experiments/press_pulse") => handle_press_pulse(state, &params),
+        (&Method::Get, "/api/biogeochem/ter") => handle_biogeochem_ter(&params),
+        (&Method::Get, "/api/web/motifs") => handle_motifs_control(state, &params),
+        (&Method::Get, "/api/niche/breadth") => handle_niche_breadth(state, &params),
+        (&Method::Get, "/api/paleo/downsizing") => handle_paleo_downsizing(state, &params),
+        (&Method::Get, "/api/scenarios/sensitivity") => handle_sensitivity_rank(state, &params),
+        (&Method::Get, "/api/bioaccum/tmf") => handle_bioaccum_tmf(state, &params),
+        (&Method::Get, "/api/community/assembly") => handle_community_assembly(state, &params),
+        (&Method::Get, "/api/web/nestedness") => handle_nestedness_lyapunov(state, &params),
+        (&Method::Get, "/api/spatial/chao1") => handle_spatial_chao1(state),
+        (&Method::Get, "/api/parasite/dilution") => handle_parasite_dilution(),
+        (&Method::Get, "/api/conservation/plan") => handle_conservation_plan(state, &params),
+        (&Method::Get, "/api/predict/venn_abers") => handle_venn_abers(state),
+        (&Method::Get, "/api/ecohydro/detrital") => handle_ecohydro_detrital(&params),
+        (&Method::Get, "/api/ecophy/landscape") => handle_ecophy_landscape(&params),
+        (&Method::Get, "/api/predict/shap_pairs") => handle_shap_pairs(state),
+        (&Method::Get, "/api/marine/island") => handle_marine_island(&params),
+        (&Method::Get, "/api/stability/metaweb") => handle_stability_metaweb(state, &params),
         (&Method::Get, "/api/scenarios/replay") => handle_replay(state, &params),
         (&Method::Get, "/api/scenarios/distortions") => handle_distortions(state, &params),
         (&Method::Get, "/api/provenance/audit") => {
@@ -671,6 +732,66 @@ fn handle_edge_compare(
     json_ok(&serde_json::json!({ "bundles": bundles }))
 }
 
+fn handle_press_pulse(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let intensity = params
+        .get("intensity")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(0.45);
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let cmp = compare_press_vs_pulse(&web, &DynamicsParameters::default(), intensity)?;
+    let pwr = estimate_detection_power(20, 0.25, 0.04, 0.05, 42, 300)?;
+    json_ok(&serde_json::json!({ "press_pulse": cmp, "power": pwr }))
+}
+
+fn handle_biogeochem_ter(
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let consumer = params
+        .get("consumer")
+        .cloned()
+        .unwrap_or_else(|| "TL:Daphnia_magna".into());
+    let diet_cn = params
+        .get("diet_cn")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(14.0);
+    let diet_cp = params
+        .get("diet_cp")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(340.0);
+    let ter = evaluate_stoichiometric_limitation(
+        TaxonId(consumer.clone()),
+        TrophicGuild::Herbivore,
+        MetabolicGroup::Invertebrate,
+        diet_cn,
+        diet_cp,
+        0.28,
+        0.80,
+        0.85,
+    )?;
+    let excretion = compute_consumer_excretion_stoichiometry(
+        TaxonId(consumer),
+        TrophicGuild::Herbivore,
+        MetabolicGroup::Invertebrate,
+        10.0,
+        diet_cn,
+        diet_cp,
+        0.28,
+    )?;
+    json_ok(&serde_json::json!({ "ter": ter, "excretion": excretion }))
+}
+
 fn handle_edge_attribution(
     state: &AtlasState,
     params: &HashMap<String, String>,
@@ -747,6 +868,24 @@ fn handle_export(
     let (body, ctype) = match fmt {
         "csv" => (export_web_csv(&web), "text/csv; charset=utf-8"),
         "graphml" => (export_web_graphml(&web)?, "application/xml; charset=utf-8"),
+        "svg" => (render_food_web_svg(&web, 32)?, "image/svg+xml; charset=utf-8"),
+        "dwc" => (
+            export_darwin_core_occurrences_tsv(&state.ledger.interactions, 500),
+            "text/tab-separated-values; charset=utf-8",
+        ),
+        "geojson" => {
+            let mut idx = DiscreteGridIndex::new();
+            for obs in &state.ledger.observations {
+                if let Some(loc) = &obs.survey.location {
+                    let sens = matches!(
+                        loc.sensitivity_tier,
+                        SensitivityTier::Sensitive | SensitivityTier::CriticallyProtected
+                    );
+                    idx.insert_observation(loc, &obs.taxon_id, obs.survey.biome, obs.survey.effort_hours, sens);
+                }
+            }
+            (export_grid_geojson(&idx.summarize_cells())?, "application/geo+json; charset=utf-8")
+        }
         _ => (export_web_json(&web)?, "application/json; charset=utf-8"),
     };
     let bytes = body.into_bytes();
@@ -832,6 +971,419 @@ fn handle_demo_post(
     );
     let receipt = run_conflicting_edge_demonstration(&state.ledger, model, &pred, &prey)?;
     json_ok(&receipt)
+}
+
+fn handle_motifs_control(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let motifs = compute_triad_motif_z_scores(&web, 10, 42)?;
+    let ctrl = compute_structural_controllability(&web);
+    json_ok(&serde_json::json!({ "motifs": motifs, "controllability": ctrl }))
+}
+
+fn handle_niche_breadth(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let niche = compute_diet_niche_breadth_and_overlap(&web)?;
+    let competition = build_competition_projection(&web, 0.02);
+    json_ok(&serde_json::json!({ "niche": niche, "competition": competition }))
+}
+
+fn handle_paleo_downsizing(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let downsizing = compare_modern_vs_quaternary_mass(&web);
+    let defaunation = simulate_size_selective_defaunation(&web)?;
+    let guild_redundancy = compute_guild_response_diversity(&web);
+    json_ok(&serde_json::json!({
+        "downsizing": downsizing,
+        "defaunation": defaunation,
+        "guild_redundancy": guild_redundancy,
+    }))
+}
+
+fn handle_sensitivity_rank(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let report = rank_dynamics_parameter_sensitivity(&web, &DynamicsParameters::default())?;
+    json_ok(&report)
+}
+
+fn handle_bioaccum_tmf(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let compound_key = params.get("compound").map(|s| s.as_str()).unwrap_or("mehg");
+    let compound = if compound_key.eq_ignore_ascii_case("pcb") {
+        ChemicalCompoundProfile::pcb_153()
+    } else {
+        ChemicalCompoundProfile::methylmercury()
+    };
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let report = evaluate_web_biomagnification(&web, &compound, 0.08)?;
+    json_ok(&report)
+}
+
+fn handle_community_assembly(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let order: Vec<TaxonId> = web.nodes.iter().take(40).map(|n| n.taxon_id.clone()).collect();
+    let assembly = evaluate_colonization_assembly_sequence(&web, &order);
+    let centralities = compute_web_network_centralities(&web);
+    json_ok(&serde_json::json!({ "assembly": assembly, "centralities": centralities }))
+}
+
+fn handle_nestedness_lyapunov(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let nestedness = compute_nodf_nestedness(&web);
+    let lyapunov = estimate_maximal_lyapunov_exponent(&web, &DynamicsParameters::default())?;
+    json_ok(&serde_json::json!({ "nestedness": nestedness, "lyapunov": lyapunov }))
+}
+
+fn handle_spatial_chao1(state: &AtlasState) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let pairs: Vec<_> = state
+        .ledger
+        .observations
+        .iter()
+        .filter_map(|o| o.survey.location.as_ref().map(|loc| (loc.clone(), o.taxon_id.clone())))
+        .collect();
+    let estimates = estimate_spatial_chao1_completeness(&pairs);
+    json_ok(&serde_json::json!({
+        "cell_count": estimates.len(),
+        "cells": estimates.into_iter().take(50).collect::<Vec<_>>(),
+    }))
+}
+
+fn handle_parasite_dilution() -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let spec = compute_bluthgen_specialization_dprime(&[
+        (TaxonId("TL:Bombus_terrestris".into()), TaxonId("TL:Trifolium".into()), 28.0),
+        (TaxonId("TL:Apis_mellifera".into()), TaxonId("TL:Trifolium".into()), 14.0),
+        (TaxonId("TL:Apis_mellifera".into()), TaxonId("TL:Solidago".into()), 18.0),
+        (TaxonId("TL:Ixodes_scapularis".into()), TaxonId("TL:Peromyscus".into()), 24.0),
+        (TaxonId("TL:Ixodes_scapularis".into()), TaxonId("TL:Odocoileus_hemionus".into()), 16.0),
+    ])?;
+    let dilution = evaluate_biodiversity_dilution_r0(
+        &[
+            HostReservoirCompetence {
+                taxon_id: TaxonId("TL:Peromyscus_leucopus".into()),
+                density_per_ha: 22.0,
+                reservoir_competence: 0.90,
+                bite_preference_weight: 1.0,
+            },
+            HostReservoirCompetence {
+                taxon_id: TaxonId("TL:Odocoileus_hemionus".into()),
+                density_per_ha: 12.0,
+                reservoir_competence: 0.05,
+                bite_preference_weight: 1.4,
+            },
+            HostReservoirCompetence {
+                taxon_id: TaxonId("TL:Didelphis_virginiana".into()),
+                density_per_ha: 6.0,
+                reservoir_competence: 0.03,
+                bite_preference_weight: 0.8,
+            },
+        ],
+        0.35,
+        0.08,
+    )?;
+    json_ok(&serde_json::json!({ "specialization": spec, "dilution": dilution }))
+}
+
+fn handle_conservation_plan(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let viability = assess_trophic_viability(&web);
+    let targets: BTreeSet<TaxonId> = web.nodes.iter().take(18).map(|n| n.taxon_id.clone()).collect();
+    let mut index = DiscreteGridIndex::new();
+    for obs in &state.ledger.observations {
+        if let Some(loc) = &obs.survey.location {
+            let sens = matches!(
+                loc.sensitivity_tier,
+                SensitivityTier::Sensitive | SensitivityTier::CriticallyProtected
+            );
+            index.insert_observation(loc, &obs.taxon_id, obs.survey.biome, obs.survey.effort_hours, sens);
+        }
+    }
+    let units: Vec<CandidatePlanningUnit> = index
+        .summarize_cells()
+        .into_iter()
+        .take(30)
+        .enumerate()
+        .map(|(i, c)| {
+            let start = (i * 3) % web.nodes.len().max(1);
+            let slice: Vec<TaxonId> = web
+                .nodes
+                .iter()
+                .cycle()
+                .skip(start)
+                .take(4)
+                .map(|n| n.taxon_id.clone())
+                .collect();
+            CandidatePlanningUnit {
+                unit_id: c.grid_id,
+                area_km2: c.cell_area_km2.max(100.0),
+                annual_management_cost: 25.0 + c.total_effort_hours.sqrt() * 2.0,
+                contains_sensitive_taxa: c.contains_sensitive_taxa,
+                taxa_present: slice,
+            }
+        })
+        .collect();
+    let reserve_plan = if units.is_empty() || targets.is_empty() {
+        tl_conservation::ReservePlanReport {
+            planning_units_evaluated: 0,
+            selected_units: Vec::new(),
+            total_selected_area_km2: 0.0,
+            total_cost: 0.0,
+            target_taxa_count: targets.len(),
+            covered_taxa_count: 0,
+            representation_fraction: 0.0,
+        }
+    } else {
+        select_minimum_reserve_set(&units, &targets, 8)?
+    };
+    json_ok(&serde_json::json!({ "reserve_plan": reserve_plan, "viability": viability }))
+}
+
+fn handle_venn_abers(_state: &AtlasState) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let calib_scores: Vec<f64> = (0..40).map(|i| (i as f64 + 0.5) / 40.0).collect();
+    let calib_labels: Vec<u8> = (0..40).map(|i| if i >= 18 { 1 } else { 0 }).collect();
+    let test_scores: Vec<f64> = (0..20).map(|i| (i as f64 + 0.5) / 20.0).collect();
+    let test_labels: Vec<u8> = (0..20).map(|i| if i >= 9 { 1 } else { 0 }).collect();
+    let va = compute_venn_abers_intervals(&calib_scores, &calib_labels, &test_scores, &test_labels)?;
+    json_ok(&va)
+}
+
+fn handle_ecohydro_detrital(
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let order = params
+        .get("order")
+        .and_then(|s| s.parse::<u8>().ok())
+        .unwrap_or(4);
+    let salinity = params
+        .get("salinity")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(12.0);
+    let river = compute_river_continuum_profile(order, None)?;
+    let estuary = evaluate_estuary_ecocline(salinity, 0.75)?;
+    let channels = evaluate_fast_slow_channel_coupling(14.0, 10.5, 8.0, 1.4)?;
+    let soil_loop = evaluate_fungal_bacterial_mineralization(175.0, 120.0, 18.0, 0.24)?;
+    json_ok(&serde_json::json!({
+        "river": river,
+        "estuary": estuary,
+        "channels": channels,
+        "soil_loop": soil_loop,
+    }))
+}
+
+fn handle_ecophy_landscape(
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let temp = params
+        .get("temp_c")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(18.5);
+    let dispersal = params
+        .get("dispersal_km")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(35.0);
+    let mte = arrhenius_mte_rate(500.0, temp, 0.65, 1.0)?;
+    let pred_tpc = evaluate_deutsch_tpc(
+        &ThermalPerformanceCurve {
+            t_opt_c: 16.0,
+            ct_max_c: 24.5,
+            ct_min_c: 0.0,
+            sigma_low_c: 4.5,
+        },
+        temp,
+    )?;
+    let prey_tpc = evaluate_deutsch_tpc(
+        &ThermalPerformanceCurve {
+            t_opt_c: 21.0,
+            ct_max_c: 31.0,
+            ct_min_c: 2.0,
+            sigma_low_c: 5.0,
+        },
+        temp,
+    )?;
+    let patches = vec![
+        LandscapePatchNode { patch_id: "CoreForest".into(), lat_deg: 44.6, lon_deg: -110.5, area_km2: 95.0, quality_weight: 1.0 },
+        LandscapePatchNode { patch_id: "RiparianStep".into(), lat_deg: 44.72, lon_deg: -110.3, area_km2: 42.0, quality_weight: 0.85 },
+        LandscapePatchNode { patch_id: "FoothillFragment".into(), lat_deg: 44.9, lon_deg: -110.1, area_km2: 24.0, quality_weight: 0.70 },
+    ];
+    let landscape = compute_hanski_metapopulation_capacity(&patches, dispersal)?;
+    json_ok(&serde_json::json!({
+        "mte": mte,
+        "predator_tpc": pred_tpc,
+        "prey_tpc": prey_tpc,
+        "landscape": landscape,
+    }))
+}
+
+fn handle_shap_pairs(state: &AtlasState) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let model = state
+        .inference_model
+        .as_ref()
+        .ok_or_else(|| LedgerError::NotFound("inference model unavailable".into()))?;
+    let x = [0.25_f64; FEATURE_DIM];
+    let summary = compute_pairwise_interaction_attributions(model, &x);
+    json_ok(&summary)
+}
+
+fn handle_marine_island(
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let sst = params
+        .get("sst")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(14.0);
+    let area = params
+        .get("area_km2")
+        .and_then(|s| s.parse::<f64>().ok())
+        .unwrap_or(120.0);
+    let pump = compute_dvm_biological_pump(880.0, sst, 0.42, 0.86)?;
+    let spectrum = fit_sheldon_size_spectrum(&[
+        (0.01, 14.0),
+        (1.0, 12.0),
+        (100.0, 10.2),
+        (10_000.0, 8.6),
+    ])?;
+    let island = evaluate_island_equilibrium(area, 25.0, 220, 2.7)?;
+    json_ok(&serde_json::json!({
+        "pump": pump,
+        "spectrum": spectrum,
+        "island": island,
+    }))
+}
+
+fn handle_stability_metaweb(
+    state: &AtlasState,
+    params: &HashMap<String, String>,
+) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let biome = params.get("biome").and_then(|s| parse_biome_param(s));
+    let web = FoodWeb::from_ledger(
+        &state.ledger,
+        biome
+            .map(|b| format!("{:?}", b))
+            .unwrap_or_else(|| "AllBiomes".to_string()),
+        biome,
+        None,
+        EdgeLayerFilter::DirectFeedingOnly,
+    )?;
+    let meta = FoodWeb::from_ledger(&state.ledger, "GlobalMetaweb", None, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let p = DynamicsParameters::default();
+    let may = evaluate_may_complexity_criterion(&web, &p)?;
+    let yodzis = compute_yodzis_press_sensitivity(&web, &p)?;
+    let feasibility = estimate_structural_feasibility_omega(&web, &p)?;
+    let metaweb = compute_metaweb_realization(&web, &meta);
+    json_ok(&serde_json::json!({
+        "may": may,
+        "yodzis": yodzis,
+        "feasibility": feasibility,
+        "metaweb": metaweb,
+    }))
+}
+
+fn handle_spatial_rarefaction(state: &AtlasState) -> LedgerResult<Response<std::io::Cursor<Vec<u8>>>> {
+    let mut counts: std::collections::BTreeMap<TaxonId, usize> = std::collections::BTreeMap::new();
+    for obs in &state.ledger.observations {
+        *counts.entry(obs.taxon_id.clone()).or_insert(0) += obs.individual_count.max(1) as usize;
+    }
+    if counts.is_empty() {
+        for rec in state.ledger.interactions.iter().take(400) {
+            *counts.entry(rec.source_taxon_id.clone()).or_insert(0) += 1;
+            *counts.entry(rec.target_taxon_id.clone()).or_insert(0) += 1;
+        }
+    }
+    let report = compute_individual_rarefaction_curve(&counts, 16)?;
+    json_ok(&report)
 }
 
 fn serve_static_asset(

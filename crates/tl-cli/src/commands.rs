@@ -2,11 +2,17 @@ use crate::{Cli, Commands};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use tl_bioaccum::{evaluate_web_biomagnification, ChemicalCompoundProfile};
+use tl_community::{compute_web_network_centralities, evaluate_colonization_assembly_sequence};
+use tl_conservation::{
+    assess_trophic_viability, select_minimum_reserve_set, CandidatePlanningUnit,
+};
 use tl_diagnostics::{
     audit_ledger_completeness, compute_keystoneness_and_cascades, compute_ulanowicz_ena_indices,
     solve_energetic_fluxweb, FluxWebNodeInput,
 };
 use tl_graph::{
+    compute_nodf_nestedness, compute_structural_controllability, compute_triad_motif_z_scores,
     compute_trophic_levels_with_uncertainty, compute_web_metrics, verify_graph_against_oracle,
     EdgeLayerFilter, FoodWeb,
 };
@@ -19,6 +25,15 @@ use tl_isotopes::{
     build_isotope_hypothesis_bundle, compute_layman_niche_metrics,
     default_reference_isotope_library, solve_bayesian_diet_mixture, IsotopeMixingConfig,
     SourceIsotopeDistribution, TrophicDiscriminationFactor,
+};
+use tl_niche::{build_competition_projection, compute_diet_niche_breadth_and_overlap};
+use tl_paleo::{
+    compare_modern_vs_quaternary_mass, compute_guild_response_diversity,
+    simulate_size_selective_defaunation,
+};
+use tl_parasite::vector_borne::HostReservoirCompetence;
+use tl_parasite::{
+    compute_bluthgen_specialization_dprime, evaluate_biodiversity_dilution_r0,
 };
 use tl_predict::run_full_benchmark_suite;
 use tl_scenarios::{
@@ -156,6 +171,31 @@ pub fn dispatch(cli: Cli) -> LedgerResult<()> {
             cmd_fluxweb(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
         }
         Commands::Audit { ledger, out } => cmd_audit(&cfg.ingestion, &ledger, out.as_deref()),
+        Commands::Motifs { ledger, biome, out } => {
+            cmd_motifs(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
+        Commands::Niche { ledger, biome, out } => {
+            cmd_niche(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
+        Commands::Paleo { ledger, biome, out } => {
+            cmd_paleo(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
+        Commands::Tmf {
+            ledger,
+            biome,
+            compound,
+            out,
+        } => cmd_tmf(&cfg.ingestion, &ledger, biome.as_deref(), &compound, out.as_deref()),
+        Commands::Assembly { ledger, biome, out } => {
+            cmd_assembly(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
+        Commands::Nestedness { ledger, biome, out } => {
+            cmd_nestedness(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
+        Commands::Parasite { ledger: _, out } => cmd_parasite(out.as_deref()),
+        Commands::Conservation { ledger, biome, out } => {
+            cmd_conservation(&cfg.ingestion, &ledger, biome.as_deref(), out.as_deref())
+        }
     }
 }
 
@@ -882,4 +922,162 @@ fn cmd_audit(icfg: &IngestionConfig, ledger_dir: &Path, out: Option<&Path>) -> L
         &serde_json::json!({ "completeness": completeness, "provenance": provenance }),
         out,
     )
+}
+
+fn cmd_motifs(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-motifs", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let motifs = compute_triad_motif_z_scores(&web, 12, 42)?;
+    let ctrl = compute_structural_controllability(&web);
+    emit_json_output(
+        &serde_json::json!({ "motifs": motifs, "controllability": ctrl }),
+        out,
+    )
+}
+
+fn cmd_niche(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-niche", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let niche = compute_diet_niche_breadth_and_overlap(&web)?;
+    let comp = build_competition_projection(&web, 0.02);
+    emit_json_output(
+        &serde_json::json!({ "niche": niche, "competition": comp }),
+        out,
+    )
+}
+
+fn cmd_paleo(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-paleo", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let downsizing = compare_modern_vs_quaternary_mass(&web);
+    let cascades = simulate_size_selective_defaunation(&web)?;
+    let guilds = compute_guild_response_diversity(&web);
+    emit_json_output(
+        &serde_json::json!({ "downsizing": downsizing, "defaunation": cascades, "guild_redundancy": guilds }),
+        out,
+    )
+}
+
+fn cmd_tmf(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    compound_raw: &str,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-tmf", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let compound = if compound_raw.eq_ignore_ascii_case("pcb") {
+        ChemicalCompoundProfile::pcb_153()
+    } else {
+        ChemicalCompoundProfile::methylmercury()
+    };
+    let report = evaluate_web_biomagnification(&web, &compound, 0.08)?;
+    emit_json_output(&report, out)
+}
+
+fn cmd_assembly(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-assembly", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let order: Vec<TaxonId> = web.nodes.iter().take(40).map(|n| n.taxon_id.clone()).collect();
+    let seq = evaluate_colonization_assembly_sequence(&web, &order);
+    let cent = compute_web_network_centralities(&web);
+    emit_json_output(&serde_json::json!({ "assembly": seq, "centralities": cent }), out)
+}
+
+fn cmd_nestedness(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-nestedness", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let nodf = compute_nodf_nestedness(&web);
+    emit_json_output(&nodf, out)
+}
+
+fn cmd_parasite(out: Option<&Path>) -> LedgerResult<()> {
+    let spec = compute_bluthgen_specialization_dprime(&[
+        (TaxonId("TL:Bombus_terrestris".into()), TaxonId("TL:Trifolium".into()), 28.0),
+        (TaxonId("TL:Apis_mellifera".into()), TaxonId("TL:Trifolium".into()), 14.0),
+        (TaxonId("TL:Apis_mellifera".into()), TaxonId("TL:Solidago".into()), 18.0),
+        (TaxonId("TL:Ixodes_scapularis".into()), TaxonId("TL:Peromyscus".into()), 24.0),
+    ])?;
+    let dilution = evaluate_biodiversity_dilution_r0(
+        &[
+            HostReservoirCompetence {
+                taxon_id: TaxonId("TL:Peromyscus_leucopus".into()),
+                density_per_ha: 22.0,
+                reservoir_competence: 0.90,
+                bite_preference_weight: 1.0,
+            },
+            HostReservoirCompetence {
+                taxon_id: TaxonId("TL:Odocoileus_hemionus".into()),
+                density_per_ha: 12.0,
+                reservoir_competence: 0.05,
+                bite_preference_weight: 1.4,
+            },
+        ],
+        0.35,
+        0.08,
+    )?;
+    emit_json_output(&serde_json::json!({ "specialization": spec, "dilution": dilution }), out)
+}
+
+fn cmd_conservation(
+    icfg: &IngestionConfig,
+    ledger_dir: &Path,
+    biome_raw: Option<&str>,
+    out: Option<&Path>,
+) -> LedgerResult<()> {
+    let ledger = ShardedLedger::load_verified(ledger_dir, icfg)?;
+    let biome = biome_raw.map(Biome::classify_text);
+    let web = FoodWeb::from_ledger(&ledger, "cli-conservation", biome, None, EdgeLayerFilter::DirectFeedingOnly)?;
+    let viability = assess_trophic_viability(&web);
+    let targets: BTreeSet<TaxonId> = web.nodes.iter().take(12).map(|n| n.taxon_id.clone()).collect();
+    let units: Vec<CandidatePlanningUnit> = vec![
+        CandidatePlanningUnit {
+            unit_id: "CELL-CORE".into(),
+            area_km2: 800.0,
+            annual_management_cost: 60.0,
+            contains_sensitive_taxa: true,
+            taxa_present: web.nodes.iter().take(6).map(|n| n.taxon_id.clone()).collect(),
+        },
+        CandidatePlanningUnit {
+            unit_id: "CELL-BUFFER".into(),
+            area_km2: 750.0,
+            annual_management_cost: 55.0,
+            contains_sensitive_taxa: false,
+            taxa_present: web.nodes.iter().skip(6).take(6).map(|n| n.taxon_id.clone()).collect(),
+        },
+    ];
+    let plan = select_minimum_reserve_set(&units, &targets, 5)?;
+    emit_json_output(&serde_json::json!({ "reserve_plan": plan, "viability": viability }), out)
 }

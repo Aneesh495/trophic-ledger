@@ -8,16 +8,33 @@ license.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tiny_http.workspace = true
+tl-bioaccum = { path = "../tl-bioaccum" }
+tl-biogeochem = { path = "../tl-biogeochem" }
+tl-community = { path = "../tl-community" }
+tl-conservation = { path = "../tl-conservation" }
+tl-detrital = { path = "../tl-detrital" }
 tl-diagnostics = { path = "../tl-diagnostics" }
+tl-dispersal = { path = "../tl-dispersal" }
 tl-dynamics = { path = "../tl-dynamics" }
+tl-ecohydro = { path = "../tl-ecohydro" }
+tl-ecophy = { path = "../tl-ecophy" }
+tl-experiments = { path = "../tl-experiments" }
 tl-features = { path = "../tl-features" }
 tl-graph = { path = "../tl-graph" }
 tl-ingest = { path = "../tl-ingest" }
 tl-isotopes = { path = "../tl-isotopes" }
+tl-landscape = { path = "../tl-landscape" }
+tl-marine = { path = "../tl-marine" }
+tl-metaweb = { path = "../tl-metaweb" }
+tl-niche = { path = "../tl-niche" }
+tl-paleo = { path = "../tl-paleo" }
+tl-parasite = { path = "../tl-parasite" }
 tl-predict = { path = "../tl-predict" }
+tl-report = { path = "../tl-report" }
 tl-scenarios = { path = "../tl-scenarios" }
 tl-sim = { path = "../tl-sim" }
 tl-spatial = { path = "../tl-spatial" }
+tl-stability = { path = "../tl-stability" }
 tl-taxonomy = { path = "../tl-taxonomy" }
 tl-timeseries = { path = "../tl-timeseries" }
 tl-traits = { path = "../tl-traits" }

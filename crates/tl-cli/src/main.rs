@@ -203,6 +203,78 @@ enum Commands {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Evaluate 3-node triad motif z-scores and structural controllability driver taxa.
+    Motifs {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Compute Levins dietary breadth, Pianka overlaps, and resource competition projection.
+    Niche {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Compare modern web body-mass spectrum against Quaternary baselines & defaunation cascades.
+    Paleo {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Compute Arnot-Gobas kinetic biomagnification and cross-web Trophic Magnification Factor (TMF).
+    Tmf {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long, default_value = "mehg")]
+        compound: String,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Simulate Warren trophic prerequisite assembly order and compute Brandes centralities.
+    Assembly {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Evaluate Almeida-Neto NODF nestedness on food web incidence matrices.
+    Nestedness {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Compute Bluthgen bipartite specialization d' and vector-borne dilution effect R0.
+    Parasite {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Run spatial reserve complementarity optimization and trophic viability assessment.
+    Conservation {
+        #[arg(long, default_value = "data/ledger")]
+        ledger: PathBuf,
+        #[arg(long)]
+        biome: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 fn main() -> ExitCode {
