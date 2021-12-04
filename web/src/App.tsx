@@ -2,24 +2,48 @@ import React, { useEffect, useState } from 'react';
 import { api } from './api';
 import { AuditReportPanel } from './components/AuditReportPanel';
 import { BenchmarkPanel } from './components/BenchmarkPanel';
+import { BiomagnificationPanel } from './components/BiomagnificationPanel';
 import { CalibrationDiagnostics } from './components/CalibrationDiagnostics';
+import { Chao1CompletenessPanel } from './components/Chao1CompletenessPanel';
+import { CommunityAssemblyPanel } from './components/CommunityAssemblyPanel';
+import { ConformalCalibrationPanel } from './components/ConformalCalibrationPanel';
+import { ConservationReservePanel } from './components/ConservationReservePanel';
 import { DynamicsTrajectoryChart } from './components/DynamicsTrajectoryChart';
+import { DwCExportPanel } from './components/DwCExportPanel';
+import { EcohydroDetritalPanel } from './components/EcohydroDetritalPanel';
+import { EcosystemDiversityCard } from './components/EcosystemDiversityCard';
 import { EdgeAttributionPanel } from './components/EdgeAttributionPanel';
+import { EdgeComparisonMatrix } from './components/EdgeComparisonMatrix';
 import { EnaAndNullPanel } from './components/EnaAndNullPanel';
 import { EraTurnoverView } from './components/EraTurnoverView';
 import { FluxWebMatrix } from './components/FluxWebMatrix';
 import { FoodWebCanvas } from './components/FoodWebCanvas';
 import { GapAtlasMap } from './components/GapAtlasMap';
+import { HostParasiteDilutionPanel } from './components/HostParasiteDilutionPanel';
 import { HypothesisStudio } from './components/HypothesisStudio';
+import { InteractionMatrixHeatmap } from './components/InteractionMatrixHeatmap';
 import { IsotopeMixerPanel } from './components/IsotopeMixerPanel';
 import { KeyboardHelpBar } from './components/KeyboardHelpBar';
+import { MarineIslandPanel } from './components/MarineIslandPanel';
 import { MetacommunityPanel } from './components/MetacommunityPanel';
+import { MotifCensusPanel } from './components/MotifCensusPanel';
+import { NestednessLyapunovPanel } from './components/NestednessLyapunovPanel';
+import { NicheOverlapHeatmap } from './components/NicheOverlapHeatmap';
+import { PerturbationFactorialPanel } from './components/PerturbationFactorialPanel';
 import { PhenologyShiftsPanel } from './components/PhenologyShiftsPanel';
 import { ProvenanceLedgerTable } from './components/ProvenanceLedgerTable';
+import { RarefactionCurvePanel } from './components/RarefactionCurvePanel';
 import { ScenarioLab } from './components/ScenarioLab';
+import { SensitivityMorrisPanel } from './components/SensitivityMorrisPanel';
+import { ShapleyPairMatrix } from './components/ShapleyPairMatrix';
 import { SpatialEffortSurface } from './components/SpatialEffortSurface';
+import { StabilityMetawebPanel } from './components/StabilityMetawebPanel';
+import { StoichiometryPanel } from './components/StoichiometryPanel';
 import { TaxonExplorer } from './components/TaxonExplorer';
 import { TaxonTraitInspector } from './components/TaxonTraitInspector';
+import { ThermalLandscapePanel } from './components/ThermalLandscapePanel';
+import { TrophicDownsizingPanel } from './components/TrophicDownsizingPanel';
+import { TrophicPyramidSvg } from './components/TrophicPyramidSvg';
 import type {
   AtlasSummary,
   BenchmarkSummaryPayload,
@@ -193,29 +217,43 @@ export const App: React.FC = () => {
       </section>
 
       {tab === 'web' && (
-        <div className="grid-2">
-          {graph ? (
-            <FoodWebCanvas
-              graph={graph}
-              onSelectEdge={(c, r) => setSelectedEdge([c, r])}
+        <>
+          <div className="grid-2">
+            {graph ? (
+              <FoodWebCanvas
+                graph={graph}
+                onSelectEdge={(c, r) => setSelectedEdge([c, r])}
+              />
+            ) : (
+              <div className="panel">Loading food web topology...</div>
+            )}
+            <EdgeAttributionPanel
+              attribution={attribution}
+              consumerId={selectedEdge[0]}
+              resourceId={selectedEdge[1]}
+              onInspectConflicting={() =>
+                setSelectedEdge(['TL:Vulpes_vulpes', 'TL:Odocoileus_hemionus'])
+              }
             />
-          ) : (
-            <div className="panel">Loading food web topology...</div>
+          </div>
+          {graph && (
+            <>
+              <EcosystemDiversityCard graph={graph} />
+              <TrophicPyramidSvg graph={graph} />
+              <InteractionMatrixHeatmap
+                graph={graph}
+                onSelectEdge={(c, r) => setSelectedEdge([c, r])}
+              />
+            </>
           )}
-          <EdgeAttributionPanel
-            attribution={attribution}
-            consumerId={selectedEdge[0]}
-            resourceId={selectedEdge[1]}
-            onInspectConflicting={() =>
-              setSelectedEdge(['TL:Vulpes_vulpes', 'TL:Odocoileus_hemionus'])
-            }
-          />
-        </div>
+        </>
       )}
 
       {tab === 'ledger' && (
         <>
           <AuditReportPanel />
+          <EdgeComparisonMatrix />
+          <DwCExportPanel biome={biome} />
           <ProvenanceLedgerTable />
         </>
       )}
@@ -228,18 +266,30 @@ export const App: React.FC = () => {
       {tab === 'map' && (
         <>
           <SpatialEffortSurface />
+          <RarefactionCurvePanel />
+          <ConservationReservePanel biome={biome} />
+          <Chao1CompletenessPanel />
           <GapAtlasMap gaps={gaps} />
         </>
       )}
       {tab === 'eras' && (
         <>
           <PhenologyShiftsPanel biome={biome} />
+          <CommunityAssemblyPanel biome={biome} />
+          <TrophicDownsizingPanel biome={biome} />
           <EraTurnoverView biome={biome} />
         </>
       )}
       {tab === 'ena' && (
         <>
+          <NestednessLyapunovPanel biome={biome} />
+          <StabilityMetawebPanel biome={biome} />
+          <MotifCensusPanel biome={biome} />
+          <NicheOverlapHeatmap biome={biome} />
+          <BiomagnificationPanel biome={biome} />
           <FluxWebMatrix biome={biome} />
+          <StoichiometryPanel />
+          <EcohydroDetritalPanel />
           <EnaAndNullPanel biome={biome} />
           <DynamicsTrajectoryChart biome={biome} />
         </>
@@ -247,6 +297,11 @@ export const App: React.FC = () => {
       {tab === 'scenarios' && (
         <>
           <ScenarioLab biome={biome} nodes={graph?.nodes ?? []} />
+          <PerturbationFactorialPanel biome={biome} />
+          <SensitivityMorrisPanel biome={biome} />
+          <ThermalLandscapePanel />
+          <MarineIslandPanel />
+          <HostParasiteDilutionPanel />
           <IsotopeMixerPanel />
           <MetacommunityPanel biome={biome} />
           <HypothesisStudio />
@@ -255,6 +310,8 @@ export const App: React.FC = () => {
       {tab === 'benchmarks' && (
         <>
           <BenchmarkPanel benchmark={benchmark} />
+          <ShapleyPairMatrix />
+          <ConformalCalibrationPanel />
           <CalibrationDiagnostics benchmark={benchmark} />
         </>
       )}

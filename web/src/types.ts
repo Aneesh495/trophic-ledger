@@ -435,3 +435,372 @@ export interface AuditReportPayload {
     violations: string[];
   };
 }
+
+export interface EdgeComparePayload {
+  bundles: {
+    edge_id: string;
+    source_taxon_id: string;
+    target_taxon_id: string;
+    feeding_evidence: unknown[];
+    co_occurrence_evidence: unknown[];
+    literature_citations: unknown[];
+    model_hypotheses: unknown[];
+    feeding_support_score: number;
+    co_occurrence_score: number;
+    citation_score: number;
+    hypothesis_probability: number | null;
+  }[];
+}
+
+export interface BiogeochemTerPayload {
+  ter: {
+    consumer_taxon_id: string;
+    consumer_c_n_molar: number;
+    consumer_c_p_molar: number;
+    diet_c_n_molar: number;
+    diet_c_p_molar: number;
+    threshold_ter_c_n: number;
+    threshold_ter_c_p: number;
+    limiting_element: string;
+    expected_efficiency_penalty: number;
+  };
+  excretion: {
+    n_excreted_mmol_day: number;
+    p_excreted_mmol_day: number;
+    excreted_n_p_molar_ratio: number | null;
+    somatic_growth_c_mmol_day: number;
+  };
+}
+
+export interface PressPulsePayload {
+  press_pulse: {
+    web_name: string;
+    baseline_terminal_biomass: number;
+    hysteresis_gap_g_m2: number;
+    pulse: {
+      surviving_species: number;
+      nadir_biomass_g_m2: number;
+      terminal_biomass_g_m2: number;
+      recovery_fraction: number;
+      return_half_life_years: number | null;
+      resistance_index: number;
+    };
+    press: {
+      surviving_species: number;
+      nadir_biomass_g_m2: number;
+      terminal_biomass_g_m2: number;
+      recovery_fraction: number;
+      resistance_index: number;
+    };
+  };
+  power: {
+    simulated_power: number;
+    recommended_min_surveys_for_80pct_power: number;
+  };
+}
+
+export interface MotifsControlPayload {
+  motifs: {
+    web_label: string;
+    species_evaluated: number;
+    tri_trophic_chain_s1: number;
+    omnivory_loop_s2: number;
+    cyclic_loop_s3: number;
+    exploitative_competition_s4: number;
+    apparent_competition_s5: number;
+    z_s1_chain: number;
+    z_s2_omnivory: number;
+    z_s3_cycle: number;
+    z_s4_exploitative: number;
+    z_s5_apparent: number;
+  };
+  controllability: {
+    total_species: number;
+    minimum_driver_species: number;
+    driver_fraction: number;
+    driver_taxa: string[];
+  };
+}
+
+export interface NicheBreadthPayload {
+  niche: {
+    consumer_count: number;
+    mean_standardized_breadth: number;
+    mean_pianka_overlap: number;
+    specialist_count: number;
+    generalist_count: number;
+    breadths: {
+      taxon_id: string;
+      accepted_name: string;
+      prey_count: number;
+      levins_standardized_ba: number;
+      specialization_role: string;
+    }[];
+    top_overlaps: {
+      consumer_a: string;
+      consumer_b: string;
+      pianka_overlap: number;
+      schoener_overlap: number;
+      shared_prey_count: number;
+    }[];
+  };
+  competition: {
+    competition_density: number;
+    competition_links: number;
+  };
+}
+
+export interface PaleoDownsizingPayload {
+  downsizing: {
+    modern_max_mass_g: number;
+    quaternary_max_mass_g: number;
+    apex_truncation_orders_of_magnitude: number;
+    megafauna_pct_extirpated: number;
+  };
+  defaunation: {
+    initial_species: number;
+    r50_size_selective: number;
+  };
+  guild_redundancy: {
+    guild: string;
+    species_count: number;
+    log10_mass_span: number;
+    response_diversity_score: number;
+    single_point_of_failure: boolean;
+  }[];
+}
+
+export interface MorrisSensitivityPayload {
+  web_label: string;
+  baseline_biomass_g_m2: number;
+  ranked_parameters: {
+    parameter_name: string;
+    mu_star_abs_mean: number;
+    sigma_sd: number;
+    sensitivity_class: string;
+  }[];
+}
+
+export interface BioaccumTmfPayload {
+  web_label: string;
+  compound_name: string;
+  step_bmf_mean: number;
+  regression: {
+    tmf: number;
+    r_squared: number;
+    biomagnifying: boolean;
+  };
+  top_exposed_taxa: {
+    taxon_id: string;
+    accepted_name: string;
+    trophic_level: number;
+    projected_concentration_ug_g: number;
+    hazard_quotient: number;
+  }[];
+}
+
+export interface CommunityAssemblyPayload {
+  assembly: {
+    candidate_pool_size: number;
+    established_count: number;
+    blocked_by_trophic_dependency: number;
+    steps: {
+      step_index: number;
+      taxon_id: string;
+      accepted_name: string;
+      established: boolean;
+      available_prey_in_community: number;
+    }[];
+  };
+  centralities: {
+    betweenness_centralization: number;
+    top_connectors: {
+      taxon_id: string;
+      accepted_name: string;
+      in_degree_prey: number;
+      out_degree_predators: number;
+      betweenness_centrality: number;
+      flow_pagerank: number;
+    }[];
+  };
+}
+
+export interface NestednessLyapunovPayload {
+  nestedness: {
+    nodf_rows: number;
+    nodf_cols: number;
+    nodf_total: number;
+    connectance_incidence: number;
+  };
+  lyapunov: {
+    maximal_lyapunov_exponent: number;
+    attractor_regime: string;
+  };
+}
+
+export interface SpatialChao1Payload {
+  cell_count: number;
+  cells: {
+    grid_id: string;
+    observed_species: number;
+    singletons_f1: number;
+    chao1_richness: number;
+    inventory_completeness: number;
+  }[];
+}
+
+export interface ParasiteDilutionPayload {
+  specialization: {
+    partner_count: number;
+    network_h2_prime_proxy: number;
+    mean_d_prime: number;
+  };
+  dilution: {
+    host_species_count: number;
+    effective_r0_scaled: number;
+    dilution_ratio: number;
+    disease_regime: string;
+  };
+}
+
+export interface ConservationReservePayload {
+  reserve_plan: {
+    planning_units_evaluated: number;
+    selected_units: string[];
+    total_selected_area_km2: number;
+    representation_fraction: number;
+  };
+  viability: {
+    mean_viability: number;
+    brittle_specialist_count: number;
+    scores: {
+      taxon_id: string;
+      accepted_name: string;
+      prey_redundancy_count: number;
+      geometric_viability_score: number;
+      conservation_tier: string;
+    }[];
+  };
+}
+
+export interface VennAbersPayload {
+  calibration_size: number;
+  test_size: number;
+  mean_interval_width: number;
+  empirical_accuracy_minimax: number;
+  mean_brier_minimax: number;
+  sample_intervals: {
+    raw_score: number;
+    lower_probability_p0: number;
+    upper_probability_p1: number;
+    minimax_probability: number;
+    epistemic_width: number;
+  }[];
+}
+
+export interface EcohydroDetritalPayload {
+  river: {
+    strahler_order: number;
+    production_to_respiration_ratio: number;
+    shredder_fraction: number;
+    grazer_scraper_fraction: number;
+    collector_fraction: number;
+    predator_fraction: number;
+    metabolic_regime: string;
+  };
+  estuary: {
+    salinity_psu: number;
+    relative_richness_remane: number;
+    brackish_ecocline_zone: string;
+  };
+  channels: {
+    buffered_stability_gain: number;
+    regime: string;
+  };
+  soil_loop: {
+    fungal_to_bacterial_ratio: number;
+    net_n_mineralized_mg_kg_day: number;
+  };
+}
+
+export interface ThermalLandscapePayload {
+  mte: {
+    whole_organism_rate_watts: number;
+    bergmann_projected_mass_g: number;
+  };
+  predator_tpc: {
+    relative_performance: number;
+    regime: string;
+  };
+  prey_tpc: {
+    relative_performance: number;
+    regime: string;
+  };
+  landscape: {
+    effective_mesh_size_km2: number;
+    metapopulation_capacity_lambda_m: number;
+    fragmentation_regime: string;
+  };
+}
+
+export interface ShapleyInteractionPayload {
+  base_logit: number;
+  pair_contributions: {
+    feature_a: string;
+    feature_b: string;
+    interaction_strength: number;
+    decouples_effort_bias: boolean;
+  }[];
+}
+
+export interface MarineIslandPayload {
+  pump: {
+    eppley_f_ratio: number;
+    flux_reaching_bathypelagic_1000m: number;
+  };
+  spectrum: {
+    log10_slope_b: number;
+    exploitation_status: string;
+  };
+  island: {
+    equilibrium_richness_s_star: number;
+  };
+}
+
+export interface StabilityMetawebPayload {
+  may: {
+    species_s: number;
+    connectance_c: number;
+    mean_self_regulation_d: number;
+    may_complexity_product: number;
+    satisfies_may_bound: boolean;
+  };
+  yodzis: {
+    matrix_dim: number;
+    indeterminacy_fraction: number;
+    dominant_indirect_effects: {
+      perturbed_taxon_id: string;
+      target_taxon_id: string;
+      net_press_sensitivity: number;
+      sign_direction: string;
+    }[];
+  };
+  feasibility: {
+    normalized_feasibility_omega: number;
+    persistence_risk_band: string;
+  };
+  metaweb: {
+    link_realization_fraction: number;
+    rewiring_deficit_edges: number;
+  };
+}
+
+export interface RarefactionCurvePayload {
+  total_individuals_n: number;
+  observed_species_s: number;
+  points: {
+    sample_size_m: number;
+    expected_species_s_m: number;
+    marginal_new_species_per_sample: number;
+  }[];
+}
