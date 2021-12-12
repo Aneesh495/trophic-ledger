@@ -88,7 +88,7 @@ enum Commands {
         biome: Option<String>,
         #[arg(long)]
         remove: Option<String>,
-        #[arg(long)]
+        #[arg(long, allow_negative_numbers = true)]
         delta_celsius: Option<f64>,
         #[arg(long)]
         producer_scale: Option<f64>,
@@ -160,9 +160,9 @@ enum Commands {
     Isotopes {
         #[arg(long, default_value = "TL:Vulpes_vulpes")]
         consumer: String,
-        #[arg(long, default_value_t = -25.1)]
+        #[arg(long, default_value_t = -25.1, allow_negative_numbers = true)]
         d13c: f64,
-        #[arg(long, default_value_t = 8.05)]
+        #[arg(long, default_value_t = 8.05, allow_negative_numbers = true)]
         d15n: f64,
         #[arg(long)]
         out: Option<PathBuf>,
