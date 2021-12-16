@@ -1,0 +1,194 @@
+{
+  "schema_version": "mte-thermal-sweep/v1",
+  "rows": [
+    {
+      "temp_c": 4.0,
+      "arrhenius_multiplier": 0.3538217732301344,
+      "predator_perf": 0.1690133154060661,
+      "prey_perf": 0.055576212611483086,
+      "thermal_mismatch": 0.11343710279458301
+    },
+    {
+      "temp_c": 5.0,
+      "arrhenius_multiplier": 0.39019245700845506,
+      "predator_perf": 0.22451176664654712,
+      "prey_perf": 0.07730474044329971,
+      "thermal_mismatch": 0.1472070262032474
+    },
+    {
+      "temp_c": 6.0,
+      "arrhenius_multiplier": 0.43000027113820816,
+      "predator_perf": 0.29096045886431016,
+      "prey_perf": 0.10539922456186433,
+      "thermal_mismatch": 0.1855612343024458
+    },
+    {
+      "temp_c": 7.0,
+      "arrhenius_multiplier": 0.4735407901442691,
+      "predator_perf": 0.36787944117144233,
+      "prey_perf": 0.14085842092104503,
+      "thermal_mismatch": 0.2270210202503973
+    },
+    {
+      "temp_c": 8.0,
+      "arrhenius_multiplier": 0.5211324042312241,
+      "predator_perf": 0.4537887685192294,
+      "prey_perf": 0.18451952399298924,
+      "thermal_mismatch": 0.2692692445262401
+    },
+    {
+      "temp_c": 9.0,
+      "arrhenius_multiplier": 0.573117870104427,
+      "predator_perf": 0.5461081359780511,
+      "prey_perf": 0.23692775868212176,
+      "thermal_mismatch": 0.3091803772959293
+    },
+    {
+      "temp_c": 10.0,
+      "arrhenius_multiplier": 0.6298659519502396,
+      "predator_perf": 0.6411803884299546,
+      "prey_perf": 0.29819727942988733,
+      "thermal_mismatch": 0.3429831090000673
+    },
+    {
+      "temp_c": 11.0,
+      "arrhenius_multiplier": 0.6917731568408437,
+      "predator_perf": 0.7344436719297311,
+      "prey_perf": 0.36787944117144233,
+      "thermal_mismatch": 0.3665642307582888
+    },
+    {
+      "temp_c": 12.0,
+      "arrhenius_multiplier": 0.7592655689767289,
+      "predator_perf": 0.8207548082982681,
+      "prey_perf": 0.4448580662229411,
+      "thermal_mismatch": 0.375896742075327
+    },
+    {
+      "temp_c": 13.0,
+      "arrhenius_multiplier": 0.8328007873304569,
+      "predator_perf": 0.8948393168143698,
+      "prey_perf": 0.5272924240430485,
+      "thermal_mismatch": 0.36754689277132124
+    },
+    {
+      "temp_c": 14.0,
+      "arrhenius_multiplier": 0.912869971408068,
+      "predator_perf": 0.9518167844230893,
+      "prey_perf": 0.6126263941844161,
+      "thermal_mismatch": 0.33919039023867315
+    },
+    {
+      "temp_c": 15.0,
+      "arrhenius_multiplier": 1.0,
+      "predator_perf": 0.9877302162356105,
+      "prey_perf": 0.697676326071031,
+      "thermal_mismatch": 0.2900538901645795
+    },
+    {
+      "temp_c": 16.0,
+      "arrhenius_multiplier": 1.094755747951104,
+      "predator_perf": 1.0,
+      "prey_perf": 0.7788007830714049,
+      "thermal_mismatch": 0.22119921692859512
+    },
+    {
+      "temp_c": 17.0,
+      "arrhenius_multiplier": 1.1977424861394663,
+      "predator_perf": 0.984375,
+      "prey_perf": 0.8521437889662113,
+      "thermal_mismatch": 0.13223121103378865
+    },
+    {
+      "temp_c": 18.0,
+      "arrhenius_multiplier": 1.3096084100162075,
+      "predator_perf": 0.9375,
+      "prey_perf": 0.9139311852712282,
+      "thermal_mismatch": 0.023568814728771814
+    },
+    {
+      "temp_c": 19.0,
+      "arrhenius_multiplier": 1.4310473022229362,
+      "predator_perf": 0.859375,
+      "prey_perf": 0.9607894391523232,
+      "thermal_mismatch": -0.10141443915232318
+    },
+    {
+      "temp_c": 20.0,
+      "arrhenius_multiplier": 1.5628013349702414,
+      "predator_perf": 0.75,
+      "prey_perf": 0.9900498337491681,
+      "thermal_mismatch": -0.2400498337491681
+    },
+    {
+      "temp_c": 21.0,
+      "arrhenius_multiplier": 1.7056640180293707,
+      "predator_perf": 0.609375,
+      "prey_perf": 1.0,
+      "thermal_mismatch": -0.390625
+    },
+    {
+      "temp_c": 22.0,
+      "arrhenius_multiplier": 1.860483298359769,
+      "predator_perf": 0.4375,
+      "prey_perf": 0.99,
+      "thermal_mismatch": -0.5525
+    },
+    {
+      "temp_c": 23.0,
+      "arrhenius_multiplier": 2.028164817567761,
+      "predator_perf": 0.234375,
+      "prey_perf": 0.96,
+      "thermal_mismatch": -0.725625
+    },
+    {
+      "temp_c": 24.0,
+      "arrhenius_multiplier": 2.20967533356575,
+      "predator_perf": 0.0,
+      "prey_perf": 0.91,
+      "thermal_mismatch": -0.91
+    },
+    {
+      "temp_c": 25.0,
+      "arrhenius_multiplier": 2.406046312977277,
+      "predator_perf": 0.0,
+      "prey_perf": 0.84,
+      "thermal_mismatch": -0.84
+    },
+    {
+      "temp_c": 26.0,
+      "arrhenius_multiplier": 2.618377701010542,
+      "predator_perf": 0.0,
+      "prey_perf": 0.75,
+      "thermal_mismatch": -0.75
+    },
+    {
+      "temp_c": 27.0,
+      "arrhenius_multiplier": 2.8478418757018846,
+      "predator_perf": 0.0,
+      "prey_perf": 0.64,
+      "thermal_mismatch": -0.64
+    },
+    {
+      "temp_c": 28.0,
+      "arrhenius_multiplier": 3.095687793610927,
+      "predator_perf": 0.0,
+      "prey_perf": 0.51,
+      "thermal_mismatch": -0.51
+    },
+    {
+      "temp_c": 29.0,
+      "arrhenius_multiplier": 3.3632453342300863,
+      "predator_perf": 0.0,
+      "prey_perf": 0.3599999999999999,
+      "thermal_mismatch": -0.3599999999999999
+    },
+    {
+      "temp_c": 30.0,
+      "arrhenius_multiplier": 3.6519298505539597,
+      "predator_perf": 0.0,
+      "prey_perf": 0.18999999999999995,
+      "thermal_mismatch": -0.18999999999999995
+    }
+  ]
+}

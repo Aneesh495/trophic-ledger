@@ -3,7 +3,7 @@
   "ml_holdout_contrast": {
     "test_name": "Wilcoxon_GraphTraitMLP_vs_AbundanceTaxonomy_AUROC",
     "baseline_mean_auroc": 0.5469522852415266,
-    "mlp_mean_auroc": 0.5953555126461655,
+    "mlp_mean_auroc": 0.5614801738927778,
     "statistic": 2.5,
     "p_value": 1.0
   },

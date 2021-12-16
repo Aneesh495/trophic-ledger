@@ -1,0 +1,69 @@
+{
+  "schema_version": "tmf-study/v1",
+  "rows": [
+    {
+      "biome": "forest",
+      "compound": "Methylmercury (MeHg+)",
+      "tmf": 2.4347694989154065,
+      "r_squared": 1.0,
+      "top_taxon": "WD:Q287611",
+      "top_hq": 0.3865413660052812
+    },
+    {
+      "biome": "forest",
+      "compound": "PCB-153",
+      "tmf": 5.070056900362542,
+      "r_squared": 1.0,
+      "top_taxon": "WD:Q287611",
+      "top_hq": 1.193466742411387
+    },
+    {
+      "biome": "lake",
+      "compound": "Methylmercury (MeHg+)",
+      "tmf": 2.43476949891547,
+      "r_squared": 1.0,
+      "top_taxon": "COL:79CX4",
+      "top_hq": 1.2779054328306831
+    },
+    {
+      "biome": "lake",
+      "compound": "PCB-153",
+      "tmf": 5.070056900362695,
+      "r_squared": 1.0,
+      "top_taxon": "COL:79CX4",
+      "top_hq": 10.57234474247998
+    },
+    {
+      "biome": "kelp",
+      "compound": "Methylmercury (MeHg+)",
+      "tmf": 2.4347694989154083,
+      "r_squared": 1.0,
+      "top_taxon": "TL:Enhydra_lutris",
+      "top_hq": 0.21556736410359123
+    },
+    {
+      "biome": "kelp",
+      "compound": "PCB-153",
+      "tmf": 5.07005690036253,
+      "r_squared": 0.9999999999999989,
+      "top_taxon": "TL:Enhydra_lutris",
+      "top_hq": 0.41128763156661996
+    },
+    {
+      "biome": "estuary",
+      "compound": "Methylmercury (MeHg+)",
+      "tmf": 2.434769498915401,
+      "r_squared": 1.0,
+      "top_taxon": "TL:Morone_saxatilis",
+      "top_hq": 0.21556736410359123
+    },
+    {
+      "biome": "estuary",
+      "compound": "PCB-153",
+      "tmf": 5.070056900362537,
+      "r_squared": 1.0,
+      "top_taxon": "TL:Morone_saxatilis",
+      "top_hq": 0.41128763156661996
+    }
+  ]
+}

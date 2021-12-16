@@ -1,0 +1,329 @@
+{
+  "schema_version": "conformal-check/v1",
+  "entries": [
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 17,
+      "auroc": 0.5,
+      "ece_reported": 0.035330185247545005,
+      "ece_recomputed": 0.035330185247545,
+      "ece_abs_diff": 6.938893903907228e-18
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 42,
+      "auroc": 0.5,
+      "ece_reported": 0.03564871547625043,
+      "ece_recomputed": 0.03564871547625044,
+      "ece_abs_diff": 6.938893903907228e-18
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 97,
+      "auroc": 0.5,
+      "ece_reported": 0.035670691416843064,
+      "ece_recomputed": 0.035670691416843064,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "bilinear_trait_model",
+      "seed": 17,
+      "auroc": 0.5,
+      "ece_reported": 0.023083920937695537,
+      "ece_recomputed": 0.023083920937695537,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "bilinear_trait_model",
+      "seed": 42,
+      "auroc": 0.5,
+      "ece_reported": 0.023025104624965452,
+      "ece_recomputed": 0.023025104624965452,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "bilinear_trait_model",
+      "seed": 97,
+      "auroc": 0.5,
+      "ece_reported": 0.024013100819598593,
+      "ece_recomputed": 0.02401310081959859,
+      "ece_abs_diff": 3.469446951953614e-18
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "graph_trait_mlp",
+      "seed": 17,
+      "auroc": 0.5,
+      "ece_reported": 0.004789178439843155,
+      "ece_recomputed": 0.004789178439843155,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "graph_trait_mlp",
+      "seed": 42,
+      "auroc": 0.5,
+      "ece_reported": 0.004078744769963337,
+      "ece_recomputed": 0.004078744769963337,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "graph_trait_mlp",
+      "seed": 97,
+      "auroc": 0.5,
+      "ece_reported": 0.006663392143616472,
+      "ece_recomputed": 0.006663392143616471,
+      "ece_abs_diff": 8.673617379884035e-19
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "gradient_boosted_trees",
+      "seed": 17,
+      "auroc": 0.5,
+      "ece_reported": 0.006636607168176267,
+      "ece_recomputed": 0.006636607168176267,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "gradient_boosted_trees",
+      "seed": 42,
+      "auroc": 0.5,
+      "ece_reported": 0.006636607168176267,
+      "ece_recomputed": 0.006636607168176267,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "geographic_realm_holdout",
+      "model": "gradient_boosted_trees",
+      "seed": 97,
+      "auroc": 0.5,
+      "ece_reported": 0.006636607168176267,
+      "ece_recomputed": 0.006636607168176267,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 17,
+      "auroc": 0.18292682926829268,
+      "ece_reported": 0.06531553869833731,
+      "ece_recomputed": 0.06531553869833731,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 42,
+      "auroc": 0.18292682926829268,
+      "ece_reported": 0.07015328908479053,
+      "ece_recomputed": 0.07015328908479052,
+      "ece_abs_diff": 1.3877787807814457e-17
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 97,
+      "auroc": 0.18292682926829268,
+      "ece_reported": 0.0651184986455791,
+      "ece_recomputed": 0.0651184986455791,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "bilinear_trait_model",
+      "seed": 17,
+      "auroc": 0.4512195121951219,
+      "ece_reported": 0.3817035199075277,
+      "ece_recomputed": 0.3817035199075277,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "bilinear_trait_model",
+      "seed": 42,
+      "auroc": 0.4024390243902439,
+      "ece_reported": 0.332368048424619,
+      "ece_recomputed": 0.332368048424619,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "bilinear_trait_model",
+      "seed": 97,
+      "auroc": 0.40243902439024387,
+      "ece_reported": 0.34415926925383794,
+      "ece_recomputed": 0.34415926925383794,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "graph_trait_mlp",
+      "seed": 17,
+      "auroc": 0.23170731707317072,
+      "ece_reported": 0.03869405074138717,
+      "ece_recomputed": 0.03869405074138717,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "graph_trait_mlp",
+      "seed": 42,
+      "auroc": 0.3048780487804878,
+      "ece_reported": 0.04178624107485334,
+      "ece_recomputed": 0.04178624107485334,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "graph_trait_mlp",
+      "seed": 97,
+      "auroc": 0.21951219512195125,
+      "ece_reported": 0.04040153129706947,
+      "ece_recomputed": 0.04040153129706947,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "gradient_boosted_trees",
+      "seed": 17,
+      "auroc": 0.975609756097561,
+      "ece_reported": 0.039932825490229994,
+      "ece_recomputed": 0.039932825490229994,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "gradient_boosted_trees",
+      "seed": 42,
+      "auroc": 0.975609756097561,
+      "ece_reported": 0.039932825490229994,
+      "ece_recomputed": 0.039932825490229994,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "taxon_family_holdout",
+      "model": "gradient_boosted_trees",
+      "seed": 97,
+      "auroc": 0.975609756097561,
+      "ece_reported": 0.039932825490229994,
+      "ece_recomputed": 0.039932825490229994,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 17,
+      "auroc": 0.9579196545682522,
+      "ece_reported": 0.02699073623837336,
+      "ece_recomputed": 0.02699073623837336,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 42,
+      "auroc": 0.9581530220490326,
+      "ece_reported": 0.02706162265998434,
+      "ece_recomputed": 0.02706162265998434,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "abundance_taxonomy_baseline",
+      "seed": 97,
+      "auroc": 0.9577174027515769,
+      "ece_reported": 0.028337284140718795,
+      "ece_recomputed": 0.0283372841407188,
+      "ece_abs_diff": 3.469446951953614e-18
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "bilinear_trait_model",
+      "seed": 17,
+      "auroc": 0.9444106693218655,
+      "ece_reported": 0.08954603218275406,
+      "ece_recomputed": 0.08954603218275406,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "bilinear_trait_model",
+      "seed": 42,
+      "auroc": 0.9448032053921009,
+      "ece_reported": 0.09112682301444276,
+      "ece_recomputed": 0.09112682301444276,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "bilinear_trait_model",
+      "seed": 97,
+      "auroc": 0.943734502005761,
+      "ece_reported": 0.08604017914055499,
+      "ece_recomputed": 0.08604017914055498,
+      "ece_abs_diff": 1.3877787807814457e-17
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "graph_trait_mlp",
+      "seed": 17,
+      "auroc": 0.9324466964738723,
+      "ece_reported": 0.03816915550664143,
+      "ece_recomputed": 0.038169155506641426,
+      "ece_abs_diff": 6.938893903907228e-18
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "graph_trait_mlp",
+      "seed": 42,
+      "auroc": 0.9316592308207811,
+      "ece_reported": 0.0421238878232686,
+      "ece_recomputed": 0.0421238878232686,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "graph_trait_mlp",
+      "seed": 97,
+      "auroc": 0.9331180767647373,
+      "ece_reported": 0.045157075329991095,
+      "ece_recomputed": 0.045157075329991095,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "gradient_boosted_trees",
+      "seed": 17,
+      "auroc": 0.9905707570201717,
+      "ece_reported": 0.025300866724605655,
+      "ece_recomputed": 0.025300866724605655,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "gradient_boosted_trees",
+      "seed": 42,
+      "auroc": 0.9905707570201717,
+      "ece_reported": 0.025300866724605655,
+      "ece_recomputed": 0.025300866724605655,
+      "ece_abs_diff": 0.0
+    },
+    {
+      "holdout": "survey_fold_split",
+      "model": "gradient_boosted_trees",
+      "seed": 97,
+      "auroc": 0.9905707570201717,
+      "ece_reported": 0.025300866724605655,
+      "ece_recomputed": 0.025300866724605655,
+      "ece_abs_diff": 0.0
+    }
+  ]
+}

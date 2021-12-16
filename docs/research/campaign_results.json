@@ -36391,10 +36391,10 @@
         "scenario_total_biomass": 23414.074410720285,
         "relative_total_biomass_change": 0.0,
         "stability": {
-          "spectral_abscissa": -0.029398564131339913,
+          "spectral_abscissa": -0.0293985641327503,
           "is_locally_stable": true,
-          "resilience_rate": 0.029398564131339913,
-          "reactivity": 0.2662311681507012,
+          "resilience_rate": 0.0293985641327503,
+          "reactivity": 0.2662311681506815,
           "surviving_fraction": 1.0,
           "mean_final_biomass": 56.968550877664924
         },
@@ -36404,15 +36404,15 @@
           "surviving_ci95_low": 411.0,
           "surviving_ci95_high": 411.0,
           "total_biomass_mean": 23423.005809408394,
-          "total_biomass_sd": 117.04721082716459,
-          "spectral_abscissa_mean": -0.027867756866722677
+          "total_biomass_sd": 117.04721082716475,
+          "spectral_abscissa_mean": -0.02786775686727343
         },
         "top_species_deltas": [
           {
             "taxon_id": "COL:34WLH",
             "accepted_name": "Dermacentor albipictus",
-            "baseline_biomass": 68.93457195128312,
-            "scenario_biomass": 68.93457195128312,
+            "baseline_biomass": 68.9345719512831,
+            "scenario_biomass": 68.9345719512831,
             "relative_change": 0.0,
             "extirpated": false
           },
@@ -36486,10 +36486,10 @@
         "scenario_total_biomass": 23420.52481460924,
         "relative_total_biomass_change": 0.00027549258517790766,
         "stability": {
-          "spectral_abscissa": -0.02878169526099945,
+          "spectral_abscissa": -0.02878169526001459,
           "is_locally_stable": true,
-          "resilience_rate": 0.02878169526099945,
-          "reactivity": 0.2543640032472012,
+          "resilience_rate": 0.02878169526001459,
+          "reactivity": 0.2543640032473128,
           "surviving_fraction": 0.9975669099756691,
           "mean_final_biomass": 56.98424529102005
         },
@@ -36500,13 +36500,13 @@
           "surviving_ci95_high": 410.0,
           "total_biomass_mean": 23465.2041534247,
           "total_biomass_sd": 148.69555446746813,
-          "spectral_abscissa_mean": -0.027575214100959086
+          "spectral_abscissa_mean": -0.02757521410073686
         },
         "top_species_deltas": [
           {
             "taxon_id": "TL:Canis_lupus",
             "accepted_name": "Canis lupus",
-            "baseline_biomass": 0.6941262243212614,
+            "baseline_biomass": 0.6941262243212615,
             "scenario_biomass": 0.0,
             "relative_change": -1.0,
             "extirpated": true
@@ -36514,16 +36514,16 @@
           {
             "taxon_id": "WD:Q287611",
             "accepted_name": "Taenia crassiceps",
-            "baseline_biomass": 3.882944858716573,
-            "scenario_biomass": 0.1746194795340365,
+            "baseline_biomass": 3.8829448587165745,
+            "scenario_biomass": 0.17461947953403656,
             "relative_change": -0.9550291116954586,
             "extirpated": false
           },
           {
             "taxon_id": "COL:T6G7F",
             "accepted_name": "Taenia hydatigena",
-            "baseline_biomass": 6.023203275268553,
-            "scenario_biomass": 3.2861502358362022,
+            "baseline_biomass": 6.023203275268554,
+            "scenario_biomass": 3.2861502358362027,
             "relative_change": -0.4544181749054975,
             "extirpated": false
           },
@@ -36531,8 +36531,8 @@
             "taxon_id": "TL:Ursus_arctos_horribilis",
             "accepted_name": "Ursus arctos horribilis",
             "baseline_biomass": 34.04462226039114,
-            "scenario_biomass": 43.88992912884066,
-            "relative_change": 0.28918831271345746,
+            "scenario_biomass": 43.88992912884067,
+            "relative_change": 0.28918831271345763,
             "extirpated": false
           },
           {
@@ -36555,16 +36555,16 @@
             "taxon_id": "COL:4B77P",
             "accepted_name": "Otobius megnini",
             "baseline_biomass": 2.369343643450081,
-            "scenario_biomass": 2.591454847003911,
-            "relative_change": 0.09374376915220563,
+            "scenario_biomass": 2.5914548470039116,
+            "relative_change": 0.09374376915220581,
             "extirpated": false
           },
           {
             "taxon_id": "COL:BY94G",
             "accepted_name": "Cephenemyia",
             "baseline_biomass": 2.369343643450081,
-            "scenario_biomass": 2.591454847003911,
-            "relative_change": 0.09374376915220563,
+            "scenario_biomass": 2.5914548470039116,
+            "relative_change": 0.09374376915220581,
             "extirpated": false
           }
         ],
@@ -36581,10 +36581,10 @@
         "scenario_total_biomass": 20462.01887417303,
         "relative_total_biomass_change": -0.12608038587233822,
         "stability": {
-          "spectral_abscissa": -0.025084197945294415,
+          "spectral_abscissa": -0.02508419794529983,
           "is_locally_stable": true,
-          "resilience_rate": 0.025084197945294415,
-          "reactivity": 0.3400013531864496,
+          "resilience_rate": 0.02508419794529983,
+          "reactivity": 0.3400013531853987,
           "surviving_fraction": 1.0,
           "mean_final_biomass": 49.785934000421
         },
@@ -36594,32 +36594,32 @@
           "surviving_ci95_low": 411.0,
           "surviving_ci95_high": 411.0,
           "total_biomass_mean": 20494.70831776366,
-          "total_biomass_sd": 111.20826168346103,
-          "spectral_abscissa_mean": -0.022153389506963467
+          "total_biomass_sd": 111.2082616834613,
+          "spectral_abscissa_mean": -0.02215338950704786
         },
         "top_species_deltas": [
           {
             "taxon_id": "WD:Q287611",
             "accepted_name": "Taenia crassiceps",
-            "baseline_biomass": 3.882944858716573,
-            "scenario_biomass": 2.2141963044125097,
-            "relative_change": -0.4297636497613396,
+            "baseline_biomass": 3.8829448587165745,
+            "scenario_biomass": 2.214196304412511,
+            "relative_change": -0.4297636497613394,
             "extirpated": false
           },
           {
             "taxon_id": "TL:Strix_occidentalis",
             "accepted_name": "Strix occidentalis",
             "baseline_biomass": 2.8044355612887557,
-            "scenario_biomass": 1.7525465639872295,
-            "relative_change": -0.37508046603792855,
+            "scenario_biomass": 1.7525465639872297,
+            "relative_change": -0.37508046603792844,
             "extirpated": false
           },
           {
             "taxon_id": "COL:V9D3D",
             "accepted_name": "Physaloptera maxillaris",
-            "baseline_biomass": 11.00010843417731,
+            "baseline_biomass": 11.000108434177312,
             "scenario_biomass": 7.019694287876996,
-            "relative_change": -0.3618522644679735,
+            "relative_change": -0.3618522644679736,
             "extirpated": false
           },
           {
@@ -36641,25 +36641,25 @@
           {
             "taxon_id": "COL:8YQ56",
             "accepted_name": "Metastrongylidae",
-            "baseline_biomass": 0.6338685581637044,
+            "baseline_biomass": 0.6338685581637045,
             "scenario_biomass": 0.42760868860744294,
-            "relative_change": -0.3253984866417562,
+            "relative_change": -0.3253984866417563,
             "extirpated": false
           },
           {
             "taxon_id": "COL:9WR35",
             "accepted_name": "Haemonchus contortus",
-            "baseline_biomass": 0.6338685581637044,
+            "baseline_biomass": 0.6338685581637045,
             "scenario_biomass": 0.42760868860744294,
-            "relative_change": -0.3253984866417562,
+            "relative_change": -0.3253984866417563,
             "extirpated": false
           },
           {
             "taxon_id": "COL:BYCXG",
             "accepted_name": "Gongylonema verrucosum",
-            "baseline_biomass": 0.6338685581637044,
+            "baseline_biomass": 0.6338685581637045,
             "scenario_biomass": 0.42760868860744294,
-            "relative_change": -0.3253984866417562,
+            "relative_change": -0.3253984866417563,
             "extirpated": false
           }
         ],
@@ -36676,10 +36676,10 @@
         "scenario_total_biomass": 15426.719942273938,
         "relative_total_biomass_change": -0.34113475204423566,
         "stability": {
-          "spectral_abscissa": -0.029606816907951056,
+          "spectral_abscissa": -0.029606816907953304,
           "is_locally_stable": true,
-          "resilience_rate": 0.029606816907951056,
-          "reactivity": 0.2114523327326373,
+          "resilience_rate": 0.029606816907953304,
+          "reactivity": 0.21145233273535805,
           "surviving_fraction": 1.0,
           "mean_final_biomass": 37.53459839969328
         },
@@ -36689,31 +36689,31 @@
           "surviving_ci95_low": 411.0,
           "surviving_ci95_high": 411.0,
           "total_biomass_mean": 15416.350342970292,
-          "total_biomass_sd": 63.429026088413806,
-          "spectral_abscissa_mean": -0.028173241356318154
+          "total_biomass_sd": 63.42902608841374,
+          "spectral_abscissa_mean": -0.02817324135621127
         },
         "top_species_deltas": [
           {
             "taxon_id": "EOL:313665",
             "accepted_name": "Cercopithecus mitis",
-            "baseline_biomass": 439.0713351196676,
-            "scenario_biomass": 220.5498847217392,
+            "baseline_biomass": 439.07133511966754,
+            "scenario_biomass": 220.54988472173918,
             "relative_change": -0.4976900856858966,
             "extirpated": false
           },
           {
             "taxon_id": "COL:34WLH",
             "accepted_name": "Dermacentor albipictus",
-            "baseline_biomass": 68.93457195128312,
-            "scenario_biomass": 35.7439899260391,
+            "baseline_biomass": 68.9345719512831,
+            "scenario_biomass": 35.74398992603909,
             "relative_change": -0.48147948243880007,
             "extirpated": false
           },
           {
             "taxon_id": "COL:NM",
             "accepted_name": "Nematoda",
-            "baseline_biomass": 240.85138300588605,
-            "scenario_biomass": 127.32261792675045,
+            "baseline_biomass": 240.85138300588602,
+            "scenario_biomass": 127.32261792675044,
             "relative_change": -0.4713643893685307,
             "extirpated": false
           },
@@ -36729,8 +36729,8 @@
             "taxon_id": "NCBI:2358290",
             "accepted_name": "Physaloptera rara",
             "baseline_biomass": 222.64561571738687,
-            "scenario_biomass": 119.99693713392037,
-            "relative_change": -0.4610406463775269,
+            "scenario_biomass": 119.99693713392035,
+            "relative_change": -0.46104064637752695,
             "extirpated": false
           },
           {
@@ -36753,8 +36753,8 @@
             "taxon_id": "COL:7Q3JG",
             "accepted_name": "Taenia",
             "baseline_biomass": 98.1951378417774,
-            "scenario_biomass": 54.489795632111125,
-            "relative_change": -0.44508662211044536,
+            "scenario_biomass": 54.48979563211112,
+            "relative_change": -0.4450866221104455,
             "extirpated": false
           }
         ],
@@ -36771,10 +36771,10 @@
         "scenario_total_biomass": 10721.470608153473,
         "relative_total_biomass_change": 0.0,
         "stability": {
-          "spectral_abscissa": 0.32019822696747646,
+          "spectral_abscissa": 0.3201982269669909,
           "is_locally_stable": false,
-          "resilience_rate": -0.32019822696747646,
-          "reactivity": 1.652617698364252,
+          "resilience_rate": -0.3201982269669909,
+          "reactivity": 1.652617698369895,
           "surviving_fraction": 0.9927007299270073,
           "mean_final_biomass": 26.086303182855165
         },
@@ -36784,8 +36784,8 @@
           "surviving_ci95_low": 407.0,
           "surviving_ci95_high": 408.0,
           "total_biomass_mean": 10721.994008362593,
-          "total_biomass_sd": 6.648530385411784,
-          "spectral_abscissa_mean": 0.32779344146691736
+          "total_biomass_sd": 6.648530385412456,
+          "spectral_abscissa_mean": 0.3320114740599455
         },
         "top_species_deltas": [
           {
@@ -36799,24 +36799,24 @@
           {
             "taxon_id": "COL:353MN",
             "accepted_name": "Desmognathus marmoratus",
-            "baseline_biomass": 12.481035016724995,
-            "scenario_biomass": 12.481035016724995,
+            "baseline_biomass": 12.481035016724988,
+            "scenario_biomass": 12.481035016724988,
             "relative_change": 0.0,
             "extirpated": false
           },
           {
             "taxon_id": "COL:353MQ",
             "accepted_name": "Desmognathus monticola",
-            "baseline_biomass": 0.003938928572227249,
-            "scenario_biomass": 0.003938928572227249,
+            "baseline_biomass": 0.003938928572227251,
+            "scenario_biomass": 0.003938928572227251,
             "relative_change": 0.0,
             "extirpated": false
           },
           {
             "taxon_id": "COL:353MR",
             "accepted_name": "Desmognathus ochrophaeus",
-            "baseline_biomass": 55.78148077872801,
-            "scenario_biomass": 55.78148077872801,
+            "baseline_biomass": 55.78148077872802,
+            "scenario_biomass": 55.78148077872802,
             "relative_change": 0.0,
             "extirpated": false
           },
@@ -36831,16 +36831,16 @@
           {
             "taxon_id": "COL:3765R",
             "accepted_name": "Dolichopsyllus stylosus",
-            "baseline_biomass": 28.46635716584716,
-            "scenario_biomass": 28.46635716584716,
+            "baseline_biomass": 28.466357165847164,
+            "scenario_biomass": 28.466357165847164,
             "relative_change": 0.0,
             "extirpated": false
           },
           {
             "taxon_id": "COL:376W9",
             "accepted_name": "Dolichorchis tregenna",
-            "baseline_biomass": 6.538097545921154,
-            "scenario_biomass": 6.538097545921154,
+            "baseline_biomass": 6.538097545921153,
+            "scenario_biomass": 6.538097545921153,
             "relative_change": 0.0,
             "extirpated": false
           },
@@ -36866,10 +36866,10 @@
         "scenario_total_biomass": 10721.470062501707,
         "relative_total_biomass_change": -5.0893369618554267e-08,
         "stability": {
-          "spectral_abscissa": 0.3093139968559388,
+          "spectral_abscissa": 0.3093153401555668,
           "is_locally_stable": false,
-          "resilience_rate": -0.3093139968559388,
-          "reactivity": 0.7336801646726775,
+          "resilience_rate": -0.3093153401555668,
+          "reactivity": 0.733680164678532,
           "surviving_fraction": 0.9902676399026764,
           "mean_final_biomass": 26.086301855235295
         },
@@ -36879,22 +36879,22 @@
           "surviving_ci95_low": 407.0,
           "surviving_ci95_high": 408.0,
           "total_biomass_mean": 10714.469896192955,
-          "total_biomass_sd": 4.766714500864702,
-          "spectral_abscissa_mean": 0.3100044409320339
+          "total_biomass_sd": 4.766714500864513,
+          "spectral_abscissa_mean": 0.3067833317255538
         },
         "top_species_deltas": [
           {
             "taxon_id": "TL:Ursus_arctos_horribilis",
             "accepted_name": "Ursus arctos horribilis",
-            "baseline_biomass": 5.447181580353525,
-            "scenario_biomass": 36.65179723972952,
-            "relative_change": 5.728580037045653,
+            "baseline_biomass": 5.447181580353522,
+            "scenario_biomass": 36.651797239729525,
+            "relative_change": 5.728580037045657,
             "extirpated": false
           },
           {
             "taxon_id": "TL:Lepus_americanus",
             "accepted_name": "Lepus americanus",
-            "baseline_biomass": 8.354647455497624,
+            "baseline_biomass": 8.354647455497622,
             "scenario_biomass": 0.0,
             "relative_change": -1.0,
             "extirpated": true
@@ -36903,7 +36903,7 @@
             "taxon_id": "TL:Lynx_canadensis",
             "accepted_name": "Lynx canadensis",
             "baseline_biomass": 15.304100917037356,
-            "scenario_biomass": 0.662870390866173,
+            "scenario_biomass": 0.6628703908661735,
             "relative_change": -0.9566867472673138,
             "extirpated": false
           },
@@ -36911,39 +36911,39 @@
             "taxon_id": "TL:Vulpes_vulpes",
             "accepted_name": "Vulpes vulpes",
             "baseline_biomass": 10.435901157618316,
-            "scenario_biomass": 0.6387589579520991,
+            "scenario_biomass": 0.6387589579520995,
             "relative_change": -0.938792160992652,
             "extirpated": false
           },
           {
             "taxon_id": "WD:Q287611",
             "accepted_name": "Taenia crassiceps",
-            "baseline_biomass": 1.3842814061249111,
-            "scenario_biomass": 0.16048351091373347,
-            "relative_change": -0.8840672783700945,
+            "baseline_biomass": 1.3842814061249118,
+            "scenario_biomass": 0.16048351091373353,
+            "relative_change": -0.8840672783700946,
             "extirpated": false
           },
           {
             "taxon_id": "TL:Cervus_canadensis",
             "accepted_name": "Cervus canadensis",
-            "baseline_biomass": 9.551449686104586,
-            "scenario_biomass": 4.693656166113021,
-            "relative_change": -0.5085922744333423,
+            "baseline_biomass": 9.55144968610457,
+            "scenario_biomass": 4.693656166113028,
+            "relative_change": -0.5085922744333408,
             "extirpated": false
           },
           {
             "taxon_id": "COL:T6GMZ",
             "accepted_name": "Taenia pisiformis",
-            "baseline_biomass": 7.501125506960344,
-            "scenario_biomass": 3.7248654315406142,
+            "baseline_biomass": 7.501125506960345,
+            "scenario_biomass": 3.7248654315406147,
             "relative_change": -0.5034257954910517,
             "extirpated": false
           },
           {
             "taxon_id": "COL:T6G7F",
             "accepted_name": "Taenia hydatigena",
-            "baseline_biomass": 0.771598870325337,
-            "scenario_biomass": 0.4129174614586183,
+            "baseline_biomass": 0.7715988703253374,
+            "scenario_biomass": 0.41291746145861846,
             "relative_change": -0.4648547615362426,
             "extirpated": false
           }
@@ -36961,10 +36961,10 @@
         "scenario_total_biomass": 10721.470608153473,
         "relative_total_biomass_change": 0.0,
         "stability": {
-          "spectral_abscissa": 0.32019822696747646,
+          "spectral_abscissa": 0.3201982269669909,
           "is_locally_stable": false,
-          "resilience_rate": -0.32019822696747646,
-          "reactivity": 1.652617698364252,
+          "resilience_rate": -0.3201982269669909,
+          "reactivity": 1.652617698369895,
           "surviving_fraction": 0.9927007299270073,
           "mean_final_biomass": 26.086303182855165
         },
@@ -36974,8 +36974,8 @@
           "surviving_ci95_low": 407.0,
           "surviving_ci95_high": 408.0,
           "total_biomass_mean": 10721.994008362593,
-          "total_biomass_sd": 6.648530385411784,
-          "spectral_abscissa_mean": 0.32779344146691736
+          "total_biomass_sd": 6.648530385412456,
+          "spectral_abscissa_mean": 0.3320114740599455
         },
         "top_species_deltas": [
           {
@@ -36989,24 +36989,24 @@
           {
             "taxon_id": "COL:353MN",
             "accepted_name": "Desmognathus marmoratus",
-            "baseline_biomass": 12.481035016724995,
-            "scenario_biomass": 12.481035016724995,
+            "baseline_biomass": 12.481035016724988,
+            "scenario_biomass": 12.481035016724988,
             "relative_change": 0.0,
             "extirpated": false
           },
           {
             "taxon_id": "COL:353MQ",
             "accepted_name": "Desmognathus monticola",
-            "baseline_biomass": 0.003938928572227249,
-            "scenario_biomass": 0.003938928572227249,
+            "baseline_biomass": 0.003938928572227251,
+            "scenario_biomass": 0.003938928572227251,
             "relative_change": 0.0,
             "extirpated": false
           },
           {
             "taxon_id": "COL:353MR",
             "accepted_name": "Desmognathus ochrophaeus",
-            "baseline_biomass": 55.78148077872801,
-            "scenario_biomass": 55.78148077872801,
+            "baseline_biomass": 55.78148077872802,
+            "scenario_biomass": 55.78148077872802,
             "relative_change": 0.0,
             "extirpated": false
           },
@@ -37021,16 +37021,16 @@
           {
             "taxon_id": "COL:3765R",
             "accepted_name": "Dolichopsyllus stylosus",
-            "baseline_biomass": 28.46635716584716,
-            "scenario_biomass": 28.46635716584716,
+            "baseline_biomass": 28.466357165847164,
+            "scenario_biomass": 28.466357165847164,
             "relative_change": 0.0,
             "extirpated": false
           },
           {
             "taxon_id": "COL:376W9",
             "accepted_name": "Dolichorchis tregenna",
-            "baseline_biomass": 6.538097545921154,
-            "scenario_biomass": 6.538097545921154,
+            "baseline_biomass": 6.538097545921153,
+            "scenario_biomass": 6.538097545921153,
             "relative_change": 0.0,
             "extirpated": false
           },
@@ -37056,10 +37056,10 @@
         "scenario_total_biomass": 8740.426183440537,
         "relative_total_biomass_change": -0.18477357231258834,
         "stability": {
-          "spectral_abscissa": 0.09297610756741838,
+          "spectral_abscissa": 0.09297610756731342,
           "is_locally_stable": false,
-          "resilience_rate": -0.09297610756741838,
-          "reactivity": 0.32873917436654954,
+          "resilience_rate": -0.09297610756731342,
+          "reactivity": 0.3287391743676031,
           "surviving_fraction": 0.9927007299270073,
           "mean_final_biomass": 21.266243755329775
         },
@@ -37069,72 +37069,72 @@
           "surviving_ci95_low": 408.0,
           "surviving_ci95_high": 409.0,
           "total_biomass_mean": 8741.262165057451,
-          "total_biomass_sd": 2.930821187211641,
-          "spectral_abscissa_mean": 0.1452506966884536
+          "total_biomass_sd": 2.930821187211965,
+          "spectral_abscissa_mean": 0.14525069668335147
         },
         "top_species_deltas": [
           {
             "taxon_id": "TL:Lynx",
             "accepted_name": "Lynx",
-            "baseline_biomass": 0.0002422873135449757,
-            "scenario_biomass": 0.5481315045216606,
-            "relative_change": 2261.320286199843,
+            "baseline_biomass": 0.00024228731354497614,
+            "scenario_biomass": 0.5481315045216607,
+            "relative_change": 2261.3202861998393,
             "extirpated": false
           },
           {
             "taxon_id": "COL:4V5D9",
             "accepted_name": "Sceloporus woodi",
-            "baseline_biomass": 0.0004186465753492904,
-            "scenario_biomass": 0.35478458405732755,
-            "relative_change": 846.4560761934318,
+            "baseline_biomass": 0.00041864657534929073,
+            "scenario_biomass": 0.35478458405732743,
+            "relative_change": 846.4560761934309,
             "extirpated": false
           },
           {
             "taxon_id": "COL:353MQ",
             "accepted_name": "Desmognathus monticola",
-            "baseline_biomass": 0.003938928572227249,
-            "scenario_biomass": 1.18707543401475,
-            "relative_change": 300.37013460579806,
+            "baseline_biomass": 0.003938928572227251,
+            "scenario_biomass": 1.1870754340147496,
+            "relative_change": 300.3701346057978,
             "extirpated": false
           },
           {
             "taxon_id": "NCBI:9643",
             "accepted_name": "Ursus americanus",
-            "baseline_biomass": 0.004023433165826986,
-            "scenario_biomass": 0.48806308309810065,
-            "relative_change": 120.30512996797427,
+            "baseline_biomass": 0.004023433165826988,
+            "scenario_biomass": 0.4880630830981006,
+            "relative_change": 120.30512996797417,
             "extirpated": false
           },
           {
             "taxon_id": "COL:5KNS4",
             "accepted_name": "Procyon lotor lotor",
-            "baseline_biomass": 0.0148326388761266,
-            "scenario_biomass": 1.6980696737060432,
-            "relative_change": 113.48196695728343,
+            "baseline_biomass": 0.014832638876126611,
+            "scenario_biomass": 1.698069673706043,
+            "relative_change": 113.48196695728335,
             "extirpated": false
           },
           {
             "taxon_id": "TL:Leptopelis_vermicularis",
             "accepted_name": "Leptopelis vermicularis",
-            "baseline_biomass": 0.211433709076944,
+            "baseline_biomass": 0.21143370907694412,
             "scenario_biomass": 4.858954164930211,
-            "relative_change": 21.980981538577474,
+            "relative_change": 21.98098153857746,
             "extirpated": false
           },
           {
             "taxon_id": "COL:62GTW",
             "accepted_name": "Bufo",
-            "baseline_biomass": 0.3416765561844712,
-            "scenario_biomass": 4.239896523806982,
-            "relative_change": 11.409094060049767,
+            "baseline_biomass": 0.34167655618447096,
+            "scenario_biomass": 4.239896523806978,
+            "relative_change": 11.409094060049764,
             "extirpated": false
           },
           {
             "taxon_id": "COL:5KSLV",
             "accepted_name": "Puma concolor couguar",
-            "baseline_biomass": 1.9067089741820316,
+            "baseline_biomass": 1.9067089741820322,
             "scenario_biomass": 10.89239865456642,
-            "relative_change": 4.712669737257205,
+            "relative_change": 4.712669737257203,
             "extirpated": false
           }
         ],
@@ -37151,8 +37151,8 @@
       "auroc_mean": 0.5,
       "auroc_sd": 0.0,
       "auprc_mean": 1.0,
-      "ece_mean": 0.03085957120142542,
-      "brier_mean": 0.009268163201908795,
+      "ece_mean": 0.0355498640468795,
+      "brier_mean": 0.01254567919804408,
       "precision_10pct_mean": 1.0
     },
     {
@@ -37162,8 +37162,8 @@
       "auroc_mean": 0.5,
       "auroc_sd": 0.0,
       "auprc_mean": 1.0,
-      "ece_mean": 0.026520334491421996,
-      "brier_mean": 0.007180087883933247,
+      "ece_mean": 0.02337404212741986,
+      "brier_mean": 0.006607664604683546,
       "precision_10pct_mean": 1.0
     },
     {
@@ -37173,8 +37173,8 @@
       "auroc_mean": 0.5,
       "auroc_sd": 0.0,
       "auprc_mean": 1.0,
-      "ece_mean": 0.023629506352170374,
-      "brier_mean": 0.015029499140950765,
+      "ece_mean": 0.005177105117807655,
+      "brier_mean": 0.0008938827387213901,
       "precision_10pct_mean": 1.0
     },
     {
@@ -37184,8 +37184,8 @@
       "auroc_mean": 0.5,
       "auroc_sd": 0.0,
       "auprc_mean": 1.0,
-      "ece_mean": 0.010246130976121925,
-      "brier_mean": 0.00013735233721215757,
+      "ece_mean": 0.006636607168176267,
+      "brier_mean": 4.932190891754573e-05,
       "precision_10pct_mean": 1.0
     },
     {
@@ -37195,42 +37195,42 @@
       "auroc_mean": 0.1829268292682927,
       "auroc_sd": 3.3993498887762956e-17,
       "auprc_mean": 0.041666666666666664,
-      "ece_mean": 0.0782452328750324,
-      "brier_mean": 0.0582862150071391,
+      "ece_mean": 0.06686244214290232,
+      "brier_mean": 0.053693917292620706,
       "precision_10pct_mean": 0.0
     },
     {
       "holdout_kind": "taxon_family_holdout",
       "model_kind": "bilinear_trait_model",
       "seeds_count": 3,
-      "auroc_mean": 0.5325203252032521,
-      "auroc_sd": 0.03920183236176002,
-      "auprc_mean": 0.07404439696106363,
-      "ece_mean": 0.30110807172534015,
-      "brier_mean": 0.2843232616619203,
+      "auroc_mean": 0.4186991869918699,
+      "auroc_sd": 0.02816342776534758,
+      "auprc_mean": 0.0580695847362514,
+      "ece_mean": 0.35274361252866154,
+      "brier_mean": 0.32856618863386683,
       "precision_10pct_mean": 0.0
     },
     {
       "holdout_kind": "taxon_family_holdout",
       "model_kind": "graph_trait_mlp",
       "seeds_count": 3,
-      "auroc_mean": 0.3536585365853659,
-      "auroc_sd": 0.0799687624914878,
-      "auprc_mean": 0.05276005684607835,
-      "ece_mean": 0.04432811250597984,
-      "brier_mean": 0.04902903479997989,
+      "auroc_mean": 0.25203252032520324,
+      "auroc_sd": 0.046169986551221724,
+      "auprc_mean": 0.04584809612025495,
+      "ece_mean": 0.04029394103776999,
+      "brier_mean": 0.04690650909210017,
       "precision_10pct_mean": 0.0
     },
     {
       "holdout_kind": "taxon_family_holdout",
       "model_kind": "gradient_boosted_trees",
       "seeds_count": 3,
-      "auroc_mean": 0.8780487804878049,
+      "auroc_mean": 0.975609756097561,
       "auroc_sd": 0.0,
-      "auprc_mean": 0.22619047619047616,
-      "ece_mean": 0.03775292615003825,
-      "brier_mean": 0.04579124593068427,
-      "precision_10pct_mean": 0.0
+      "auprc_mean": 0.5833333333333333,
+      "ece_mean": 0.039932825490229994,
+      "brier_mean": 0.04594588470326591,
+      "precision_10pct_mean": 0.4000000000000001
     },
     {
       "holdout_kind": "survey_fold_split",
@@ -37414,7 +37414,7 @@
         "total_biomass_g_m2": 23414.074410720285,
         "target_prey_biomass_g_m2": 0.0,
         "predator_biomass_g_m2": 0.0,
-        "spectral_abscissa": -0.029398564131339913
+        "spectral_abscissa": -0.0293985641327503
       },
       {
         "scenario_name": "Apex Removal (Canis lupus)",
@@ -37423,7 +37423,7 @@
         "total_biomass_g_m2": 23420.52481460924,
         "target_prey_biomass_g_m2": 0.0,
         "predator_biomass_g_m2": 0.0,
-        "spectral_abscissa": -0.02878169526099945
+        "spectral_abscissa": -0.02878169526001459
       },
       {
         "scenario_name": "Prey Removal (Lepus americanus)",
@@ -37431,8 +37431,8 @@
         "surviving_species": 410,
         "total_biomass_g_m2": 23422.633945332054,
         "target_prey_biomass_g_m2": 0.0,
-        "predator_biomass_g_m2": 3.5110000081838595,
-        "spectral_abscissa": -0.029519694868633956
+        "predator_biomass_g_m2": 3.5110000081838604,
+        "spectral_abscissa": -0.02951969486863798
       },
       {
         "scenario_name": "Baseline",
@@ -37441,7 +37441,7 @@
         "total_biomass_g_m2": 10721.470608153473,
         "target_prey_biomass_g_m2": 0.0,
         "predator_biomass_g_m2": 0.0,
-        "spectral_abscissa": 0.32019822696747646
+        "spectral_abscissa": 0.3201982269669909
       },
       {
         "scenario_name": "Apex Removal (Canis lupus)",
@@ -37449,20 +37449,20 @@
         "surviving_species": 407,
         "total_biomass_g_m2": 10721.470062501707,
         "target_prey_biomass_g_m2": 0.0,
-        "predator_biomass_g_m2": 0.6387589579520991,
-        "spectral_abscissa": 0.3093139968559388
+        "predator_biomass_g_m2": 0.6387589579520995,
+        "spectral_abscissa": 0.3093153401555668
       },
       {
         "scenario_name": "Prey Removal (Lepus americanus)",
         "dynamics_family": "GLV-LotkaVolterra-Reference",
         "surviving_species": 407,
-        "total_biomass_g_m2": 10723.677447786606,
+        "total_biomass_g_m2": 10723.677447786604,
         "target_prey_biomass_g_m2": 0.0,
-        "predator_biomass_g_m2": 0.5755910949401947,
-        "spectral_abscissa": 0.30931478204894275
+        "predator_biomass_g_m2": 0.5755910949401951,
+        "spectral_abscissa": 0.3093147527738604
       }
     ],
-    "receipt_sha256": "aa7def6047cf4e9eb84a4ed495fad843c5f302ae4a170e4f26634b91d71ad650"
+    "receipt_sha256": "af34ffccd226b1e1aab4d2d49826bb4b2177a509ebb9faaea1782aa470659068"
   },
   "g02_graph_oracles": [
     {

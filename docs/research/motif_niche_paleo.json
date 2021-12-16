@@ -1,0 +1,97 @@
+{
+  "schema_version": "motif-niche-paleo/v1",
+  "biomes": [
+    {
+      "biome": "forest",
+      "motifs": {
+        "apparent_competition_s5": 0,
+        "cyclic_loop_s3": 0,
+        "exploitative_competition_s4": 0,
+        "omnivory_loop_s2": 0,
+        "species_evaluated": 90,
+        "tri_trophic_chain_s1": 0,
+        "web_label": "cli-motifs",
+        "z_s1_chain": 0.0,
+        "z_s2_omnivory": 0.0,
+        "z_s3_cycle": 0.0,
+        "z_s4_exploitative": -0.5345224838248488,
+        "z_s5_apparent": -0.7670929478598305
+      },
+      "driver_fraction": 0.683698296836983,
+      "mean_niche_ba": 0.0010617976524223854,
+      "mean_pianka": 0.02552031369274634,
+      "competition_density": 0.03639240506329114,
+      "apex_truncation_orders": 1.3601514477826377,
+      "r50_size_selective": 0.49635036496350365
+    },
+    {
+      "biome": "lake",
+      "motifs": {
+        "apparent_competition_s5": 0,
+        "cyclic_loop_s3": 0,
+        "exploitative_competition_s4": 1,
+        "omnivory_loop_s2": 0,
+        "species_evaluated": 90,
+        "tri_trophic_chain_s1": 0,
+        "web_label": "cli-motifs",
+        "z_s1_chain": 0.0,
+        "z_s2_omnivory": 0.0,
+        "z_s3_cycle": 0.0,
+        "z_s4_exploitative": 0.5345224838248489,
+        "z_s5_apparent": -0.3015113445777637
+      },
+      "driver_fraction": 0.6767590618336887,
+      "mean_niche_ba": 0.00024402930974117722,
+      "mean_pianka": 0.006775968653043296,
+      "competition_density": 0.008860759493670886,
+      "apex_truncation_orders": 1.4181433947603246,
+      "r50_size_selective": 0.4980810234541578
+    },
+    {
+      "biome": "kelp",
+      "motifs": {
+        "apparent_competition_s5": 4,
+        "cyclic_loop_s3": 0,
+        "exploitative_competition_s4": 8,
+        "omnivory_loop_s2": 0,
+        "species_evaluated": 90,
+        "tri_trophic_chain_s1": 0,
+        "web_label": "cli-motifs",
+        "z_s1_chain": 0.0,
+        "z_s2_omnivory": 0.0,
+        "z_s3_cycle": 0.0,
+        "z_s4_exploitative": 1.334847624943829,
+        "z_s5_apparent": 0.8626621856275074
+      },
+      "driver_fraction": 0.5847953216374269,
+      "mean_niche_ba": 0.0011812432883904073,
+      "mean_pianka": 0.007033725953256699,
+      "competition_density": 0.009177215189873418,
+      "apex_truncation_orders": 2.2932046581520247,
+      "r50_size_selective": 0.5029239766081871
+    },
+    {
+      "biome": "estuary",
+      "motifs": {
+        "apparent_competition_s5": 6,
+        "cyclic_loop_s3": 0,
+        "exploitative_competition_s4": 13,
+        "omnivory_loop_s2": 0,
+        "species_evaluated": 81,
+        "tri_trophic_chain_s1": 1,
+        "web_label": "cli-motifs",
+        "z_s1_chain": 0.0,
+        "z_s2_omnivory": 0.0,
+        "z_s3_cycle": 0.0,
+        "z_s4_exploitative": 0.0,
+        "z_s5_apparent": 0.0
+      },
+      "driver_fraction": 0.5679012345679012,
+      "mean_niche_ba": 0.0013690476190476191,
+      "mean_pianka": 0.015098722415795587,
+      "competition_density": 0.015098722415795587,
+      "apex_truncation_orders": 3.059121452118657,
+      "r50_size_selective": 0.5061728395061729
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import sys
 from pathlib import Path
 from typing import List
 
@@ -150,7 +151,8 @@ def execute_notebooks(paths: List[Path]) -> None:
     for p in paths:
         subprocess.run(
             [
-                "jupyter",
+                sys.executable,
+                "-m",
                 "nbconvert",
                 "--to",
                 "notebook",

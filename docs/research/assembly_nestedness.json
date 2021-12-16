@@ -1,0 +1,37 @@
+{
+  "schema_version": "assembly-nestedness/v1",
+  "rows": [
+    {
+      "biome": "forest",
+      "established_count": 30,
+      "blocked_count": 10,
+      "betweenness_centralization": 0.016175532232094947,
+      "nodf_total": 0.055379746835443035,
+      "connectance_incidence": 0.009375
+    },
+    {
+      "biome": "lake",
+      "established_count": 21,
+      "blocked_count": 19,
+      "betweenness_centralization": 0.008619276578614605,
+      "nodf_total": 0.0,
+      "connectance_incidence": 0.001875
+    },
+    {
+      "biome": "kelp",
+      "established_count": 25,
+      "blocked_count": 15,
+      "betweenness_centralization": 0.0010427714420261688,
+      "nodf_total": 0.23997890295358648,
+      "connectance_incidence": 0.01421875
+    },
+    {
+      "biome": "estuary",
+      "established_count": 27,
+      "blocked_count": 13,
+      "betweenness_centralization": 0.003124999999999996,
+      "nodf_total": 0.0,
+      "connectance_incidence": 0.027976190476190477
+    }
+  ]
+}

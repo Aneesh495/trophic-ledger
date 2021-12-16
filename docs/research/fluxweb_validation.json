@@ -1,0 +1,53 @@
+{
+  "schema_version": "fluxweb-validation/v1",
+  "biomes": [
+    {
+      "biome": "forest",
+      "nodes": 411,
+      "edges": 333,
+      "total_system_flux": 1609.2975300653684,
+      "numpy_tst_cross_check": 1609.2975300653718,
+      "tst_abs_diff": 9.094947017729282e-12,
+      "max_energy_balance_residual": 5.684341886080802e-14,
+      "relative_ascendency": 0.6493827430175524,
+      "vitality_regime": "brittle_hyper_efficient",
+      "top_keystone_taxon": "EOL:313665"
+    },
+    {
+      "biome": "lake",
+      "nodes": 2345,
+      "edges": 2469,
+      "total_system_flux": 623.2508875728806,
+      "numpy_tst_cross_check": 623.2508875728804,
+      "tst_abs_diff": 4.774847184307873e-12,
+      "max_energy_balance_residual": 1.7763568394002505e-15,
+      "relative_ascendency": 0.7940330887558509,
+      "vitality_regime": "brittle_hyper_efficient",
+      "top_keystone_taxon": "COL:NM"
+    },
+    {
+      "biome": "kelp",
+      "nodes": 171,
+      "edges": 105,
+      "total_system_flux": 310.8450215482479,
+      "numpy_tst_cross_check": 310.8450215482484,
+      "tst_abs_diff": 1.4779288903810084e-12,
+      "max_energy_balance_residual": 5.329070518200751e-15,
+      "relative_ascendency": 0.9654133660958525,
+      "vitality_regime": "brittle_hyper_efficient",
+      "top_keystone_taxon": "NCBI:435740"
+    },
+    {
+      "biome": "estuary",
+      "nodes": 81,
+      "edges": 47,
+      "total_system_flux": 33.09752853075081,
+      "numpy_tst_cross_check": 33.097528530750836,
+      "tst_abs_diff": 4.973799150320701e-14,
+      "max_energy_balance_residual": 4.440892098500626e-16,
+      "relative_ascendency": 0.9356277428159927,
+      "vitality_regime": "brittle_hyper_efficient",
+      "top_keystone_taxon": "WD:Q7578233"
+    }
+  ]
+}

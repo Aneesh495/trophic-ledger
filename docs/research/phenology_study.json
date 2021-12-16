@@ -1,0 +1,125 @@
+{
+  "schema_version": "phenology-study/v1",
+  "rows": [
+    {
+      "biome": "forest",
+      "cutoff_year": 1995,
+      "historical_n": 9,
+      "contemporary_n": 547,
+      "taxon_beta_sor": 0.9807692307692307,
+      "taxon_beta_sim": 0.2,
+      "edge_beta_sor": 0.9940652818991098,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "forest",
+      "cutoff_year": 2005,
+      "historical_n": 9,
+      "contemporary_n": 547,
+      "taxon_beta_sor": 0.9807692307692307,
+      "taxon_beta_sim": 0.2,
+      "edge_beta_sor": 0.9940652818991098,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "forest",
+      "cutoff_year": 2015,
+      "historical_n": 23,
+      "contemporary_n": 533,
+      "taxon_beta_sor": 0.9479905437352246,
+      "taxon_beta_sim": 0.08333333333333333,
+      "edge_beta_sor": 0.9764705882352941,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "lake",
+      "cutoff_year": 1995,
+      "historical_n": 0,
+      "contemporary_n": 3864,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "lake",
+      "cutoff_year": 2005,
+      "historical_n": 0,
+      "contemporary_n": 3864,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "lake",
+      "cutoff_year": 2015,
+      "historical_n": 0,
+      "contemporary_n": 3864,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "kelp",
+      "cutoff_year": 1995,
+      "historical_n": 0,
+      "contemporary_n": 135,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "kelp",
+      "cutoff_year": 2005,
+      "historical_n": 0,
+      "contemporary_n": 135,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "kelp",
+      "cutoff_year": 2015,
+      "historical_n": 0,
+      "contemporary_n": 135,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "estuary",
+      "cutoff_year": 1995,
+      "historical_n": 0,
+      "contemporary_n": 76,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "estuary",
+      "cutoff_year": 2005,
+      "historical_n": 0,
+      "contemporary_n": 76,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    },
+    {
+      "biome": "estuary",
+      "cutoff_year": 2015,
+      "historical_n": 0,
+      "contemporary_n": 76,
+      "taxon_beta_sor": 1.0,
+      "taxon_beta_sim": 0.0,
+      "edge_beta_sor": 1.0,
+      "mismatch_days_per_decade": 3.099999999999988
+    }
+  ]
+}

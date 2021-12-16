@@ -1,0 +1,2939 @@
+{
+  "schema_version": "conservation-parasite/v1",
+  "parasite": {
+    "dilution": {
+      "community_weighted_competence": 0.531958762886598,
+      "dilution_ratio": 0.59106529209622,
+      "disease_regime": "strong_diversity_dilution",
+      "effective_r0_scaled": 2.0364046391752577,
+      "host_species_count": 2,
+      "monoculture_baseline_r0": 3.4453124999999996
+    },
+    "specialization": {
+      "mean_d_prime": 0.525897409342669,
+      "network_h2_prime_proxy": 0.4838256165952555,
+      "partner_count": 3,
+      "rows": [
+        {
+          "interaction_sum": 24.0,
+          "kl_divergence_di": 1.252762968495368,
+          "normalized_d_prime": 0.8132474286295223,
+          "observed_links": 1,
+          "taxon_id": "TL:Ixodes_scapularis"
+        },
+        {
+          "interaction_sum": 28.0,
+          "kl_divergence_di": 0.6931471805599453,
+          "normalized_d_prime": 0.44996553731885225,
+          "observed_links": 1,
+          "taxon_id": "TL:Bombus_terrestris"
+        },
+        {
+          "interaction_sum": 32.0,
+          "kl_divergence_di": 0.48443801975128903,
+          "normalized_d_prime": 0.3144792620796327,
+          "observed_links": 2,
+          "taxon_id": "TL:Apis_mellifera"
+        }
+      ]
+    }
+  },
+  "conservation": {
+    "reserve_plan": {
+      "covered_taxa_count": 12,
+      "planning_units_evaluated": 2,
+      "representation_fraction": 1.0,
+      "selected_units": [
+        "CELL-CORE",
+        "CELL-BUFFER"
+      ],
+      "target_taxa_count": 12,
+      "total_cost": 115.0,
+      "total_selected_area_km2": 1550.0
+    },
+    "viability": {
+      "brittle_specialist_count": 344,
+      "mean_viability": 0.2119953353710643,
+      "scores": [
+        {
+          "accepted_name": "Desmognathus marmoratus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:353MN"
+        },
+        {
+          "accepted_name": "Desmognathus monticola",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:353MQ"
+        },
+        {
+          "accepted_name": "Desmognathus ochrophaeus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:353MR"
+        },
+        {
+          "accepted_name": "Didelphis virginiana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:35WKF"
+        },
+        {
+          "accepted_name": "Glaucomys volans",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3G6FQ"
+        },
+        {
+          "accepted_name": "Chelonoidis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3MPP"
+        },
+        {
+          "accepted_name": "Hyperolius mariae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3NQVJ"
+        },
+        {
+          "accepted_name": "Indotestudo travancorica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3PNQX"
+        },
+        {
+          "accepted_name": "Lepidophyma flavimaculatum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3TCJ9"
+        },
+        {
+          "accepted_name": "Loxia leucoptera",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3W8WT"
+        },
+        {
+          "accepted_name": "Loxodonta africana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3W9KV"
+        },
+        {
+          "accepted_name": "Malacosoma americana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3XKVG"
+        },
+        {
+          "accepted_name": "Myosorex varius",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:455RW"
+        },
+        {
+          "accepted_name": "Myotis lucifugus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:456FL"
+        },
+        {
+          "accepted_name": "Napaeozapus insignis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:45NLZ"
+        },
+        {
+          "accepted_name": "Ovis aries",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4B9VF"
+        },
+        {
+          "accepted_name": "Erethizon",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4DWN"
+        },
+        {
+          "accepted_name": "Phenacomys intermedius",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4G2MX"
+        },
+        {
+          "accepted_name": "Picoides arcticus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4HQFB"
+        },
+        {
+          "accepted_name": "Proechimys guyannensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4MQL3"
+        },
+        {
+          "accepted_name": "Rhineura floridana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4S7RN"
+        },
+        {
+          "accepted_name": "Sceloporus undulatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4V5CX"
+        },
+        {
+          "accepted_name": "Sceloporus woodi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4V5D9"
+        },
+        {
+          "accepted_name": "Trioceros johnstoni",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:58VQL"
+        },
+        {
+          "accepted_name": "Turdoides malcolmi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:59PK8"
+        },
+        {
+          "accepted_name": "Canis latrans lestes",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5G6YT"
+        },
+        {
+          "accepted_name": "Canis latrans ochropus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5G6YW"
+        },
+        {
+          "accepted_name": "Lynx rufus fasciatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5JGKW"
+        },
+        {
+          "accepted_name": "Lynx rufus rufus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5JGL4"
+        },
+        {
+          "accepted_name": "Procyon lotor lotor",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5KNS4"
+        },
+        {
+          "accepted_name": "Puma concolor couguar",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5KSLV"
+        },
+        {
+          "accepted_name": "Strix occidentalis caurina",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5LBW3"
+        },
+        {
+          "accepted_name": "Mephitis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5P76"
+        },
+        {
+          "accepted_name": "Milvus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5SVR"
+        },
+        {
+          "accepted_name": "Antechinus stuartii",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5V9SK"
+        },
+        {
+          "accepted_name": "Antilocapra americana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5VLCR"
+        },
+        {
+          "accepted_name": "Chordeiles minor",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5YB2W"
+        },
+        {
+          "accepted_name": "Bufo",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:62GTW"
+        },
+        {
+          "accepted_name": "Lemniscomys",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:62WWM"
+        },
+        {
+          "accepted_name": "Terrapene",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6478B"
+        },
+        {
+          "accepted_name": "Acanthocercus atricollis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:64CL4"
+        },
+        {
+          "accepted_name": "Adolfus jacksoni",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:64SJ5"
+        },
+        {
+          "accepted_name": "Agama mossambica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:65K3Q"
+        },
+        {
+          "accepted_name": "Anolis limifrons",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:675PQ"
+        },
+        {
+          "accepted_name": "Diploglossus pleii",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6CY4F"
+        },
+        {
+          "accepted_name": "Ephippiorhynchus senegalensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6FPMC"
+        },
+        {
+          "accepted_name": "Perimyotis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6LBK"
+        },
+        {
+          "accepted_name": "Homo sapiens",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6MB3T"
+        },
+        {
+          "accepted_name": "Margarops fuscatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6QTZB"
+        },
+        {
+          "accepted_name": "Sigmodon hispidus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6YPCY"
+        },
+        {
+          "accepted_name": "Perameles nasuta",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:76RLK"
+        },
+        {
+          "accepted_name": "Urocyon cinereoargenteus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7DTJY"
+        },
+        {
+          "accepted_name": "Varanus niloticus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7FG7Z"
+        },
+        {
+          "accepted_name": "Wallabia bicolor",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7G6MC"
+        },
+        {
+          "accepted_name": "Vulpes vulpes fulva",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7L6KD"
+        },
+        {
+          "accepted_name": "Ambystoma tigrinum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:CQ5H"
+        },
+        {
+          "accepted_name": "Notamacropus rufogriseus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:DJ4DD"
+        },
+        {
+          "accepted_name": "Apodemus peninsulae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:FRJC"
+        },
+        {
+          "accepted_name": "Arborimus albipes",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:G6MF"
+        },
+        {
+          "accepted_name": "Osmeridae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:KVKJP"
+        },
+        {
+          "accepted_name": "Bitis gabonica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:LXL7"
+        },
+        {
+          "accepted_name": "Colaptes cafer",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:MKSG3"
+        },
+        {
+          "accepted_name": "Canis familiaris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:QLXF"
+        },
+        {
+          "accepted_name": "Cervus nippon",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:T56N"
+        },
+        {
+          "accepted_name": "Chamaeleo gracilis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:TK5T"
+        },
+        {
+          "accepted_name": "Cricetomys gambianus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:ZFWT"
+        },
+        {
+          "accepted_name": "Angraecum distichum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:1099310"
+        },
+        {
+          "accepted_name": "Drypetes gerrardii",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:1145784"
+        },
+        {
+          "accepted_name": "Acalypha bipartita",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:1149180"
+        },
+        {
+          "accepted_name": "Neoboutonia macrocalyx",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:1153983"
+        },
+        {
+          "accepted_name": "Mimusops bagshawei",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:1154226"
+        },
+        {
+          "accepted_name": "Mimulopsis solmsii",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:11590761"
+        },
+        {
+          "accepted_name": "Apodytes dimidiata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:2888913"
+        },
+        {
+          "accepted_name": "Lepisanthes senegalensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:2907372"
+        },
+        {
+          "accepted_name": "Paulinia pinnata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:29651650"
+        },
+        {
+          "accepted_name": "Scolopia rhnmniphylla",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:31623324"
+        },
+        {
+          "accepted_name": "Mus musculus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:328450"
+        },
+        {
+          "accepted_name": "Lynx rufus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:328602"
+        },
+        {
+          "accepted_name": "Cassipourea ruvensorensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:42171049"
+        },
+        {
+          "accepted_name": "Ritchiea albersii",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5163615"
+        },
+        {
+          "accepted_name": "Diospyros abyssinica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5238326"
+        },
+        {
+          "accepted_name": "Tabernaemontana ventricosa",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5326106"
+        },
+        {
+          "accepted_name": "Clerodendrum schweinfurthii",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5387688"
+        },
+        {
+          "accepted_name": "Premna angolensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5390490"
+        },
+        {
+          "accepted_name": "Markhamia lutea",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5639768"
+        },
+        {
+          "accepted_name": "Celtis africana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5721752"
+        },
+        {
+          "accepted_name": "Dovyalis macrocalyx",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:5738671"
+        },
+        {
+          "accepted_name": "Basella alba",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:594519"
+        },
+        {
+          "accepted_name": "Funtumia africana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:595299"
+        },
+        {
+          "accepted_name": "Brillantaisia lamium",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:6930344"
+        },
+        {
+          "accepted_name": "Ficus exasperata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:6956592"
+        },
+        {
+          "accepted_name": "Gonocephalus bornensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:793463"
+        },
+        {
+          "accepted_name": "Mustela vison",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "EOL:922786"
+        },
+        {
+          "accepted_name": "Notophthalmus viridescens",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "FBC:SLB:SpecCode:61342"
+        },
+        {
+          "accepted_name": "Blarina brevicauda",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "GBIF:2435862"
+        },
+        {
+          "accepted_name": "Sorex cinereus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "GBIF:2435964"
+        },
+        {
+          "accepted_name": "Sorex vagrans",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "GBIF:2436042"
+        },
+        {
+          "accepted_name": "Thomomys talpoides fossor",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "GBIF:4264485"
+        },
+        {
+          "accepted_name": "Canis latrans",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "GBIF:5219153"
+        },
+        {
+          "accepted_name": "Lynx rufus californicus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "GBIF:6164672"
+        },
+        {
+          "accepted_name": "Perimyotis subflavus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:27672"
+        },
+        {
+          "accepted_name": "Meleagris gallopavo",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:9103"
+        },
+        {
+          "accepted_name": "Ursus americanus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:9643"
+        },
+        {
+          "accepted_name": "Cervidae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:9850"
+        },
+        {
+          "accepted_name": "Odocoileus virginianus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:9874"
+        },
+        {
+          "accepted_name": "Bos taurus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:9913"
+        },
+        {
+          "accepted_name": "Capra hircus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "NCBI:9925"
+        },
+        {
+          "accepted_name": "Cnemidophorus sexlineatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "PBDB:110875"
+        },
+        {
+          "accepted_name": "Bufo americanus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "PBDB:133747"
+        },
+        {
+          "accepted_name": "Elaphe guttata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "PBDB:155172"
+        },
+        {
+          "accepted_name": "Aplodontia rufa",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "PBDB:44187"
+        },
+        {
+          "accepted_name": "Pipistrellus subflavus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "PBDB:50360"
+        },
+        {
+          "accepted_name": "Scaphiopus intermontanus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "PBDB:99693"
+        },
+        {
+          "accepted_name": "Adenota kob leucotis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Adenota_kob_leucotis"
+        },
+        {
+          "accepted_name": "Antelocapra",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Antelocapra"
+        },
+        {
+          "accepted_name": "Cercopithecus l'hoesti l'hoesti",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Cercopithecus_l'hoesti_l'hoesti"
+        },
+        {
+          "accepted_name": "Damaliscus korrigum tiang",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Damaliscus_korrigum_tiang"
+        },
+        {
+          "accepted_name": "Erethizon",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Erethizon"
+        },
+        {
+          "accepted_name": "Felis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Felis"
+        },
+        {
+          "accepted_name": "Fox",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Fox"
+        },
+        {
+          "accepted_name": "Genetta trigina snakelica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Genetta_trigina_snakelica"
+        },
+        {
+          "accepted_name": "Glaucomys sabrinus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Glaucomys_sabrinus"
+        },
+        {
+          "accepted_name": "Lemniscomys caffer aequinoctialis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Lemniscomys_caffer_aequinoctialis"
+        },
+        {
+          "accepted_name": "Leptopelis vermicularis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Leptopelis_vermicularis"
+        },
+        {
+          "accepted_name": "Lizard",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Lizard"
+        },
+        {
+          "accepted_name": "Lynx",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Lynx"
+        },
+        {
+          "accepted_name": "Masticaphis flagellum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Masticaphis_flagellum"
+        },
+        {
+          "accepted_name": "Mephitis virginiana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Mephitis_virginiana"
+        },
+        {
+          "accepted_name": "Mouse",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Mouse"
+        },
+        {
+          "accepted_name": "Neoseps reyonldsi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Neoseps_reyonldsi"
+        },
+        {
+          "accepted_name": "Nocomis biguattatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Nocomis_biguattatus"
+        },
+        {
+          "accepted_name": "Numida meleagris major",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Numida_meleagris_major"
+        },
+        {
+          "accepted_name": "Odocoileus hemionis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Odocoileus_hemionis"
+        },
+        {
+          "accepted_name": "Papio papis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Papio_papis"
+        },
+        {
+          "accepted_name": "Porcupine",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Porcupine"
+        },
+        {
+          "accepted_name": "Python licthonsteini",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Python_licthonsteini"
+        },
+        {
+          "accepted_name": "Sceloporus undulatus x",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Sceloporus_undulatus_x"
+        },
+        {
+          "accepted_name": "Skunk",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Skunk"
+        },
+        {
+          "accepted_name": "Striix nebulosa",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Striix_nebulosa"
+        },
+        {
+          "accepted_name": "Tamarinus nigricollis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Tamarinus_nigricollis"
+        },
+        {
+          "accepted_name": "Tamiscus emini emini",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Tamiscus_emini_emini"
+        },
+        {
+          "accepted_name": "Taurotragus mossambica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Taurotragus_mossambica"
+        },
+        {
+          "accepted_name": "Tetrao",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Tetrao"
+        },
+        {
+          "accepted_name": "Thomomys fossar",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Thomomys_fossar"
+        },
+        {
+          "accepted_name": "Trout",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Trout"
+        },
+        {
+          "accepted_name": "Wildcat",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Wildcat"
+        },
+        {
+          "accepted_name": "Euxerus erythropus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q125866100"
+        },
+        {
+          "accepted_name": "Rana tagoi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q1594902"
+        },
+        {
+          "accepted_name": "Procyon lotor elucus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q20908032"
+        },
+        {
+          "accepted_name": "Eumeces egregius",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q21162866"
+        },
+        {
+          "accepted_name": "Desmognathus quadramaculatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q2212116"
+        },
+        {
+          "accepted_name": "Tantilla relicta",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q2381583"
+        },
+        {
+          "accepted_name": "Caprimulgus vociferus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q25658709"
+        },
+        {
+          "accepted_name": "Puma",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q270748"
+        },
+        {
+          "accepted_name": "Gonocephalus abbotti",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q3024063"
+        },
+        {
+          "accepted_name": "Ursus americanus floridanus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q3137681"
+        },
+        {
+          "accepted_name": "Syncerus caffer aequinoctialis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q3508156"
+        },
+        {
+          "accepted_name": "Cercopithecus mitis albotorquatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q40465253"
+        },
+        {
+          "accepted_name": "Ochotona princeps",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WD:Q469908"
+        },
+        {
+          "accepted_name": "Lutra canadensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.08345418610679221,
+          "prey_redundancy_count": 0,
+          "taxon_id": "WORMS:477317"
+        },
+        {
+          "accepted_name": "Odocoileus hemionus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.1744133022449836,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Odocoileus_hemionus"
+        },
+        {
+          "accepted_name": "Lynx canadensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2012569460428889,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Lynx_canadensis"
+        },
+        {
+          "accepted_name": "Strix occidentalis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2012569460428889,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Strix_occidentalis"
+        },
+        {
+          "accepted_name": "Ursus arctos horribilis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2012569460428889,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Ursus_arctos_horribilis"
+        },
+        {
+          "accepted_name": "Dolichopsyllus stylosus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:3765R"
+        },
+        {
+          "accepted_name": "Dolichorchis tregenna",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:376W9"
+        },
+        {
+          "accepted_name": "Fasciola hepatica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:3DVQH"
+        },
+        {
+          "accepted_name": "Ixodes cookei",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:3QGBR"
+        },
+        {
+          "accepted_name": "Oestrus ovis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:48YL2"
+        },
+        {
+          "accepted_name": "Otobius megnini",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:4B77P"
+        },
+        {
+          "accepted_name": "Philornis deceptiva",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:4GCSQ"
+        },
+        {
+          "accepted_name": "Proteocephalus macrocephalus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:4N3BJ"
+        },
+        {
+          "accepted_name": "Rhipicephalus annulatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:6WTFG"
+        },
+        {
+          "accepted_name": "Phyllodistomum americanum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:84C89"
+        },
+        {
+          "accepted_name": "Echinostoma audyi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:8KCMQ"
+        },
+        {
+          "accepted_name": "Metastrongylidae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:8YQ56"
+        },
+        {
+          "accepted_name": "Cestoda",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:8Z"
+        },
+        {
+          "accepted_name": "Heterakis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:99F82"
+        },
+        {
+          "accepted_name": "Tetrameres",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:99FQS"
+        },
+        {
+          "accepted_name": "Gnathostoma",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:99V2P"
+        },
+        {
+          "accepted_name": "Labiostomum rauschi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9B2N7"
+        },
+        {
+          "accepted_name": "Parapharyngodon kenyaensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9BCT5"
+        },
+        {
+          "accepted_name": "Falcaustra annandalei",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9BX35"
+        },
+        {
+          "accepted_name": "Fasciola gigantica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9GQL2"
+        },
+        {
+          "accepted_name": "Strongyloides",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9WN2Y"
+        },
+        {
+          "accepted_name": "Dictyocaulus filaria",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9WQ96"
+        },
+        {
+          "accepted_name": "Haemonchus contortus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9WR35"
+        },
+        {
+          "accepted_name": "Heterakis gallinarum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9WR83"
+        },
+        {
+          "accepted_name": "Trichinella spiralis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:9WT88"
+        },
+        {
+          "accepted_name": "Kalicephalus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BJ69K"
+        },
+        {
+          "accepted_name": "Hexamermis microamphidis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BXM4Q"
+        },
+        {
+          "accepted_name": "Cephenemyia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BY94G"
+        },
+        {
+          "accepted_name": "Cuterebra",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BYBBK"
+        },
+        {
+          "accepted_name": "Gongylonema verrucosum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BYCXG"
+        },
+        {
+          "accepted_name": "Oesophagostomum radiatum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BYG5X"
+        },
+        {
+          "accepted_name": "Trichuris trichiura",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BYK2Y"
+        },
+        {
+          "accepted_name": "Kalicephalus inermis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:BZX78"
+        },
+        {
+          "accepted_name": "Abbreviata abbreviata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:C2C5B"
+        },
+        {
+          "accepted_name": "Paronchocerca ciconiarum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:C2L9D"
+        },
+        {
+          "accepted_name": "Uncinaria lotoris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:CJLZK"
+        },
+        {
+          "accepted_name": "Ochoterenatrema breckenridgei",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:CJNDG"
+        },
+        {
+          "accepted_name": "Carmyerius gregarius",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:CLCVH"
+        },
+        {
+          "accepted_name": "Falcaustra plethodontis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:NQDJW"
+        },
+        {
+          "accepted_name": "Habronema",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:P8R4F"
+        },
+        {
+          "accepted_name": "Haemonchus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:PBRXL"
+        },
+        {
+          "accepted_name": "Hymenolepis nana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:Q2455"
+        },
+        {
+          "accepted_name": "Ostertagia dikmansi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:R2J5W"
+        },
+        {
+          "accepted_name": "Oswaldocruzia pipiens",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:R39CB"
+        },
+        {
+          "accepted_name": "Moniezia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:R799P"
+        },
+        {
+          "accepted_name": "Moniezia expansa",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:R79DC"
+        },
+        {
+          "accepted_name": "Procyrnea leptoptera",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:RS8RZ"
+        },
+        {
+          "accepted_name": "Cephenemyia pratti",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:SF4G"
+        },
+        {
+          "accepted_name": "Taenia macrocystis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:T6GD3"
+        },
+        {
+          "accepted_name": "Turgida turgida",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:TLW8P"
+        },
+        {
+          "accepted_name": "Versteria mustelae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:TPDCH"
+        },
+        {
+          "accepted_name": "Paranoplocephala sciuri",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:V4WG4"
+        },
+        {
+          "accepted_name": "Physaloptera maxillaris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:V9D3D"
+        },
+        {
+          "accepted_name": "Paradollfusnema telfordi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:V9D7K"
+        },
+        {
+          "accepted_name": "Trypanosoma bufophlebotomi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:13679075"
+        },
+        {
+          "accepted_name": "Diptera",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:421"
+        },
+        {
+          "accepted_name": "Eimeria catronensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:52250144"
+        },
+        {
+          "accepted_name": "Haemoproteus fringillae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:52250624"
+        },
+        {
+          "accepted_name": "Leucocytozoon fringillinarum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:52250646"
+        },
+        {
+          "accepted_name": "Thelandros magnavulvaris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:64375157"
+        },
+        {
+          "accepted_name": "Wellcomia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "EOL:9080131"
+        },
+        {
+          "accepted_name": "Gnathostoma turgidum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "GBIF:4556997"
+        },
+        {
+          "accepted_name": "Thelandros micruris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "GBIF:7029060"
+        },
+        {
+          "accepted_name": "Schizotaenia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "ITIS:1092183"
+        },
+        {
+          "accepted_name": "Pharyngostomoides procyonis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "ITIS:55235"
+        },
+        {
+          "accepted_name": "Phyllodistomum nocomis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "ITIS:57071"
+        },
+        {
+          "accepted_name": "Toxascaris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "ITIS:63901"
+        },
+        {
+          "accepted_name": "Taenia laticollis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:1035110"
+        },
+        {
+          "accepted_name": "Schizorchis ochotonae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:1050815"
+        },
+        {
+          "accepted_name": "Rhabdias nipponica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:1325191"
+        },
+        {
+          "accepted_name": "Graphidiella ochotonae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:1768727"
+        },
+        {
+          "accepted_name": "Murielus harpespiculus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:1768730"
+        },
+        {
+          "accepted_name": "Wallabinema labiatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:2303687"
+        },
+        {
+          "accepted_name": "Mathevolepis macyi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:2582494"
+        },
+        {
+          "accepted_name": "Trichuris fossor",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:2665709"
+        },
+        {
+          "accepted_name": "Toxocara apodemi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:2735607"
+        },
+        {
+          "accepted_name": "Raillietiella",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:311330"
+        },
+        {
+          "accepted_name": "Heligmosomoides bakeri",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:375939"
+        },
+        {
+          "accepted_name": "Ichthyophonus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:39842"
+        },
+        {
+          "accepted_name": "Strongyloides robustus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:402040"
+        },
+        {
+          "accepted_name": "Mazamastrongylus odocoilei",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "NCBI:85880"
+        },
+        {
+          "accepted_name": "Dipetalonema proechimyis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Dipetalonema_proechimyis"
+        },
+        {
+          "accepted_name": "Diplotriaena americana",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Diplotriaena_americana"
+        },
+        {
+          "accepted_name": "Duthiersia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Duthiersia"
+        },
+        {
+          "accepted_name": "Eimeria bentoniensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Eimeria_bentoniensis"
+        },
+        {
+          "accepted_name": "Eimeria lepidophymae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Eimeria_lepidophymae"
+        },
+        {
+          "accepted_name": "Eimeria limifronsi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Eimeria_limifronsi"
+        },
+        {
+          "accepted_name": "Eimeria mcdanieli",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Eimeria_mcdanieli"
+        },
+        {
+          "accepted_name": "Eimeria webbae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Eimeria_webbae"
+        },
+        {
+          "accepted_name": "Eugenuris talkeetnaeuris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Eugenuris_talkeetnaeuris"
+        },
+        {
+          "accepted_name": "Filostrongylus peramelis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Filostrongylus_peramelis"
+        },
+        {
+          "accepted_name": "Gastrothylax gigantica",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Gastrothylax_gigantica"
+        },
+        {
+          "accepted_name": "Gnathostoma didelphis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Gnathostoma_didelphis"
+        },
+        {
+          "accepted_name": "Heligmosomoides polygyrus americanus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Heligmosomoides_polygyrus_americanus"
+        },
+        {
+          "accepted_name": "Hepatozoon horridus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Hepatozoon_horridus"
+        },
+        {
+          "accepted_name": "Hepatozoon mansoni",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Hepatozoon_mansoni"
+        },
+        {
+          "accepted_name": "Hepatozoon sauritus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Hepatozoon_sauritus"
+        },
+        {
+          "accepted_name": "Hymenolepis corvi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Hymenolepis_corvi"
+        },
+        {
+          "accepted_name": "Idiogenes travassosi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Idiogenes_travassosi"
+        },
+        {
+          "accepted_name": "Inermicapsifer guinensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Inermicapsifer_guinensis"
+        },
+        {
+          "accepted_name": "Isospora achiotensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Isospora_achiotensis"
+        },
+        {
+          "accepted_name": "Isospora limifronsi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Isospora_limifronsi"
+        },
+        {
+          "accepted_name": "Isospora neosepsorum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Isospora_neosepsorum"
+        },
+        {
+          "accepted_name": "Kalicephalus obliquus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Kalicephalus_obliquus"
+        },
+        {
+          "accepted_name": "Lineolepsis lineola",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Lineolepsis_lineola"
+        },
+        {
+          "accepted_name": "Loa papionis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Loa_papionis"
+        },
+        {
+          "accepted_name": "Longistriata alainchabaudi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Longistriata_alainchabaudi"
+        },
+        {
+          "accepted_name": "Lumbricus terrestris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Lumbricus_terrestris"
+        },
+        {
+          "accepted_name": "Marsupostrongylus fragilis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Marsupostrongylus_fragilis"
+        },
+        {
+          "accepted_name": "Marsupostrongylus longilarvatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Marsupostrongylus_longilarvatus"
+        },
+        {
+          "accepted_name": "Mazamastrongylus pursglovei",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Mazamastrongylus_pursglovei"
+        },
+        {
+          "accepted_name": "Mesocestoides bassarisci",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Mesocestoides_bassarisci"
+        },
+        {
+          "accepted_name": "Metathelazia naghiensis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Metathelazia_naghiensis"
+        },
+        {
+          "accepted_name": "Molineus barbatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Molineus_barbatus"
+        },
+        {
+          "accepted_name": "Onchocerca emydis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Onchocerca_emydis"
+        },
+        {
+          "accepted_name": "Oochoristica truncata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Oochoristica_truncata"
+        },
+        {
+          "accepted_name": "Ophidascaris radiosa",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Ophidascaris_radiosa"
+        },
+        {
+          "accepted_name": "Orneoascaris sandoshmi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Orneoascaris_sandoshmi"
+        },
+        {
+          "accepted_name": "Ostertagiinae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Ostertagiinae"
+        },
+        {
+          "accepted_name": "Oswaldocruzia socialis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Oswaldocruzia_socialis"
+        },
+        {
+          "accepted_name": "Paranoplocephala bairdi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Paranoplocephala_bairdi"
+        },
+        {
+          "accepted_name": "Physaloptera cati",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Physaloptera_cati"
+        },
+        {
+          "accepted_name": "Physalopteroides pipiens",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Physalopteroides_pipiens"
+        },
+        {
+          "accepted_name": "Placoconus lotoris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Placoconus_lotoris"
+        },
+        {
+          "accepted_name": "Polymorphus cystacanth",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Polymorphus_cystacanth"
+        },
+        {
+          "accepted_name": "Polymorphus cystacanths",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Polymorphus_cystacanths"
+        },
+        {
+          "accepted_name": "Porogynia paronai",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Porogynia_paronai"
+        },
+        {
+          "accepted_name": "Procyrnea colaptes",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Procyrnea_colaptes"
+        },
+        {
+          "accepted_name": "Procyrnea pileata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Procyrnea_pileata"
+        },
+        {
+          "accepted_name": "Prosthenorchis tentaculata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Prosthenorchis_tentaculata"
+        },
+        {
+          "accepted_name": "Proteocephalus scelopori",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Proteocephalus_scelopori"
+        },
+        {
+          "accepted_name": "Pterygodermatites parkeri",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Pterygodermatites_parkeri"
+        },
+        {
+          "accepted_name": "Quilonia magna",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Quilonia_magna"
+        },
+        {
+          "accepted_name": "Raillietina",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Raillietina"
+        },
+        {
+          "accepted_name": "Raillietnema chamaeleo",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Raillietnema_chamaeleo"
+        },
+        {
+          "accepted_name": "Rhizogylphus filaria",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Rhizogylphus_filaria"
+        },
+        {
+          "accepted_name": "Salobrella intermedia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Salobrella_intermedia"
+        },
+        {
+          "accepted_name": "Saurositus agamae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Saurositus_agamae"
+        },
+        {
+          "accepted_name": "Schulzinema miroljubovi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Schulzinema_miroljubovi"
+        },
+        {
+          "accepted_name": "Setaria hornbyi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Setaria_hornbyi"
+        },
+        {
+          "accepted_name": "Soricinia kenki",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Soricinia_kenki"
+        },
+        {
+          "accepted_name": "Soricinia pulchra",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Soricinia_pulchra"
+        },
+        {
+          "accepted_name": "Staphylocystoides longi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Staphylocystoides_longi"
+        },
+        {
+          "accepted_name": "Staphylocystoides serrula",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Staphylocystoides_serrula"
+        },
+        {
+          "accepted_name": "Streptopharagus pigmentatus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Streptopharagus_pigmentatus"
+        },
+        {
+          "accepted_name": "Strongyluris ornata",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Strongyluris_ornata"
+        },
+        {
+          "accepted_name": "Tetrapetalonema tamarinae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Tetrapetalonema_tamarinae"
+        },
+        {
+          "accepted_name": "Thubunaea fitzsimmonsi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Thubunaea_fitzsimmonsi"
+        },
+        {
+          "accepted_name": "Trichomonas cnemidophori",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Trichomonas_cnemidophori"
+        },
+        {
+          "accepted_name": "Trypanosoma diemyctyli",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Trypanosoma_diemyctyli"
+        },
+        {
+          "accepted_name": "Trypanosoma pseudopodia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Trypanosoma_pseudopodia"
+        },
+        {
+          "accepted_name": "Vogea vestibularis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Vogea_vestibularis"
+        },
+        {
+          "accepted_name": "Porrocaecum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q16670721"
+        },
+        {
+          "accepted_name": "Urotrema",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q18520634"
+        },
+        {
+          "accepted_name": "Proteocephalus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q18581185"
+        },
+        {
+          "accepted_name": "Porrocaecum depressum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q20722281"
+        },
+        {
+          "accepted_name": "Toxascaris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q2688124"
+        },
+        {
+          "accepted_name": "Hymenolepis diminuta",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q2706090"
+        },
+        {
+          "accepted_name": "Taenia crassiceps",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q287611"
+        },
+        {
+          "accepted_name": "Trichostrongylidae",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q3539022"
+        },
+        {
+          "accepted_name": "Mesocoelium danforthi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q41005522"
+        },
+        {
+          "accepted_name": "Subulura brumpti",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50409457"
+        },
+        {
+          "accepted_name": "Syphacia thompsoni",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50409492"
+        },
+        {
+          "accepted_name": "Physaloptera praeputialis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50410368"
+        },
+        {
+          "accepted_name": "Ostertagia mossi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50410594"
+        },
+        {
+          "accepted_name": "Postharmostomum gallinum",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50412970"
+        },
+        {
+          "accepted_name": "Atriotaenia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50701083"
+        },
+        {
+          "accepted_name": "Cittotaenia",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50701097"
+        },
+        {
+          "accepted_name": "Thysanosoma",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50701158"
+        },
+        {
+          "accepted_name": "Thysanosoma actinioides",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q50732821"
+        },
+        {
+          "accepted_name": "Trypanosoma avium",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q68529429"
+        },
+        {
+          "accepted_name": "Raillietina echinobothrida",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q7284031"
+        },
+        {
+          "accepted_name": "Trichuris muris",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q7841097"
+        },
+        {
+          "accepted_name": "Schizorchis",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WD:Q95507321"
+        },
+        {
+          "accepted_name": "Spauligodon smithi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WORMS:1589293"
+        },
+        {
+          "accepted_name": "Setaria cervi",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WORMS:1727422"
+        },
+        {
+          "accepted_name": "Filarioidea",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.2580217256960114,
+          "prey_redundancy_count": 1,
+          "taxon_id": "WORMS:22875"
+        },
+        {
+          "accepted_name": "Vestia",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:7PKRV"
+        },
+        {
+          "accepted_name": "Filaroides",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:8YRFZ"
+        },
+        {
+          "accepted_name": "Toxocara canis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:99W6F"
+        },
+        {
+          "accepted_name": "Oesophagostomum venulosum",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:9WS64"
+        },
+        {
+          "accepted_name": "Monoecocestus",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:CM6CF"
+        },
+        {
+          "accepted_name": "Stephanopharynx compactus",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:F8GFJ"
+        },
+        {
+          "accepted_name": "Moniezia benedeni",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:R79C9"
+        },
+        {
+          "accepted_name": "Taenia pisiformis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:T6GMZ"
+        },
+        {
+          "accepted_name": "Subulura",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "COL:TBR4G"
+        },
+        {
+          "accepted_name": "Diphyllobothrium",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "GBIF:2505905"
+        },
+        {
+          "accepted_name": "Onchocerca",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "GBIF:8236519"
+        },
+        {
+          "accepted_name": "Ostertagia ostertagi",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "NCBI:6317"
+        },
+        {
+          "accepted_name": "Gonofilaria rudnicki",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Gonofilaria_rudnicki"
+        },
+        {
+          "accepted_name": "Oligacantorhynchidae",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Oligacantorhynchidae"
+        },
+        {
+          "accepted_name": "Parapharyngdon ocalaensis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Parapharyngdon_ocalaensis"
+        },
+        {
+          "accepted_name": "Protospirura ascaroidea",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Protospirura_ascaroidea"
+        },
+        {
+          "accepted_name": "Strongyluris rubra",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Strongyluris_rubra"
+        },
+        {
+          "accepted_name": "Turgida physaloptera turgida",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Turgida_physaloptera_turgida"
+        },
+        {
+          "accepted_name": "Rhabdias collaris",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "WD:Q105812548"
+        },
+        {
+          "accepted_name": "Onchocerca cervipedis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "WD:Q10609818"
+        },
+        {
+          "accepted_name": "Paramphistomum",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "WD:Q5014966"
+        },
+        {
+          "accepted_name": "Filariidae",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.31832454921781833,
+          "prey_redundancy_count": 2,
+          "taxon_id": "WORMS:458826"
+        },
+        {
+          "accepted_name": "Dermacentor albipictus",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "COL:34WLH"
+        },
+        {
+          "accepted_name": "Macracanthorhynchus ingens",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "COL:3X27P"
+        },
+        {
+          "accepted_name": "Gongylonema pulchrum",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "COL:9K7JM"
+        },
+        {
+          "accepted_name": "Toxocara cati",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "COL:BY72S"
+        },
+        {
+          "accepted_name": "Mesocestoides",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "COL:QPZY6"
+        },
+        {
+          "accepted_name": "Taenia hydatigena",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "COL:T6G7F"
+        },
+        {
+          "accepted_name": "Prosthenorchis elegans",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.34565066214519324,
+          "prey_redundancy_count": 3,
+          "taxon_id": "WD:Q3813511"
+        },
+        {
+          "accepted_name": "Toxascaris leonina",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3590909447024749,
+          "prey_redundancy_count": 4,
+          "taxon_id": "COL:99W6C"
+        },
+        {
+          "accepted_name": "Nematoda",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3590909447024749,
+          "prey_redundancy_count": 4,
+          "taxon_id": "COL:NM"
+        },
+        {
+          "accepted_name": "Omeia papillocauda",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3590909447024749,
+          "prey_redundancy_count": 4,
+          "taxon_id": "TL:Omeia_papillocauda"
+        },
+        {
+          "accepted_name": "Oochoristica",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3590909447024749,
+          "prey_redundancy_count": 4,
+          "taxon_id": "WD:Q7095241"
+        },
+        {
+          "accepted_name": "Taenia rileyi",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3659113085209943,
+          "prey_redundancy_count": 5,
+          "taxon_id": "COL:T6GQV"
+        },
+        {
+          "accepted_name": "Physaloptera rara",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3659113085209943,
+          "prey_redundancy_count": 5,
+          "taxon_id": "NCBI:2358290"
+        },
+        {
+          "accepted_name": "Taenia",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.36942182768297727,
+          "prey_redundancy_count": 6,
+          "taxon_id": "COL:7Q3JG"
+        },
+        {
+          "accepted_name": "Cercopithecus mitis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834017,
+          "prey_redundancy_count": 47,
+          "taxon_id": "EOL:313665"
+        },
+        {
+          "accepted_name": "Dombeya kirkii",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:378VY"
+        },
+        {
+          "accepted_name": "Euclinia longiflora",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3BTYS"
+        },
+        {
+          "accepted_name": "Glyphaea brevis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3GFTX"
+        },
+        {
+          "accepted_name": "Illigera pentaphylla",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3PGRB"
+        },
+        {
+          "accepted_name": "Loxogramme lanceolata",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:3W9MZ"
+        },
+        {
+          "accepted_name": "Monodora myristica",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:446ZB"
+        },
+        {
+          "accepted_name": "Parinari excelsa",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4DMGP"
+        },
+        {
+          "accepted_name": "Pleiocarpa pycnantha",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:4K6CN"
+        },
+        {
+          "accepted_name": "Tabernaemontana odoratissima",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:549YJ"
+        },
+        {
+          "accepted_name": "Tarenna pavettoides",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:54XFM"
+        },
+        {
+          "accepted_name": "Zanthoxylum mildbraedii",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5CWKR"
+        },
+        {
+          "accepted_name": "Brachystephanus africanus",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:5WRLT"
+        },
+        {
+          "accepted_name": "Eimeria",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 1,
+          "taxon_id": "COL:632Q9"
+        },
+        {
+          "accepted_name": "Pyrenacantha",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:63R7C"
+        },
+        {
+          "accepted_name": "Ficus conraui",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6HVPR"
+        },
+        {
+          "accepted_name": "Ficus saussureana",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6HY3C"
+        },
+        {
+          "accepted_name": "Ficus trichopoda",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6HZLJ"
+        },
+        {
+          "accepted_name": "Strychnos mitis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:6ZYJ4"
+        },
+        {
+          "accepted_name": "Pancovia turbinata",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:75LPL"
+        },
+        {
+          "accepted_name": "Uvariopsis congensis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7F5TQ"
+        },
+        {
+          "accepted_name": "Vangueria apiculata",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7FF4W"
+        },
+        {
+          "accepted_name": "Vepris nobilis",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:7FNSD"
+        },
+        {
+          "accepted_name": "Canthium",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:8VVYG"
+        },
+        {
+          "accepted_name": "Carapa procera",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:R2VD"
+        },
+        {
+          "accepted_name": "Cissus polyantha",
+          "conservation_tier": "moderate_conservation_concern",
+          "geometric_viability_score": 0.3732184662834118,
+          "prey_redundancy_count": 0,
+          "taxon_id": "COL:VKVC"
+        },
+        {
+          "accepted_name": "Puma concolor",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.5392470207786019,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Puma_concolor"
+        },
+        {
+          "accepted_name": "Canis lupus",
+          "conservation_tier": "buffered_viable",
+          "geometric_viability_score": 0.6652756249240662,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Canis_lupus"
+        },
+        {
+          "accepted_name": "Cervus canadensis",
+          "conservation_tier": "buffered_viable",
+          "geometric_viability_score": 0.6652756249240662,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Cervus_canadensis"
+        },
+        {
+          "accepted_name": "Amanita muscaria",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.6913423343315408,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Amanita_muscaria"
+        },
+        {
+          "accepted_name": "Lepus americanus",
+          "conservation_tier": "high_vulnerability_specialist",
+          "geometric_viability_score": 0.6913423343315408,
+          "prey_redundancy_count": 1,
+          "taxon_id": "TL:Lepus_americanus"
+        },
+        {
+          "accepted_name": "Populus tremuloides",
+          "conservation_tier": "buffered_viable",
+          "geometric_viability_score": 0.78,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Populus_tremuloides"
+        },
+        {
+          "accepted_name": "Salix exigua",
+          "conservation_tier": "buffered_viable",
+          "geometric_viability_score": 0.78,
+          "prey_redundancy_count": 0,
+          "taxon_id": "TL:Salix_exigua"
+        },
+        {
+          "accepted_name": "Vulpes vulpes",
+          "conservation_tier": "buffered_viable",
+          "geometric_viability_score": 0.8529174678513669,
+          "prey_redundancy_count": 2,
+          "taxon_id": "TL:Vulpes_vulpes"
+        }
+      ],
+      "web_label": "cli-conservation"
+    }
+  }
+}

@@ -57,7 +57,7 @@ def main() -> None:
             {
                 "schema_version": "robustness-sweep/v1",
                 "completeness_audit": audit["completeness"],
-                "provenance_passed": audit["provenance"]["passed"],
+                "provenance_passed": audit["provenance"]["audit_passed"],
                 "spatial_bandwidth_sweep": spatial_rows,
             },
             indent=2,

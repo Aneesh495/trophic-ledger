@@ -1,0 +1,50 @@
+{
+  "schema_version": "robustness-sweep/v1",
+  "completeness_audit": {
+    "channel_counts": {
+      "CoOccurrence": 6,
+      "DirectFeeding": 95350,
+      "LiteratureCitation": 7427
+    },
+    "classified_biome_share": 0.08350602726131753,
+    "coordinate_completeness": 0.07487619547979724,
+    "direct_feeding_share": 0.9276825934249827,
+    "distinct_sources": 11,
+    "distinct_taxa": 27897,
+    "missing_biome_realms": [],
+    "sensitive_records_properly_generalized": true,
+    "timestamp_completeness": 0.016909411089382487,
+    "total_records": 102783
+  },
+  "provenance_passed": true,
+  "spatial_bandwidth_sweep": [
+    {
+      "bandwidth_km": 300,
+      "cell_count": 130,
+      "hotspots_p05": 36,
+      "coldspots_p05": 17,
+      "effort_gini": 0.8298791906002206
+    },
+    {
+      "bandwidth_km": 650,
+      "cell_count": 130,
+      "hotspots_p05": 33,
+      "coldspots_p05": 18,
+      "effort_gini": 0.8298791906002206
+    },
+    {
+      "bandwidth_km": 1000,
+      "cell_count": 130,
+      "hotspots_p05": 60,
+      "coldspots_p05": 21,
+      "effort_gini": 0.8298791906002206
+    },
+    {
+      "bandwidth_km": 1500,
+      "cell_count": 130,
+      "hotspots_p05": 64,
+      "coldspots_p05": 27,
+      "effort_gini": 0.8298791906002206
+    }
+  ]
+}

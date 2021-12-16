@@ -15,13 +15,18 @@ from typing import Dict, List
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+BUNDLE_JSON = ROOT / "evidence" / "real-acceptance" / "acceptance_bundle.json"
 CAMPAIGN_JSON = ROOT / "docs" / "research" / "campaign_results.json"
 OUT_JSON = ROOT / "docs" / "research" / "conformal_summary.json"
 
 
 def main() -> None:
-    data = json.loads(CAMPAIGN_JSON.read_text())
-    entries = data["benchmark_entries"]
+    if BUNDLE_JSON.exists():
+        data = json.loads(BUNDLE_JSON.read_text())
+        entries = data["benchmark_report"]["entries"]
+    else:
+        data = json.loads(CAMPAIGN_JSON.read_text())
+        entries = data.get("benchmark_entries", [])
     summary: List[Dict[str, object]] = []
     for entry in entries:
         bins = entry["metrics"]["reliability_bins"]

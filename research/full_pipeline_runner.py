@@ -30,16 +30,18 @@ SCRIPTS = [
     "research/mte_thermal_performance_study.py",
     "research/cross_crate_verification.py",
     "research/figures.py",
-    "research/build_notebooks.py",
+    ["research/build_notebooks.py", "--execute"],
 ]
 
 
 def main() -> int:
-    for script in SCRIPTS:
-        print(f"=== Running {script} ===", flush=True)
-        proc = subprocess.run([sys.executable, script], cwd=ROOT)
+    for item in SCRIPTS:
+        cmd = item if isinstance(item, list) else [item]
+        label = " ".join(cmd)
+        print(f"=== Running {label} ===", flush=True)
+        proc = subprocess.run([sys.executable, *cmd], cwd=ROOT)
         if proc.returncode != 0:
-            print(f"FAILED: {script} (exit {proc.returncode})", file=sys.stderr)
+            print(f"FAILED: {label} (exit {proc.returncode})", file=sys.stderr)
             return proc.returncode
     print(f"All {len(SCRIPTS)} research pipeline scripts completed cleanly.")
     return 0

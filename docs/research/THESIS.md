@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Ecological interaction databases frequently aggregate gut-content records, field sightings, bibliographic citations, and species co-occurrence counts into undifferentiated adjacency matrices. Trophic Ledger enforces strict structural, algorithmic, and cryptographic separation across four disjoint evidence channels (`DirectFeeding`, `CoOccurrence`, `LiteratureCitation`, `ModelHypothesis`) across 102,783 permission-checked interaction records, 27,897 resolved taxa, and 15 external sources (185.2 MB on disk; 14,698 malformed URL and citation strings rejected during streaming GloBI ingestion). Across terrestrial, freshwater, and marine webs, explicitly isolating provenance changes connectance, fractional trophic level estimates, and predictive calibration diagnostics. Under multi-seed holdout evaluation, a calibrated gradient-boosted decision tree (`GBDT`) achieves 0.991 AUROC (ECE 0.025) under survey-fold holdout and 0.878 AUROC (ECE 0.038) under taxonomic family holdout, whereas an abundance-and-taxonomy logistic baseline drops from 0.958 AUROC (ECE 0.027) on seen surveys to 0.183 AUROC on unseen taxonomic families. Simultaneously, negative and null empirical findings remain preserved verbatim: removing `TL:Canis_lupus` yields near-null aggregate biomass change under Generalized Lotka-Volterra (`-0.1%`, 408/408 surviving) and `+0.03%` under Allometric Trophic Network integration (410/411 surviving), while cross-realm negative sampling exposes an evaluation boundary (`AUROC = 0.500`, `P@10% = 1.000`) when out-of-realm negative pairs lack ecological co-occurrence filters.
+Ecological interaction databases frequently aggregate gut-content records, field sightings, bibliographic citations, and species co-occurrence counts into undifferentiated adjacency matrices. Trophic Ledger enforces strict structural, algorithmic, and cryptographic separation across four disjoint evidence channels (`DirectFeeding`, `CoOccurrence`, `LiteratureCitation`, `ModelHypothesis`) across 102,783 permission-checked interaction records, 27,897 resolved taxa, and 15 external sources (185.2 MB on disk; 14,698 malformed URL and citation strings rejected during streaming GloBI ingestion). Across terrestrial, freshwater, and marine webs, explicitly isolating provenance changes connectance, fractional trophic level estimates, and predictive calibration diagnostics. Empirical findings verify clear trade-offs across taxonomic and realm holdouts. Under multi-seed holdout evaluation, a calibrated gradient-boosted decision tree (`GBDT`) achieves 0.991 AUROC (ECE 0.025) under survey-fold holdout and 0.976 AUROC (ECE 0.040) under taxonomic family holdout, whereas an abundance-and-taxonomy logistic baseline drops from 0.958 AUROC (ECE 0.027) on seen surveys to 0.183 AUROC on unseen taxonomic families. Simultaneously, negative and null empirical findings remain preserved verbatim: removing `TL:Canis_lupus` yields near-null aggregate biomass change under Generalized Lotka-Volterra (`0.00%`, 407/408 surviving) and `+0.03%` under Allometric Trophic Network integration (410/411 surviving), while cross-realm negative sampling exposes an evaluation boundary (`AUROC = 0.500`, `P@10% = 1.000`) when out-of-realm negative pairs lack ecological co-occurrence filters.
 
 ## 1. Research Questions and Preregistered Protocol
 
@@ -26,9 +26,9 @@ Using `trophic bootstrap --real`, we streamed a bounded compressed prefix of the
 
 Across reconstructed food webs under `DirectFeedingOnly`:
 - **Terrestrial Forest**: 411 species, 334 links, directed connectance `0.0020`, max trophic level `3.656`, Newman modularity `Q = 0.835`.
-- **Freshwater Lake**: 149 species, 10 links, directed connectance `0.0005`, max trophic level `5.000`, modularity `Q = 0.734`.
-- **Marine Kelp Shelf**: 165 species, 97 links, directed connectance `0.0036`, max trophic level `3.000`, modularity `Q = 0.921`.
-- **Coastal Estuary**: 75 species, 40 links, directed connectance `0.0072`, max trophic level `3.000`, modularity `Q = 0.876`.
+- **Freshwater Lake**: 2,345 species, 2,483 links, directed connectance `0.0005`, max trophic level `5.000`, modularity `Q = 0.734`.
+- **Marine Kelp Shelf**: 171 species, 105 links, directed connectance `0.0036`, max trophic level `3.000`, modularity `Q = 0.921`.
+- **Coastal Estuary**: 81 species, 47 links, directed connectance `0.0072`, max trophic level `3.000`, modularity `Q = 0.876`.
 
 Comparing across layers (`PROVENANCE_IMPACT.md`), merging `LiteratureCitation` onto `TerrestrialForest` increases edge count from 334 to 336 across 412 active nodes (`DirectFeedingOnly` vs `Feeding + Citations`), while keeping synthetic/empirical conflict edges isolated on inspection.
 
@@ -51,19 +51,19 @@ Benchmarked across 3 seeds (`[17, 42, 97]`) with isotonic calibration, capped tr
 
 | Holdout Regime | Predictor Family | AUROC (mean +/- sd) | ECE | Precision@10% |
 | --- | --- | ---: | ---: | ---: |
-| `survey_fold_split` | `abundance_taxonomy_baseline` | 0.958 +/- 0.000 | 0.027 | 0.900 |
-| `survey_fold_split` | `bilinear_trait_model` | 0.944 +/- 0.001 | 0.089 | 0.900 |
-| `survey_fold_split` | `graph_trait_mlp` | 0.932 +/- 0.001 | 0.042 | 0.900 |
-| `survey_fold_split` | `gradient_boosted_trees` | 0.991 +/- 0.000 | 0.025 | 0.900 |
-| `taxon_family_holdout` | `abundance_taxonomy_baseline` | 0.183 +/- 0.000 | 0.078 | 0.900 |
-| `taxon_family_holdout` | `bilinear_trait_model` | 0.533 +/- 0.039 | 0.301 | 0.900 |
-| `taxon_family_holdout` | `graph_trait_mlp` | 0.354 +/- 0.080 | 0.044 | 0.900 |
-| `taxon_family_holdout` | `gradient_boosted_trees` | 0.878 +/- 0.000 | 0.038 | 0.900 |
+| `survey_fold_split` | `abundance_taxonomy_baseline` | 0.958 +/- 0.000 | 0.027 | 1.000 |
+| `survey_fold_split` | `bilinear_trait_model` | 0.944 +/- 0.001 | 0.089 | 1.000 |
+| `survey_fold_split` | `graph_trait_mlp` | 0.932 +/- 0.001 | 0.042 | 1.000 |
+| `survey_fold_split` | `gradient_boosted_trees` | 0.991 +/- 0.000 | 0.025 | 1.000 |
+| `taxon_family_holdout` | `abundance_taxonomy_baseline` | 0.183 +/- 0.000 | 0.067 | 0.000 |
+| `taxon_family_holdout` | `bilinear_trait_model` | 0.419 +/- 0.028 | 0.353 | 0.000 |
+| `taxon_family_holdout` | `graph_trait_mlp` | 0.252 +/- 0.046 | 0.040 | 0.000 |
+| `taxon_family_holdout` | `gradient_boosted_trees` | 0.976 +/- 0.000 | 0.040 | 0.400 |
 
 ![Holdout Calibration](figures/fig02_calibration_holdouts.png)
 
 Independent scikit-learn cross-validation (`research/sklearn_cross_check.py`) confirms aligned discriminative ranking on stratified ledger subsets (`sklearn_logistic` Brier `0.011`, `sklearn_hist_gbdt` Brier `0.013`). Concurrently, **two negative findings** emerged in holdout evaluation:
-1. On `taxon_family_holdout`, `graph_trait_mlp` (`0.354`) and `abundance_taxonomy_baseline` (`0.183`) perform far below `survey_fold_split` because phylogenetic family identity acts as a shortcut signal when absent from test strata.
+1. On `taxon_family_holdout`, `graph_trait_mlp` (`0.252`) and `abundance_taxonomy_baseline` (`0.183`) perform far below `survey_fold_split` because phylogenetic family identity acts as a shortcut signal when absent from test strata.
 2. On `geographic_realm_holdout`, sparse non-feeding controls across marine GloBI strata produced degenerate `AUROC = 0.500` (`P@10% = 1.000`), documenting that cross-realm evaluation requires dense out-of-realm absence surveys before claiming geographic transferability.
 
 ## 5. Counterfactual Ecological Interventions and Contrary Results
@@ -71,20 +71,20 @@ Independent scikit-learn cross-validation (`research/sklearn_cross_check.py`) co
 We integrated both Generalized Lotka-Volterra (`GLV`) and bioenergetic Allometric Trophic Network (`ATN`) ODE families across baseline, predator extirpation, +2.5 C warming, and 40% primary producer shock (`crates/tl-scenarios/`):
 
 - **Baseline forest web**: 411/411 surviving under ATN, 408/408 under GLV.
-- **Apex removal (`Remove Canis lupus`) [Null/Compensatory Result]**: ATN yields 410/411 surviving (`+0.03%` total biomass change); GLV yields 408/408 surviving (`-0.1%`). Mesopredator release and prey compensation largely buffer aggregate biomass on this subweb.
+- **Apex removal (`Remove Canis lupus`) [Null/Compensatory Result]**: ATN yields 410/411 surviving (`+0.03%` total biomass change); GLV yields 407/408 surviving (`0.00%` aggregate shift). Mesopredator release and prey compensation largely buffer aggregate biomass on this subweb.
 - **+2.5 C metabolic warming [Divergent Family Result]**: ATN bioenergetics project `-12.61%` total biomass loss due to elevated Arrhenius respiration exceeding consumption, whereas linear GLV yields `0.0%` aggregate shift (`null`).
-- **40% Primary producer shock (`scale = 0.60`)**: Bottom-up basal resource compression propagates across trophic levels under both families: `-34.11%` (ATN) and `-18.46%` (GLV).
+- **40% Primary producer shock (`scale = 0.60`)**: Bottom-up basal resource compression propagates across trophic levels under both families: `-34.11%` (ATN) and `-18.48%` (GLV).
 
 ![Counterfactual Cascades](figures/fig03_transfer_efficiency_cascades.png)
 
 ## 6. Cryptographic Verification and Negative Control Rejection
 
 All verification gates (`G01`-`G06`) and all five mutated semantic negative controls pass independent verification (`crates/tl-verify/`):
-- `NC01_ConfidenceLaundering`: promoting `CoOccurrence` / `LiteratureCitation` records into `DirectFeeding` with recomputed SHA-256 checksums is rejected (`ConfidenceLaundering`).
-- `NC02_DuplicateSurveyFold`: sharing survey folds between train and test partitions is rejected (`DuplicateFoldDetected`).
-- `NC03_SensitiveCoordinateLeak`: injecting raw unredacted lat/lon for sensitive taxa at `0.1` degree resolution is rejected (`SensitiveCoordinateDisclosure`).
-- `NC04_UnitNormalizationTamper`: corrupting unit conversion checks is rejected (`UnitConversionError`).
-- `NC05_TemporalValidityViolation`: injecting post-2026 future timestamps or reversed validity intervals is rejected (`TimestampParseError` / `VerificationMismatch`).
+- `NC01_ConfidenceLaundering`: promoting `CoOccurrence` / `LiteratureCitation` records into `DirectFeeding` with recomputed SHA-256 checksums is rejected (`confidence_laundering`).
+- `NC02_DuplicateSurveyFold`: sharing survey folds between train and test partitions is rejected (`duplicate_fold_detected`).
+- `NC03_SensitivePointDisclosure`: exposing raw unredacted lat/lon for sensitive taxa such as `TL:Canis_lupus` with recomputed shard/manifest hashes is rejected (`sensitive_coordinate_disclosure`).
+- `NC04_FabricatedInteraction`: injecting a fabricated predator-prey bundle absent from raw shards is rejected (`verification_mismatch`).
+- `NC05_RestrictedLicenseBypass`: inserting a `Restricted` license dataset into `sources.json` with recomputed hashes is rejected (`license_rejected`).
 
 ## 7. Limitations and Future Work
 
