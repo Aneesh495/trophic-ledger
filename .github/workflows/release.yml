@@ -9,7 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  build-and-publish:
+  build-and-stage:
+    name: Build & Verify Release Bundle (${{ matrix.target_label }})
     strategy:
       fail-fast: false
       matrix:
@@ -20,7 +21,9 @@ jobs:
             target_label: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-node@v4
@@ -34,35 +37,53 @@ jobs:
       - name: Build Web Atlas UI bundle
         working-directory: web
         run: |
-          npm ci
+          npm ci || npm install --no-audit --no-fund
+          npm run typecheck
           npm run build
-      - name: Build release binary and run full test suite
+      - name: Build release workspace and run full test suite
         run: |
-          cargo build --workspace --release
-          cargo test --workspace --release
-      - name: Stage release bundle with verified acceptance evidence
+          cargo build --locked --workspace --release
+          cargo test --locked --workspace --release
+      - name: Stage release archive and verified acceptance evidence
         run: |
           mkdir -p upload_assets dist_pkg/release/bin dist_pkg/release/web
           ./target/release/trophic release --tag "${GITHUB_REF_NAME}" --out-dir dist_pkg/release --source-revision "${GITHUB_SHA}"
           cp target/release/trophic dist_pkg/release/bin/
           cp -r web/dist dist_pkg/release/web/dist
           tar -czf "upload_assets/trophic-ledger-${GITHUB_REF_NAME}-${{ matrix.target_label }}.tar.gz" -C dist_pkg release
-          if [ "${{ matrix.os }}" = "macos-latest" ]; then
+          if [ "${{ matrix.os }}" = "ubuntu-latest" ]; then
             cp dist_pkg/release/evidence/acceptance_summary.md upload_assets/acceptance_summary.md
             cp dist_pkg/release/RELEASE_EVIDENCE.md upload_assets/RELEASE_EVIDENCE.md
             cp dist_pkg/release/evidence/verification_report.json upload_assets/verification_report.json
             cp dist_pkg/release/evidence/negative_controls.json upload_assets/negative_controls.json
           fi
-          (cd upload_assets && (shasum -a 256 * || sha256sum *) > "/tmp/SHA256SUMS-${{ matrix.target_label }}.txt" && mv "/tmp/SHA256SUMS-${{ matrix.target_label }}.txt" "SHA256SUMS-${{ matrix.target_label }}.txt")
-      - name: Publish assets to GitHub Release
+          (cd upload_assets && (sha256sum ./*.tar.gz 2>/dev/null || shasum -a 256 ./*.tar.gz) > "SHA256SUMS-${{ matrix.target_label }}.txt")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-stage-${{ matrix.target_label }}
+          path: upload_assets/
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-and-stage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-stage-*
+          path: release_assets
+          merge-multiple: true
+      - name: Assemble unified SHA-256 manifest
+        working-directory: release_assets
+        run: |
+          sha256sum ./*.tar.gz ./*.md ./*.json > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           prerelease: ${{ contains(github.ref_name, '-') }}
-          files: |
-            upload_assets/*.tar.gz
-            upload_assets/SHA256SUMS-*.txt
-            upload_assets/acceptance_summary.md
-            upload_assets/RELEASE_EVIDENCE.md
-            upload_assets/verification_report.json
-            upload_assets/negative_controls.json
+          files: release_assets/*
           generate_release_notes: true
