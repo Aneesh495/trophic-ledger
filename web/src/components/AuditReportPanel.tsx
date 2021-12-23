@@ -17,6 +17,7 @@ export const AuditReportPanel: React.FC = () => {
   }
 
   const c = audit.completeness;
+  const p = audit.provenance;
   const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
   return (
@@ -28,8 +29,10 @@ export const AuditReportPanel: React.FC = () => {
             Live verification of evidence-channel separation, timestamps, spatial bounds, and redaction invariants
           </p>
         </div>
-        <span className={audit.provenance.passed ? 'badge-ok' : 'badge-warning'}>
-          {audit.provenance.passed ? 'PROVENANCE AUDIT PASS' : `${audit.provenance.violation_count} VIOLATIONS`}
+        <span className={p.audit_passed ? 'badge-ok' : 'badge-warning'}>
+          {p.audit_passed
+            ? 'PROVENANCE AUDIT PASS'
+            : `${p.unattributed_sources.length} UNATTRIBUTED SOURCES`}
         </span>
       </div>
 

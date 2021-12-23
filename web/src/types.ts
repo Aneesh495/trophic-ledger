@@ -429,10 +429,14 @@ export interface AuditReportPayload {
     missing_biome_realms: string[];
   };
   provenance: {
-    passed: boolean;
+    audit_passed: boolean;
     total_interactions: number;
-    violation_count: number;
-    violations: string[];
+    interactions_with_citation_or_doi: number;
+    interactions_with_timestamp: number;
+    channel_mix_conflicts: number;
+    non_commercial_only_interactions: number;
+    redistributable_interactions: number;
+    unattributed_sources: string[];
   };
 }
 
