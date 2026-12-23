@@ -238,12 +238,14 @@ pub fn standardize_splits(matrix: &mut FeatureMatrix, train_indices: &[usize]) {
     }
     let mut stds = [1.0; FEATURE_DIM];
     for f in 0..FEATURE_DIM {
-        stds[f] = (vars[f] / n).sqrt().max(1e-6);
+        let s = (vars[f] / n).sqrt();
+        // Keep unit scale for near-constant features so OOD inputs do not blow up by 1e6
+        stds[f] = if s < 1e-3 { 1.0 } else { s };
     }
 
     for row in &mut matrix.rows {
         for f in 0..FEATURE_DIM {
-            row[f] = (row[f] - means[f]) / stds[f];
+            row[f] = ((row[f] - means[f]) / stds[f]).clamp(-8.0, 8.0);
         }
     }
     matrix.feature_means = means;

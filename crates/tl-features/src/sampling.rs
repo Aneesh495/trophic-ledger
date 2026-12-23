@@ -110,18 +110,6 @@ pub fn build_labeled_pairs(
         }
     }
 
-    // Focus candidate space on taxa with resolved entries (bounded for large GloBI corpora)
-    let mut active_taxa: Vec<TaxonId> = taxon_obs.keys().cloned().collect();
-    if active_taxa.len() > 160 {
-        active_taxa.sort_by(|a, b| {
-            taxon_obs
-                .get(b)
-                .unwrap_or(&0)
-                .cmp(taxon_obs.get(a).unwrap_or(&0))
-        });
-        active_taxa.truncate(160);
-    }
-
     let pos_set: BTreeSet<(TaxonId, TaxonId)> = pos_map.keys().cloned().collect();
     let mut pairs = Vec::new();
     let mean_effort = (taxon_effort.values().sum::<f64>() / (taxon_effort.len().max(1) as f64)).max(1.0);
@@ -132,7 +120,6 @@ pub fn build_labeled_pairs(
         let c_eff = taxon_effort.get(c).copied().unwrap_or(*effort).max(1.0);
         let r_eff = taxon_effort.get(r).copied().unwrap_or(*effort).max(1.0);
         let joint_eff = (c_eff * r_eff).sqrt();
-        // Inverse-propensity adjustment: down-weight oversampled common pairs, up-weight rare survey detections
         let propensity = (mean_effort / joint_eff).clamp(0.35, 3.0);
         let fam = ledger
             .taxonomy
@@ -152,6 +139,39 @@ pub fn build_labeled_pairs(
             propensity_weight: propensity,
             effort_hours_joint: joint_eff,
         });
+    }
+
+    let mut rng = ChaCha8Rng::seed_from_u64(seed);
+    let max_bench_positives = 1_200usize;
+    if pairs.len() > max_bench_positives {
+        pairs.sort_by(|a, b| {
+            b.source_id_priority()
+                .cmp(&a.source_id_priority())
+                .then_with(|| a.consumer_id.cmp(&b.consumer_id))
+                .then_with(|| a.resource_id.cmp(&b.resource_id))
+        });
+        let head_keep = 350.min(pairs.len());
+        let mut tail = pairs.split_off(head_keep);
+        tail.shuffle(&mut rng);
+        tail.truncate(max_bench_positives - head_keep);
+        pairs.extend(tail);
+    }
+
+    // Build candidate negatives from the exact taxa participating in the sampled positive pool
+    let mut pos_taxa_set: BTreeSet<TaxonId> = BTreeSet::new();
+    for p in &pairs {
+        pos_taxa_set.insert(p.consumer_id.clone());
+        pos_taxa_set.insert(p.resource_id.clone());
+    }
+    let mut active_taxa: Vec<TaxonId> = pos_taxa_set.into_iter().collect();
+    if active_taxa.len() > 140 {
+        active_taxa.sort_by(|a, b| {
+            taxon_obs
+                .get(b)
+                .unwrap_or(&0)
+                .cmp(taxon_obs.get(a).unwrap_or(&0))
+        });
+        active_taxa.truncate(140);
     }
 
     let mut measured_negs = Vec::new();
@@ -182,7 +202,7 @@ pub fn build_labeled_pairs(
             let r_obs = taxon_obs.get(r).copied().unwrap_or(1);
             let r_eff = taxon_effort.get(r).copied().unwrap_or(1.0).max(1.0);
             let joint_eff = (c_eff * r_eff).sqrt();
-            let propensity = (joint_eff / mean_effort).clamp(0.35, 2.5);
+            let propensity = (mean_effort / joint_eff).clamp(0.35, 3.0);
 
             // Measured negative control: guild incompatible (e.g. producer cannot eat animal,
             // herbivore cannot eat carnivore) OR extreme impossible size inversion (>1000x smaller predator)
@@ -220,22 +240,6 @@ pub fn build_labeled_pairs(
                 unlabeled_negs.push(cand);
             }
         }
-    }
-
-    let mut rng = ChaCha8Rng::seed_from_u64(seed);
-    let max_bench_positives = 1_200usize;
-    if pairs.len() > max_bench_positives {
-        pairs.sort_by(|a, b| {
-            b.source_id_priority()
-                .cmp(&a.source_id_priority())
-                .then_with(|| a.consumer_id.cmp(&b.consumer_id))
-                .then_with(|| a.resource_id.cmp(&b.resource_id))
-        });
-        let head_keep = 350.min(pairs.len());
-        let mut tail = pairs.split_off(head_keep);
-        tail.shuffle(&mut rng);
-        tail.truncate(max_bench_positives - head_keep);
-        pairs.extend(tail);
     }
 
     measured_negs.shuffle(&mut rng);
