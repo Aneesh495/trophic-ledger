@@ -786,6 +786,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-verify"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tl-dynamics",
+ "tl-features",
+ "tl-graph",
+ "tl-ingest",
+ "tl-predict",
+ "tl-scenarios",
+ "tl-taxonomy",
+ "tl-types",
+]
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
