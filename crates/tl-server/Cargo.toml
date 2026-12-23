@@ -16,6 +16,7 @@ tl-predict = { path = "../tl-predict" }
 tl-scenarios = { path = "../tl-scenarios" }
 tl-taxonomy = { path = "../tl-taxonomy" }
 tl-types = { path = "../tl-types" }
+tl-verify = { path = "../tl-verify" }
 
 [dev-dependencies]
 ureq.workspace = true
