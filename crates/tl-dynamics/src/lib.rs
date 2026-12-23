@@ -1,0 +1,19 @@
+//! Ecological population dynamics (GLV and Bioenergetic ATN), adaptive ODE
+//! integration, Jacobian community-matrix stability, transfer-efficiency uncertainty,
+//! Dunne et al. (2002) sequential removal robustness, and an independent stability oracle.
+
+pub mod integrator;
+pub mod models;
+pub mod oracle;
+pub mod params;
+pub mod stability;
+
+pub use integrator::{integrate_rk4, integrate_rk45, TrajectoryResult};
+pub use models::{build_system_from_web, eval_rhs, TrophicOdeSystem};
+pub use oracle::{verify_stability_against_oracle, StabilityOracleReport};
+pub use params::{DynamicsFamily, DynamicsParameters};
+pub use stability::{
+    compute_jacobian, compute_real_eigenvalues_qr, compute_robustness_curve,
+    propagate_transfer_uncertainty, RemovalOrder, RobustnessSummary, StabilityMetrics,
+    TransferUncertaintySummary,
+};
