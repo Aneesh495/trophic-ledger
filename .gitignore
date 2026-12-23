@@ -1,0 +1,14 @@
+/target
+/data/raw
+/data/cache
+/data/staging
+/evidence
+/web/node_modules
+/web/dist
+/dist_pkg
+/upload_assets
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.egg-info/
