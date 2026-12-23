@@ -698,6 +698,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-features"
+version = "0.1.0"
+dependencies = [
+ "rand",
+ "rand_chacha",
+ "serde",
+ "tl-graph",
+ "tl-ingest",
+ "tl-taxonomy",
+ "tl-types",
+]
+
+[[package]]
 name = "tl-graph"
 version = "0.1.0"
 dependencies = [
