@@ -749,6 +749,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-scenarios"
+version = "0.1.0"
+dependencies = [
+ "rand",
+ "rand_chacha",
+ "serde",
+ "tl-dynamics",
+ "tl-features",
+ "tl-graph",
+ "tl-ingest",
+ "tl-predict",
+ "tl-taxonomy",
+ "tl-types",
+]
+
+[[package]]
 name = "tl-taxonomy"
 version = "0.1.0"
 dependencies = [
