@@ -1,0 +1,18 @@
+//! Trained ecological relation predictors comparing abundance/taxonomy baselines
+//! against bilinear trait, MLP, and GBDT graph+trait models with Platt/isotonic
+//! calibration, budget precision/recall, and coverage-stratified error reporting.
+
+pub mod benchmark;
+pub mod calibration;
+pub mod models;
+
+pub use benchmark::{
+    run_full_benchmark_suite, BenchmarkEntry, BenchmarkSuiteReport, ModelHoldoutAggregate,
+};
+pub use calibration::{
+    evaluate_predictions, CalibrationBin, CoverageBucketMetrics, EvaluationMetrics,
+    IsotonicCalibrator, PlattCalibrator,
+};
+pub use models::{
+    sigmoid, train_relation_model, PredictorKind, TrainedRelationModel, TrainingReceipt,
+};
