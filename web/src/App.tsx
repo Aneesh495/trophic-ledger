@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { api } from './api';
 import { BenchmarkPanel } from './components/BenchmarkPanel';
+import { CalibrationDiagnostics } from './components/CalibrationDiagnostics';
 import { EdgeAttributionPanel } from './components/EdgeAttributionPanel';
+import { EnaAndNullPanel } from './components/EnaAndNullPanel';
+import { EraTurnoverView } from './components/EraTurnoverView';
 import { FoodWebCanvas } from './components/FoodWebCanvas';
 import { GapAtlasMap } from './components/GapAtlasMap';
+import { ProvenanceLedgerTable } from './components/ProvenanceLedgerTable';
 import { ScenarioLab } from './components/ScenarioLab';
 import { TaxonExplorer } from './components/TaxonExplorer';
 import type {
@@ -15,7 +19,7 @@ import type {
   WebGraphPayload,
 } from './types';
 
-type Tab = 'web' | 'taxa' | 'map' | 'scenarios' | 'benchmarks';
+type Tab = 'web' | 'ledger' | 'taxa' | 'map' | 'eras' | 'ena' | 'scenarios' | 'benchmarks';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<Tab>('web');
@@ -100,11 +104,20 @@ export const App: React.FC = () => {
         <button className={`nav-tab ${tab === 'web' ? 'active' : ''}`} onClick={() => setTab('web')}>
           Food Web &amp; Attribution
         </button>
+        <button className={`nav-tab ${tab === 'ledger' ? 'active' : ''}`} onClick={() => setTab('ledger')}>
+          Auditable Ledger
+        </button>
         <button className={`nav-tab ${tab === 'taxa' ? 'active' : ''}`} onClick={() => setTab('taxa')}>
           Taxon Tree &amp; Resolver
         </button>
         <button className={`nav-tab ${tab === 'map' ? 'active' : ''}`} onClick={() => setTab('map')}>
           Survey Map &amp; Gaps
+        </button>
+        <button className={`nav-tab ${tab === 'eras' ? 'active' : ''}`} onClick={() => setTab('eras')}>
+          Era Replay &amp; Distortions
+        </button>
+        <button className={`nav-tab ${tab === 'ena' ? 'active' : ''}`} onClick={() => setTab('ena')}>
+          ENA Flows &amp; Null Models
         </button>
         <button className={`nav-tab ${tab === 'scenarios' ? 'active' : ''}`} onClick={() => setTab('scenarios')}>
           Counterfactual Lab &amp; Demo
@@ -182,10 +195,18 @@ export const App: React.FC = () => {
         </div>
       )}
 
+      {tab === 'ledger' && <ProvenanceLedgerTable />}
       {tab === 'taxa' && <TaxonExplorer tree={tree} />}
       {tab === 'map' && <GapAtlasMap gaps={gaps} />}
+      {tab === 'eras' && <EraTurnoverView biome={biome} />}
+      {tab === 'ena' && <EnaAndNullPanel biome={biome} />}
       {tab === 'scenarios' && <ScenarioLab biome={biome} nodes={graph?.nodes ?? []} />}
-      {tab === 'benchmarks' && <BenchmarkPanel benchmark={benchmark} />}
+      {tab === 'benchmarks' && (
+        <>
+          <BenchmarkPanel benchmark={benchmark} />
+          <CalibrationDiagnostics benchmark={benchmark} />
+        </>
+      )}
     </div>
   );
 };
