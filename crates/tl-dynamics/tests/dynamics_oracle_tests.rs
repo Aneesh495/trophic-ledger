@@ -73,7 +73,7 @@ fn transfer_uncertainty_and_removal_robustness_differentiate_strategies() {
 #[test]
 fn rk4_ends_at_declared_horizon_and_integrates_fractional_last_step() {
     let web = FoodWeb::from_raw_edges("one-basal", &["Basal"], &[]);
-    for horizon in [0.25, 0.2, 0.05] {
+    for horizon in [0.25, 0.2, 0.05, 0.0, 0.3] {
         let params = DynamicsParameters {
             family: DynamicsFamily::GeneralizedLotkaVolterra,
             horizon_years: horizon,
@@ -90,5 +90,15 @@ fn rk4_ends_at_declared_horizon_and_integrates_fractional_last_step() {
         assert!(traj.times.windows(2).all(|w| w[0] < w[1]));
         assert!((traj.final_biomass[0] - expected).abs() <= 2e-5 * expected.max(1.0),
                 "actual {} expected {}", traj.final_biomass[0], expected);
+    }
+}
+
+#[test]
+fn rk4_rejects_invalid_time_parameters() {
+    let web = FoodWeb::from_raw_edges("one-basal", &["Basal"], &[]);
+    for (horizon, dt) in [(1.0, 0.0), (1.0, -0.1), (-1.0, 0.1), (f64::NAN, 0.1), (1.0, f64::INFINITY)] {
+        let params = DynamicsParameters { horizon_years: horizon, dt_years: dt, ..Default::default() };
+        let sys = build_system_from_web(&web, params).unwrap();
+        assert!(integrate_rk4(&sys).is_err());
     }
 }
