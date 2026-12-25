@@ -19,7 +19,25 @@ pub struct TrajectoryResult {
 pub fn integrate_rk4(sys: &TrophicOdeSystem) -> LedgerResult<TrajectoryResult> {
     let n = sys.species_names.len();
     let dt = sys.params.dt_years;
-    let total_steps = ((sys.params.horizon_years / dt).ceil() as usize).max(1);
+    let horizon = sys.params.horizon_years;
+    if !dt.is_finite() || dt <= 0.0 || !horizon.is_finite() || horizon < 0.0 {
+        return Err(LedgerError::InvalidConfigValue {
+            field: "rk4_time".into(),
+            reason: "requires finite positive step and finite nonnegative horizon".into(),
+        });
+    }
+    let ratio = horizon / dt;
+    if !ratio.is_finite() || ratio >= usize::MAX as f64 {
+        return Err(LedgerError::InvalidConfigValue {
+            field: "rk4_steps".into(),
+            reason: "step count exceeds representable range".into(),
+        });
+    }
+    let mut total_steps = if horizon == 0.0 { 0 } else { (ratio.ceil() as usize).max(1) };
+    // A rounded quotient can ceil past a representable exact endpoint.
+    if total_steps > 1 && ((total_steps - 1) as f64) * dt >= horizon {
+        total_steps -= 1;
+    }
     let mut y = sys.initial_biomass.clone();
     let floor = sys.params.extinction_floor;
 
@@ -28,17 +46,22 @@ pub fn integrate_rk4(sys: &TrophicOdeSystem) -> LedgerResult<TrajectoryResult> {
     let sample_stride = (total_steps / 50).max(1);
 
     for step in 1..=total_steps {
+        let h = if step == total_steps {
+            horizon - ((step - 1) as f64) * dt
+        } else {
+            dt
+        };
         let k1 = eval_rhs(sys, &y)?;
-        let y2: Vec<f64> = (0..n).map(|i| (y[i] + 0.5 * dt * k1[i]).max(0.0)).collect();
+        let y2: Vec<f64> = (0..n).map(|i| (y[i] + 0.5 * h * k1[i]).max(0.0)).collect();
         let k2 = eval_rhs(sys, &y2)?;
-        let y3: Vec<f64> = (0..n).map(|i| (y[i] + 0.5 * dt * k2[i]).max(0.0)).collect();
+        let y3: Vec<f64> = (0..n).map(|i| (y[i] + 0.5 * h * k2[i]).max(0.0)).collect();
         let k3 = eval_rhs(sys, &y3)?;
-        let y4: Vec<f64> = (0..n).map(|i| (y[i] + dt * k3[i]).max(0.0)).collect();
+        let y4: Vec<f64> = (0..n).map(|i| (y[i] + h * k3[i]).max(0.0)).collect();
         let k4 = eval_rhs(sys, &y4)?;
 
         for i in 0..n {
             if y[i] > 0.0 {
-                let next = y[i] + (dt / 6.0) * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
+                let next = y[i] + (h / 6.0) * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
                 if !next.is_finite() {
                     return Err(LedgerError::NumericInstability {
                         stage: "integrate_rk4".into(),
@@ -49,7 +72,7 @@ pub fn integrate_rk4(sys: &TrophicOdeSystem) -> LedgerResult<TrajectoryResult> {
             }
         }
         if step % sample_stride == 0 || step == total_steps {
-            times.push((step as f64) * dt);
+            times.push(if step == total_steps { horizon } else { (step as f64) * dt });
             states.push(y.clone());
         }
     }
