@@ -40,6 +40,13 @@ pub fn verify_no_duplicate_folds(pairs: &[CandidatePair], split: &DatasetSplit) 
         .map(|&i| pairs[i].survey_fold.as_str())
         .collect();
 
+    if let Some(dup) = train_folds.intersection(&val_folds).next() {
+        return Err(LedgerError::DuplicateFoldDetected {
+            fold_a: (*dup).to_string(),
+            fold_b: (*dup).to_string(),
+            reason: "survey fold appears in both train and val splits".into(),
+        });
+    }
     if let Some(dup) = train_folds.intersection(&test_folds).next() {
         return Err(LedgerError::DuplicateFoldDetected {
             fold_a: (*dup).to_string(),
@@ -57,8 +64,21 @@ pub fn verify_no_duplicate_folds(pairs: &[CandidatePair], split: &DatasetSplit) 
     Ok(())
 }
 
+// Assign complete eligible folds once, in canonical order. Index 0 goes
+// to train even for tiny cohorts; one in every five is validation.
+fn validation_folds<'a>(pairs: &'a [CandidatePair], test_folds: &BTreeSet<&str>) -> BTreeSet<&'a str> {
+    pairs.iter()
+        .map(|p| p.survey_fold.as_str())
+        .filter(|fold| !test_folds.contains(fold))
+        .collect::<BTreeSet<_>>()
+        .into_iter().enumerate()
+        .filter_map(|(i, fold)| if i % 5 == 1 { Some(fold) } else { None })
+        .collect()
+}
+
 /// Geographic/realm holdout: holds out all pairs in `heldout_realm` (e.g., `"marine"`)
-/// into the test set, while splitting remaining folds cleanly into train/val.
+/// into the test set, excluding non-held-out rows sharing test folds and
+/// splitting remaining complete folds cleanly into train/val.
 pub fn build_geographic_holdout(
     pairs: &[CandidatePair],
     heldout_realm: &str,
@@ -66,15 +86,16 @@ pub fn build_geographic_holdout(
     let mut train = Vec::new();
     let mut val = Vec::new();
     let mut test = Vec::new();
-    let mut fold_bucket: std::collections::BTreeMap<String, usize> = Default::default();
+    let test_folds: BTreeSet<&str> = pairs.iter()
+        .filter(|p| p.realm.eq_ignore_ascii_case(heldout_realm))
+        .map(|p| p.survey_fold.as_str()).collect();
+    let val_folds = validation_folds(pairs, &test_folds);
 
     for (i, p) in pairs.iter().enumerate() {
         if p.realm.eq_ignore_ascii_case(heldout_realm) {
             test.push(i);
-        } else {
-            let next_id = fold_bucket.len();
-            let b = *fold_bucket.entry(p.survey_fold.clone()).or_insert(next_id);
-            if b % 5 == 0 && !train.is_empty() {
+        } else if !test_folds.contains(p.survey_fold.as_str()) {
+            if val_folds.contains(p.survey_fold.as_str()) {
                 val.push(i);
             } else {
                 train.push(i);
@@ -112,15 +133,13 @@ pub fn build_taxon_holdout(
     let mut train = Vec::new();
     let mut val = Vec::new();
     let mut test = Vec::new();
-    let mut fold_bucket: std::collections::BTreeMap<String, usize> = Default::default();
+    let val_folds = validation_folds(pairs, &test_folds);
 
     for (i, p) in pairs.iter().enumerate() {
         if held_set.contains(&p.consumer_family.to_ascii_lowercase()) {
             test.push(i);
         } else if !test_folds.contains(p.survey_fold.as_str()) {
-            let next_id = fold_bucket.len();
-            let b = *fold_bucket.entry(p.survey_fold.clone()).or_insert(next_id);
-            if b % 5 == 0 && !train.is_empty() {
+            if val_folds.contains(p.survey_fold.as_str()) {
                 val.push(i);
             } else {
                 train.push(i);
