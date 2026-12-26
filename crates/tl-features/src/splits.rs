@@ -22,23 +22,36 @@ pub struct DatasetSplit {
     pub test_indices: Vec<usize>,
 }
 
-/// Ensures zero shared `survey_fold` labels across train, validation, and test partitions.
+// Validate each partition before indexing any observation. Repeated rows
+// within a partition would silently bias later sample statistics.
+fn partition_folds<'a>(
+    pairs: &'a [CandidatePair],
+    indices: &[usize],
+    partition: &str,
+) -> LedgerResult<BTreeSet<&'a str>> {
+    let mut rows = BTreeSet::new();
+    let mut folds = BTreeSet::new();
+    for &index in indices {
+        let pair = pairs.get(index).ok_or_else(|| LedgerError::VerificationMismatch {
+            check: "dataset split indices".into(),
+            reason: format!("{partition} row {index} is outside the dataset"),
+        })?;
+        if !rows.insert(index) {
+            return Err(LedgerError::VerificationMismatch {
+                check: "dataset split indices".into(),
+                reason: format!("{partition} repeats row {index}"),
+            });
+        }
+        folds.insert(pair.survey_fold.as_str());
+    }
+    Ok(folds)
+}
+
+/// Ensures valid distinct row indices and zero shared survey-fold labels.
 pub fn verify_no_duplicate_folds(pairs: &[CandidatePair], split: &DatasetSplit) -> LedgerResult<()> {
-    let train_folds: BTreeSet<&str> = split
-        .train_indices
-        .iter()
-        .map(|&i| pairs[i].survey_fold.as_str())
-        .collect();
-    let val_folds: BTreeSet<&str> = split
-        .val_indices
-        .iter()
-        .map(|&i| pairs[i].survey_fold.as_str())
-        .collect();
-    let test_folds: BTreeSet<&str> = split
-        .test_indices
-        .iter()
-        .map(|&i| pairs[i].survey_fold.as_str())
-        .collect();
+    let train_folds = partition_folds(pairs, &split.train_indices, "train")?;
+    let val_folds = partition_folds(pairs, &split.val_indices, "validation")?;
+    let test_folds = partition_folds(pairs, &split.test_indices, "test")?;
 
     if let Some(dup) = train_folds.intersection(&val_folds).next() {
         return Err(LedgerError::DuplicateFoldDetected {
