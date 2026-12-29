@@ -102,3 +102,45 @@ fn rk4_rejects_invalid_time_parameters() {
         assert!(integrate_rk4(&sys).is_err());
     }
 }
+
+#[test]
+fn rk45_returns_exact_short_and_fractional_horizons() {
+    let web = FoodWeb::from_raw_edges("one-basal", &["Basal"], &[]);
+    for horizon in [0.0, 1e-15, 5e-13, 1e-12, 1e-10, 0.12345] {
+        let params = DynamicsParameters {
+            horizon_years: horizon,
+            dt_years: 0.02,
+            ..Default::default()
+        };
+        let sys = build_system_from_web(&web, params).unwrap();
+        let trajectory = integrate_rk45(&sys, 1e-6, 1e-7).unwrap();
+        assert_eq!(trajectory.times.last().copied(), Some(horizon));
+        assert!(trajectory.times.windows(2).all(|w| w[0] < w[1]));
+        assert_eq!(trajectory.steps_taken == 0, horizon == 0.0);
+        assert_eq!(trajectory.states.last(), Some(&trajectory.final_biomass));
+    }
+}
+
+#[test]
+fn rk45_rejects_nonfinite_negative_or_zero_time_and_invalid_tolerances() {
+    let web = FoodWeb::from_raw_edges("one-basal", &["Basal"], &[]);
+    // Zero horizon means the original implementation returned before validating
+    // either tolerance or the initial step, even for impossible parameters.
+    for (horizon, dt, rtol, atol) in [
+        (0.0, 0.0, 1e-6, 1e-7),
+        (-1.0, 0.02, 1e-6, 1e-7),
+        (f64::NAN, 0.02, 1e-6, 1e-7),
+        (0.0, 0.02, f64::NAN, 1e-7),
+        (0.0, 0.02, -1e-6, 1e-7),
+        (0.0, 0.02, 1e-6, 0.0),
+        (0.0, f64::INFINITY, 1e-6, 1e-7),
+    ] {
+        let params = DynamicsParameters {
+            horizon_years: horizon,
+            dt_years: dt,
+            ..Default::default()
+        };
+        let sys = build_system_from_web(&web, params).unwrap();
+        assert!(integrate_rk45(&sys, rtol, atol).is_err());
+    }
+}
