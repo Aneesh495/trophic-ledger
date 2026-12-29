@@ -99,16 +99,31 @@ pub fn integrate_rk45(
 ) -> LedgerResult<TrajectoryResult> {
     let n = sys.species_names.len();
     let t_end = sys.params.horizon_years;
+    let initial_step = sys.params.dt_years;
+    if !t_end.is_finite() || t_end < 0.0 || !initial_step.is_finite() || initial_step <= 0.0 {
+        return Err(LedgerError::InvalidConfigValue {
+            field: "rk45_time".into(),
+            reason: "requires finite positive step and finite nonnegative horizon".into(),
+        });
+    }
+    if !rtol.is_finite() || rtol < 0.0 || !atol.is_finite() || atol <= 0.0 {
+        return Err(LedgerError::InvalidConfigValue {
+            field: "rk45_tolerance".into(),
+            reason: "requires finite nonnegative relative and positive absolute tolerance".into(),
+        });
+    }
     let floor = sys.params.extinction_floor;
     let mut t = 0.0;
-    let mut dt = sys.params.dt_years.min(0.05);
+    let mut dt = initial_step.min(0.05);
     let mut y = sys.initial_biomass.clone();
     let mut times = vec![0.0];
     let mut states = vec![y.clone()];
     let mut steps_taken = 0usize;
     let max_steps = 20_000usize;
 
-    while t < t_end - 1e-12 {
+    // A fixed absolute time epsilon silently omitted valid short horizons.
+    // Explicitly clip the final step and retain the declared endpoint.
+    while t < t_end {
         if steps_taken >= max_steps {
             return Err(LedgerError::ResourceLimitExceeded {
                 resource: "rk45_steps".into(),
@@ -116,8 +131,14 @@ pub fn integrate_rk45(
                 limit: max_steps as u64,
             });
         }
-        if t + dt > t_end {
-            dt = t_end - t;
+        let remaining = t_end - t;
+        dt = dt.min(remaining);
+        let next_t = if dt == remaining { t_end } else { t + dt };
+        if next_t <= t {
+            return Err(LedgerError::NumericInstability {
+                stage: "integrate_rk45".into(),
+                reason: "time step cannot advance the represented time".into(),
+            });
         }
         let k1 = eval_rhs(sys, &y)?;
         let y2: Vec<f64> = (0..n).map(|i| (y[i] + dt * (1.0 / 5.0) * k1[i]).max(0.0)).collect();
@@ -180,16 +201,22 @@ pub fn integrate_rk45(
             err_norm += (err / scale).powi(2);
         }
         err_norm = (err_norm / (n.max(1) as f64)).sqrt();
+        if !err_norm.is_finite() {
+            return Err(LedgerError::NumericInstability {
+                stage: "integrate_rk45".into(),
+                reason: "non-finite adaptive error estimate".into(),
+            });
+        }
 
         if err_norm <= 1.0 || dt <= 1e-4 {
-            t += dt;
+            t = next_t;
             for i in 0..n {
                 if y[i] > 0.0 {
                     y[i] = if y_high[i] < floor { 0.0 } else { y_high[i] };
                 }
             }
             steps_taken += 1;
-            if steps_taken % 5 == 0 || (t_end - t) < 1e-10 {
+            if steps_taken % 5 == 0 || t == t_end {
                 times.push(t);
                 states.push(y.clone());
             }
