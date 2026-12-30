@@ -159,3 +159,17 @@ fn verifier_rejects_invalid_or_repeated_rows_with_typed_diagnostics() {
     assert_eq!(verify_no_duplicate_folds(&pairs, &split).unwrap_err().code(),
               ErrorCode::DuplicateFoldDetected);
 }
+
+#[test]
+fn sampling_rejects_nonfinite_or_negative_ratio() {
+    let (resolver, _, _, _) =
+        build_multi_biome_synthetic_corpus(&SyntheticCorpusSpec::default());
+    let ledger = ShardedLedger::new(resolver.snapshot().clone(), build_default_trait_catalog());
+    for invalid in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -0.01] {
+        let err = build_labeled_pairs(&ledger, invalid, 17).unwrap_err();
+        assert_eq!(err.code(), ErrorCode::InvalidConfigValue);
+    }
+    let (pairs, summary) = build_labeled_pairs(&ledger, 0.0, 17).unwrap();
+    assert!(pairs.is_empty());
+    assert_eq!(summary.total_pairs, 0);
+}
