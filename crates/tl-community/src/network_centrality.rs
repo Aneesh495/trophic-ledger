@@ -54,8 +54,9 @@ pub fn compute_web_network_centralities(web: &FoodWeb) -> WebCentralitySummary {
 
     // Brandes algorithm (O(V * E))
     let mut cb = vec![0.0_f64; n];
-    let eval_n = n.min(200);
-    for s in 0..eval_n {
+    // The stated unweighted centrality is exact: every vertex is a source.
+    // Truncating the first 200 made the metric depend on vertex ordering.
+    for s in 0..n {
         let mut stack = Vec::new();
         let mut pred: Vec<Vec<usize>> = vec![Vec::new(); n];
         let mut sigma = vec![0.0_f64; n];
