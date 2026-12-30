@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use tl_ingest::ShardedLedger;
 use tl_taxonomy::TaxonResolver;
 use tl_types::provenance::EvidenceChannel;
-use tl_types::{LedgerResult, TaxonId};
+use tl_types::{LedgerError, LedgerResult, TaxonId};
 
 /// Ground-truth supervision status for a directed `(consumer, resource)` candidate pair.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -57,6 +57,14 @@ pub fn build_labeled_pairs(
     negative_ratio: f64,
     seed: u64,
 ) -> LedgerResult<(Vec<CandidatePair>, SamplingSummary)> {
+    // Validate before building any taxonomic or sampling state. Floating-point
+    // casts otherwise silently saturate negative and nonfinite ratios.
+    if !negative_ratio.is_finite() || negative_ratio < 0.0 {
+        return Err(LedgerError::InvalidConfigValue {
+            field: "negative_ratio".into(),
+            reason: "must be finite and non-negative".into(),
+        });
+    }
     use rand::seq::SliceRandom;
     use rand::SeedableRng;
     use rand_chacha::ChaCha8Rng;
