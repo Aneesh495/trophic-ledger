@@ -65,6 +65,8 @@ jobs:
         run: cargo build --locked --workspace --release
       - name: Run full workspace tests
         run: cargo test --locked --workspace --release
+      - name: Measure exact bitset nestedness against literal incidence oracle
+        run: cargo test --locked --release -p tl-graph bitset_nestedness_exact_overlap_and_native_measurement -- --nocapture
       - name: Run seeded demo, acceptance, verify, and 5 negative controls
         run: |
           ./target/release/trophic demo --run-id ci-demo --out-dir evidence/ci-demo
